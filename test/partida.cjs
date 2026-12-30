@@ -1,5 +1,5 @@
 require('./lib.cjs')({width:400,height:300},'baja',async p=>{const ev=f=>p.evaluate(f),ok=(n,c,x='')=>console.log(c?'OK ':'FALLA',n,x),w=t=>p.waitForTimeout(t);
-ok('empieza en casa',await ev(()=>__cc.state().x==76.5));
+ok('la puerta no arranca como pared',await ev(()=>__cc.cell(77.5,74.5)!=6));ok('empieza en casa',await ev(()=>__cc.state().x==76.5));
 // caminar de verdad con teclado hasta el Don y aceptar
 await p.keyboard.down('w');await p.waitForFunction(()=>__cc.p.y<77.6,null,{timeout:20000});await p.keyboard.up('w');await w(300);await p.keyboard.press('e');await w(300);ok('dialogo del Don',(await p.textContent('#pt'))=='Cobranza');await p.click('#pb button');ok('mision activa',await ev(()=>__cc.state().on));
 // auto

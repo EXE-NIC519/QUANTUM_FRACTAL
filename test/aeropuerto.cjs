@@ -1,0 +1,16 @@
+require('./lib.cjs')({width:400,height:400},'baja',async p=>{const ev=(f,a)=>p.evaluate(f,a),ok=(n,c,x='')=>{console.log(c?'OK ':'FALLA',n,x);if(!c)process.exitCode=1};
+const pt=()=>p.textContent('#pt'),clk=t=>p.locator('#pb button',{hasText:t}).first().click(),ir=k=>ev(k=>{const q=__cc.AIR[k];__cc.teleport(q[1],q[2],3.14);__cc.step();const a=__cc.accion();__cc.usar();return a&&a[0]},k);
+await ev(()=>{__cc.coins=500;__cc.m=7;__cc.start()});ok('misión de vuelo guía a la venta',await ev(()=>{__cc.step();return Math.abs(__cc.T.x-47.5)<.1}));
+ok('barrera cerrada sin trámites',await ev(()=>{__cc.teleport(45.5,97,3.14);__cc.mv.y=-1;for(let i=0;i<150;i++)__cc.movePlayer(.03);__cc.mv.y=0;return __cc.p.x>44.9}));
+await ir(0);await clk('Tramitar');await clk('Elegir destino');await clk('Tokio');ok('pasaje pago por el Don',await ev(()=>__cc.viaje.paso==1&&__cc.state().coins==490));
+await ir(1);await clk('Despachar');ok('valija pesada rechazada',await ev(()=>__cc.viaje.paso==1));await clk('Pesa del gimnasio');await clk('Ladrillo');await clk('Despachar');const color=await p.textContent('#pc p b');await clk('A seguridad');
+await ir(2);await clk('Pasar por');ok('seguridad rechaza prohibidos',(await p.textContent('#pc')).includes('4 objetos'));for(const t of ['Tijera','Botella','Navaja','Fuegos'])await clk(t);await clk('Pasar por');ok('seguridad superada',await ev(()=>__cc.viaje.paso==3));
+await ir(3);await clk('Madrid');await clk('Tokio');await clk('Visita');await clk('Ir a la sala');await ir(4);await clk('Esperar');await clk('Ir a la puerta');await ir(5);await clk('Pasaporte y tarjeta');
+ok('se sale caminando a la pista',await ev(()=>{__cc.teleport(33.7,97,3.14);__cc.mv.y=-1;for(let i=0;i<150;i++)__cc.movePlayer(.03);__cc.mv.y=0;return __cc.p.x<31}));
+await ir(6);await clk('Despegar');ok('no despega sin preparar',!await ev(()=>!!__cc.vuelo));for(const t of ['Guardar','Abrochar','modo avión','Enderezar'])await clk(t);await clk('Despegar');
+const v=await ev(()=>{let z=0,t=0,g=0;while(__cc.vuelo&&t<200){__cc.movePlayer(.03);t+=.03;if(__cc.vuelo){z=Math.max(z,__cc.vuelo.z);if(__cc.vuelo.z<.05&&__cc.cell(__cc.vuelo.x,__cc.vuelo.y))g++}}return [z,t,g,document.querySelector('#pt').textContent]});ok('despegue y crucero',v[0]>10&&v[1]<120&&!v[2]&&v[3].includes('Tokio'),JSON.stringify(v));
+await clk('Pasaporte');await clk('Valija '+color);await clk('Sí, alfajores');ok('llegada',(await pt()).includes('Bienvenido a Tokio'));await clk('vuelta');
+const l=await ev(()=>{let t=0;while(__cc.vuelo&&t<200){__cc.movePlayer(.03);t+=.03}return [t,document.querySelector('#pt').textContent,document.querySelector('#pc').textContent,__cc.p.x,__cc.state().m]});ok('aterrizaje y misión cumplida',l[0]<120&&l[1]=='De vuelta en casa'&&l[2].includes('cumplida')&&l[4]==8,JSON.stringify(l));
+await p.keyboard.press('Escape');
+// piloto: volar por los aros con el joystick
+const r=await ev(()=>{let fin=0;__cc.despegar('piloto',()=>fin=1);let t=0;while(__cc.vuelo&&t<400){const V=__cc.vuelo;if(V.aros&&V.k>=V.ruta.length){const o=V.aros[0],d=Math.atan2(o.y-V.y,o.x-V.x)-V.a;__cc.mv.x=Math.max(-1,Math.min(1,Math.atan2(Math.sin(d),Math.cos(d))*2));__cc.mv.y=Math.max(-1,Math.min(1,(V.z-o.z)*.5))}else __cc.mv.x=__cc.mv.y=0;__cc.movePlayer(.03);t+=.03}__cc.mv.x=__cc.mv.y=0;return [fin,t]});ok('turno de piloto: 6 aros y aterrizaje',r[0]&&r[1]<200,JSON.stringify(r))})

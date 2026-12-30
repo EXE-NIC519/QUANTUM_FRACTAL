@@ -20,7 +20,7 @@ const NEW = [
   [18, 13, 17, 'AEROLÍNEA CUBO', 'Aerolínea'], [13, 11, 18, 'BARBERÍA', 'Barbería'],
   [11, 16, 19, 'FÁBRICA DE SILLAS', 'Sillas'], [13, 16, 20, 'FÁBRICA DE AUTOS', 'Autos'],
   [15, 16, 21, 'FÁBRICA DE BICIS', 'Bicis'], [17, 16, 22, 'MICROONDAS', 'Microondas'],
-  [11, 11, 23, 'GIMNASIO', 'Gimnasio'], [17, 11, 23, 'GIMNASIO', 'Gimnasio'], [13, 19, 23, 'GIMNASIO', 'Gimnasio']];
+  [14, 13, 24, 'EMPLEO', 'Empleo'], [11, 11, 23, 'GIMNASIO', 'Gimnasio'], [17, 11, 23, 'GIMNASIO', 'Gimnasio'], [13, 19, 23, 'GIMNASIO', 'Gimnasio']];
 SH = SH.filter(s => !NEW.some(n => n[0] == s[0] && n[1] == s[1]));
 SH.push(...NEW);
 for (let j = 0; j < 80; j++) for (let i = 0; i < 80; i++) {

@@ -66,3 +66,9 @@ h1 span{display:block}
 #plano{touch-action:manipulation;cursor:pointer}
 @media(max-height:480px){#aviso{top:34%}#mapa{width:92px;height:92px}#titulo{padding-block:14px}h1{font-size:56px;max-width:none}h1 span{display:inline}.menu{gap:7px}.gr{min-height:52px}#botones .fila{gap:10px}#der{grid-auto-flow:column-reverse;align-items:start}}
 @media(max-width:380px){#mapa{width:96px;height:96px}.red{width:48px;height:48px}}
+#saltar,#volar,#bajar{touch-action:none}
+.papel{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:12px;margin-bottom:10px}.papel b{font:400 20px/1.1 "Lilita One",Impact,sans-serif;display:block}.papel dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0}.papel dt{color:#6b5a78}.papel dd{margin:0}
+.sello{color:#17633f;border:3px solid;border-radius:8px;display:inline-block;padding:3px 10px;rotate:-5deg;margin-top:8px}
+#pb button.sel{background:#ffd0c2}#pb button.sel span{text-decoration:line-through}
+.postal{width:100%;height:auto;border:3px solid var(--ink);border-radius:12px;margin-bottom:10px}
+#pb button.gr em{color:#fff}

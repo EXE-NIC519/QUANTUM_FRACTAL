@@ -1,5 +1,4 @@
 /* ===== MOTOR 3D (WebGL): texturas dibujadas por código, ciudad por sectores, cielo y luces ===== */
-const F = .85;                                   // altura de un piso
 const canvasEl = document.getElementById('c');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, powerPreference: 'high-performance' }); }
@@ -62,7 +61,7 @@ tile('casaVentana', (q, r) => { grime(q); zoc(r); r('#b5473f', 10, 14, 108, 6); 
 tile('casaCuadro', (q, r) => { grime(q); zoc(r); r('#c9a13b', 32, 22, 64, 48); r('#8ecbe8', 38, 28, 52, 22); r('#5f9e55', 38, 46, 52, 18); r('#e08a4a', 56, 38, 16, 14); r('#a8433a', 54, 34, 20, 5); });
 tile('madera', (q, r) => { for (let k = 0; k < 4; k++) { r(['#fff', '#e9dccb', '#f5ebdc', '#dccbb5'][k], 0, k * 32, 128, 32); r('#7a5a3c', 0, k * 32, 128, 2); r('#7a5a3c', (k * 53) % 128, k * 32, 2, 32); } });
 /* Carteles */
-const SIGN = {}, signs = [['PIZZA', '#b3261e', '#ffe9a8'], ['HELADOS', '#1c93ab', '#fff'], ['ESCUELA', '#1f5d3a', '#fff'], ['SÚPER CUBO', '#17633f', '#ffd23f'], ['HOSPITAL', '#fff', '#c81f2a'], ['AEROLÍNEA CUBO', '#1d4f8f', '#fff'], ['BARBERÍA', '#1c1c26', '#ffd23f'], ['FÁBRICA DE SILLAS', '#6e4a2a', '#ffe9c4'], ['FÁBRICA DE AUTOS', '#39424b', '#ffd23f'], ['FÁBRICA DE BICIS', '#2d6a45', '#fff'], ['MICROONDAS', '#5a3f50', '#ffd6ea'], ['GIMNASIO', '#8a2f55', '#fff'], ['TREN CENTRO', '#1f4fbf', '#fff'], ['TREN PLAYA', '#1f4fbf', '#fff'], ['KIOSCO', '#e11d74', '#fff'], ['ALMACÉN', '#c9781f', '#fff6e0'], ['FERRETERÍA', '#2b1b3d', '#ffd23f'], ['CIBER 2003', '#141a3a', '#5af0c8'], ['LIBRERÍA', '#365c9a', '#fff']];
+const SIGN = {}, signs = [['PIZZA', '#b3261e', '#ffe9a8'], ['HELADOS', '#1c93ab', '#fff'], ['ESCUELA', '#1f5d3a', '#fff'], ['SÚPER CUBO', '#17633f', '#ffd23f'], ['HOSPITAL', '#fff', '#c81f2a'], ['AEROLÍNEA CUBO', '#1d4f8f', '#fff'], ['BARBERÍA', '#1c1c26', '#ffd23f'], ['FÁBRICA DE SILLAS', '#6e4a2a', '#ffe9c4'], ['FÁBRICA DE AUTOS', '#39424b', '#ffd23f'], ['FÁBRICA DE BICIS', '#2d6a45', '#fff'], ['MICROONDAS', '#5a3f50', '#ffd6ea'], ['GIMNASIO', '#8a2f55', '#fff'], ['TREN CENTRO', '#1f4fbf', '#fff'], ['TREN PLAYA', '#1f4fbf', '#fff'], ['KIOSCO', '#e11d74', '#fff'], ['ALMACÉN', '#c9781f', '#fff6e0'], ['FERRETERÍA', '#2b1b3d', '#ffd23f'], ['CIBER 2003', '#141a3a', '#5af0c8'], ['LIBRERÍA', '#365c9a', '#fff'], ['AEROPUERTO', '#1d4f8f', '#fff'], ['VENTA DE PASAJES', '#e11d74', '#fff'], ['CHECK-IN', '#1d4f8f', '#ffd23f'], ['SEGURIDAD', '#2b1b3d', '#fff'], ['MIGRACIONES', '#17633f', '#fff'], ['EMBARQUE', '#ffd23f', '#2b1b3d'], ['FREE SHOP', '#c9781f', '#fff'], ['UNIVERSIDAD', '#5a2430', '#ffe9c4'], ['EL LADRILLO', '#d8402a', '#fff3da'], ['LA MUZZA', '#2f66d0', '#ffd23f'], ['EMPLEO', '#0f6d6e', '#fff']];
 signs.forEach(([w, bg, fg], i) => {
   const X = i % 4 * 256, Y = 512 + (i / 4 | 0) * 64;
   for (const [q, b, f] of [[qa, bg, fg], [qe, '#141414', fg]]) { q.fillStyle = b; q.fillRect(X, Y, 256, 64); q.strokeStyle = f; q.lineWidth = 3; q.strokeRect(X + 6, Y + 6, 244, 52); q.fillStyle = f; q.font = '38px "Lilita One",Impact,sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(w, X + 128, Y + 34, 226); }
@@ -112,7 +111,6 @@ class Geo {
   build(mat) { const b = new THREE.BufferGeometry(); for (const [n, a, s] of [['position', this.p, 3], ['normal', this.n, 3], ['uv', this.u, 2], ['color', this.c, 3]]) b.setAttribute(n, new THREE.Float32BufferAttribute(a, s)); b.setIndex(this.i); const m = new THREE.Mesh(b, mat); m.receiveShadow = true; return m; }
 }
 const ico = new THREE.IcosahedronGeometry(1, 1);
-const rnd = (a, b, k = 0) => { const s = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
 
 /* --- Edificios --- */
 const PAL = ['#c25a6e', '#3fa0b0', '#e0a33e', '#7fae6a', '#e2856a', '#8b7fc4', '#e9d9a8', '#d9d2c0', '#5b8fc7', '#cf6f4a', '#f0b8a0'];
@@ -121,11 +119,11 @@ const SPEC = {
   14: { f: 3, c: '#e9d8a6', g: 'ventana', w: 'ventana' }, 15: { f: 2, c: '#dfeee4', g: 'vidriera', aw: 'toldoV' }, 16: { f: 5, c: '#f2f5f7', g: 'vidriera', w: 'oficina' },
   17: { f: 6, c: '#9cc4ea', g: 'vidriera', w: 'oficina' }, 18: { f: 2, c: '#5a5a70', g: 'vidriera', aw: 'toldoR' },
   19: { f: 2, c: '#c79b72', ind: 1 }, 20: { f: 3, c: '#aab6c0', ind: 1 }, 21: { f: 2, c: '#9cc4a8', ind: 1 }, 22: { f: 2, c: '#c4a5b4', ind: 1 },
-  23: { f: 2, c: '#d06a94', g: 'vidriera' }
+  23: { f: 2, c: '#d06a94', g: 'vidriera' }, 24: { f: 3, c: '#bfe0dc', g: 'vidriera', w: 'oficina' }
 };
 function building(G, i, j, t, label) {
   const x0 = 6 * i + 3, z0 = 6 * j + 3, x1 = x0 + 3, z1 = z0 + 3, R = k => rnd(i, j, k), sp = SPEC[t] || {}, tower = t == 10, house = t == 11;
-  const f = sp.f || (tower ? 6 + (R(1) * 4 | 0) : house ? 2 : 2 + (R(1) * 3.3 | 0)), col = sp.c || (tower ? pickR(['#cdd5dc', '#e3dccb', '#b7c6d4'], R(2)) : PAL[R(2) * PAL.length | 0]);
+  const f = pisos(i, j, t), col = sp.c || (tower ? pickR(['#cdd5dc', '#e3dccb', '#b7c6d4'], R(2)) : PAL[R(2) * PAL.length | 0]);
   const H = f * F + .04, brick = !tower && !sp.c && R(3) < .3, local = !sp.c && !tower && !house && R(4) < .4 ? signs[14 + (R(5) * 5 | 0)][0] : null;
   const sign = label || local;
   for (let s = 0; s < 4; s++) {
@@ -173,7 +171,28 @@ function tree(G, x, z, seed) {
 }
 function palm(G, x, z) { for (let k = 0; k < 5; k++) G.cbox(x + k * .035, k * .32, z, .13 - k * .012, .33, .13 - k * .012, k % 2 ? '#a07a4a' : '#8a6438'); for (let k = 0; k < 7; k++) { const a = k * .9, c = Math.cos(a), s = Math.sin(a), X = x + .16; G.quad([X + s * .05, 1.62, z - c * .05], [X + c * .5 + s * .12, 1.82, z + s * .5 - c * .12], [X + c * .5 - s * .12, 1.82, z + s * .5 + c * .12], [X - s * .05, 1.62, z + c * .05], [0, 1, 0], undefined, '#4f9a45'); G.quad([X + c * .5 + s * .12, 1.82, z + s * .5 - c * .12], [X + c * .95, 1.45, z + s * .95], [X + c * .95, 1.45, z + s * .95], [X + c * .5 - s * .12, 1.82, z + s * .5 + c * .12], [0, 1, 0], undefined, '#3f8439'); } }
 
+/* Paredes de la terminal, mostradores y tribunas con hinchada */
+function solidoZona(G, a, b, r) {
+  const v = g[b][a];
+  if (v == 40) {
+    for (let s = 0; s < 4; s++) { const [da, db] = [[0, 1], [0, -1], [1, 0], [-1, 0]][s], nb = g[b + db][a + da]; if (nb == 40) continue; const at = [b + 1, b, a + 1, a][s], o = s < 2 ? a : b, ext = !enR(a + da, b + db, 32, 90, 52, 104) || a == 32 || a == 51 || b == 90 || b == 103; G.wall(s, at, o, o + 1, 0, 1.3, TILE[ext ? 'vidriera' : 'pared'], ext ? '#fff' : '#e9edf2'); G.wall(s, at, o, o + 1, 1.3, 2.5, TILE[ext ? 'oficina' : 'pared'], ext ? '#fff' : '#cfdbe8'); }
+  } else if (v == 41) { G.box(a, 0, b, a + 1, .44, b + 1, '#3f6fa8'); G.box(a - .03, .44, b - .03, a + 1.03, .5, b + 1.03, '#f2f5f7'); G.cbox(a + .3, .5, b + .5, .22, .2, .05, '#22262e'); }
+  else if (v == 43) {
+    const e = estadioDe(a, b), h = alto(a + .5, b + .5); G.box(a, 0, b, a + 1, h, b + 1, (a + b) % 2 ? e.c : e.c2, h > 2 ? TILE.ladrillo : undefined);
+    for (let k = 0; k < 2; k++) if (rnd(a, b, k + 3) < .72) { const X = a + .28 + k * .44, Z = b + .5, c = pickR([e.c, e.c2, '#fff', '#33363d'], rnd(a, b, k + 6)); G.cbox(X, h, Z, .2, .26, .16, c); G.cbox(X, h + .27, Z, .14, .15, .14, pickR(['#f0c8a0', '#c68a5e', '#7a4e32'], rnd(a, b, k + 8))); G.cbox(X, h + .4, Z, .15, .05, .15, pickR(['#15110f', '#6b3b1f', e.c], rnd(a, b, k + 11))); }
+  } else if (v == 5) tree(G, a + .5, b + .5, 3);
+  if (enR(a, b, 32, 90, 52, 104)) { G.top(a, b, a + 1, b + 1, 2.5, TILE.liso, '#eef2f5', true); G.top(a, b, a + 1, b + 1, 2.6, TILE.pared, '#dfe5ea'); if (a % 4 == 1 && b % 3 == 0) G.cbox(a + .5, 2.44, b + .5, 1, .04, .14, '#fff', TILE.ventanaLuz); for (const [s, at, o, k] of [[0, b + 1, a, b == 103], [1, b, a, b == 90], [2, a + 1, b, a == 51], [3, a, b, a == 32]]) if (k) G.wall(s, at + (s % 2 ? -.04 : .04), o, o + 1, 2.4, 2.75, undefined, '#1d4f8f'); }
+}
 const PROP = {
+  cartel(G, x, z, v) { const S = SIGN[v.t], w = v.w / 2, H = v.w * .2; if (v.l == 'x') { G.box(x - .04, v.h, z - w, x + .04, v.h + H, z + w, '#333'); G.wall(2, x + .05, z - w, z + w, v.h, v.h + H, S); G.wall(3, x - .05, z - w, z + w, v.h, v.h + H, S); } else { G.box(x - w, v.h, z - .04, x + w, v.h + H, z + .04, '#333'); G.wall(0, z + .05, x - w, x + w, v.h, v.h + H, S); G.wall(1, z - .05, x - w, x + w, v.h, v.h + H, S); } },
+  pista(G, x, z) { for (let k = -5; k < 6; k++) G.cbox(x, 0, z + k * 2.8, .18, .012, 1.5, '#f2f2f2'); for (const d of [-2.8, 2.8]) { G.cbox(x + d, 0, z, .1, .012, 30, '#f2f2f2'); for (let k = -5; k < 6; k++) G.cbox(x + d * 1.04, 0, z + k * 2.8, .1, .1, .1, '#fff', TILE.ventanaLuz); } },
+  universidad(G, x, z) { const x0 = x - 6, z0 = z - 2; G.box(x0, 0, z0, x0 + 12, 2.95, z0 + 4, '#e8d9bb', TILE.pared); for (let k = 0; k < 12; k++) for (let n = 0; n < 3; n++) for (const s of [0, 1]) if (n || s || k < 4 || k > 7) G.wall(s, s ? z0 - .01 : z0 + 4.01, x0 + k, x0 + k + 1, .05 + n * .95, .95 + n * .95, TILE[n ? 'ventanaLuz' : 'ventana'], '#e8d9bb'); for (let k = 0; k < 2; k++) G.wall(0, z0 + 4.02, x - 1 + k, x + k, .15, 1.2, TILE.puerta, '#f3e6cc'); for (let k = 0; k < 6; k++) G.cbox(x - 2.5 + k, .15, z0 + 4.6, .2, 2.2, .2, '#fbf5e6'); for (let k = 0; k < 3; k++) G.box(x - 3.2 + k * .1, 0, z0 + 4, x + 3.2 - k * .1, .05 + k * .05, z0 + 5.2 - k * .15, '#d5c9b0'); G.box(x - 3, 2.35, z0 + 3.9, x + 3, 2.5, z0 + 4.9, '#f1e6cf'); G.quad([x - 3.1, 3.4, z0 + 4.72], [x + 3.1, 3.4, z0 + 4.72], [x, 4.5, z0 + 4.72], [x, 4.5, z0 + 4.72], [0, 0, 1], undefined, '#5a2430'); G.box(x0 - .1, 2.95, z0 - .1, x0 + 12.1, 3.1, z0 + 4.1, '#5a2430'); },
+  torreControl(G, x, z) { G.cbox(x, 0, z, 1.7, 4, 1.7, '#e9edf2', TILE.pared); for (let k = 0; k < 4; k++) G.cbox(x, .6 + k * .9, z, 1.74, .18, 1.74, '#1d4f8f'); G.cbox(x, 4, z, 3, .15, 3, '#cfd6dd'); G.cbox(x, 4.15, z, 2.7, .85, 2.7, '#fff', TILE.oficinaLuz); G.cbox(x, 5, z, 3, .3, 3, '#1d4f8f'); G.cbox(x, 5.3, z, .06, 1.3, .06, '#d62828'); },
+  manga(G, x, z) { for (let k = 0; k < 8; k++) G.cbox(x + 1.5 - k * .9, 0, z, .5, .012, .16, '#ffd23f'); },
+  escaner(G, x, z) { for (const d of [-1.05, 1.05]) G.cbox(x - .1, 0, z + d, .25, 1.35, .14, '#5c6672'); G.cbox(x - .1, 1.3, z, .25, .2, 2.24, '#5c6672'); G.cbox(x + 2.2, 0, z - 2.2, 1.8, .4, .7, '#30353d'); G.cbox(x + 2.2, .4, z - 2.2, .8, .5, .74, '#8a95a1'); for (let k = 0; k < 2; k++) G.cbox(x + 1.6 + k * 1.3, .4, z - 2.2, .34, .18, .4, ['#e11d74', '#ffd23f'][k]); },
+  asientos(G, x, z) { for (let k = -1; k < 2; k++) { G.cbox(x, .2, z + k * .3, .3, .05, .26, '#1d4f8f'); G.cbox(x + .15, .25, z + k * .3, .05, .28, .26, '#1d4f8f'); } G.cbox(x, 0, z, .06, .2, .9, '#777'); },
+  luces(G, x, z) { G.cbox(x, 0, z, .16, 4.4, .16, '#8a95a1'); G.cbox(x, 4.3, z, 1, .5, 1, '#fff', TILE.ventanaLuz); },
+  cancha(G, x, z, e) { const L = '#f4f7f0', q = (a, b, w, d) => G.cbox(x + a, 0, z + b, w, .012, d, L); q(0, -5, 16, .08); q(0, 5, 16, .08); q(0, 0, .08, 10); for (const s of [-1, 1]) { q(8 * s, 0, .08, 10); q(6 * s, 0, .08, 5); q(7 * s, 2.5, 2, .08); q(7 * s, -2.5, 2, .08); for (const d of [-1.5, 1.5]) G.cbox(x + 8.05 * s, 0, z + d, .08, 1, .08, '#fff'); G.cbox(x + 8.05 * s, .95, z, .08, .08, 3.08, '#fff'); for (let k = 0; k < 11; k++) G.cbox(x + 8.7 * s, 0, z - 1.5 + k * .3, .02, .95, .02, '#dfe6ea'); for (let k = 0; k < 4; k++) G.cbox(x + 8.7 * s, .05 + k * .28, z, .02, .02, 3, '#dfe6ea'); } for (let k = 0; k < 24; k++) { const a = k * .2618; q(Math.cos(a) * 1.5, Math.sin(a) * 1.5, .22, .08); } },
   sofa(G, x, z) { G.box(x - .4, 0, z - .45, x + .35, .25, z + .45, '#b5473f'); G.box(x - .4, .25, z - .45, x - .18, .55, z + .45, '#9a3a33'); G.box(x - .4, .25, z - .45, x + .35, .38, z - .33, '#8c352e'); G.box(x - .4, .25, z + .33, x + .35, .38, z + .45, '#8c352e'); },
   tele(G, x, z) { G.box(x - .2, 0, z - .38, x + .35, .26, z + .38, '#6b4528'); G.box(x - .15, .26, z - .28, x + .25, .7, z + .28, '#23252b'); G.wall(3, x - .16, z - .22, z + .22, .32, .65, TILE.oficinaLuz, '#9fe0ff'); },
   mesa(G, x, z) { G.cbox(x, .36, z, .62, .05, .62, '#c08a58'); for (const a of [-.25, .25]) for (const b of [-.25, .25]) G.cbox(x + a, 0, z + b, .05, .36, .05, '#7a5230'); G.cbox(x, .41, z, .16, .08, .16, '#e8e2d0'); G.mesh(ico, x, .52, z, .06, .06, .06, '#d62828'); },
@@ -205,6 +224,7 @@ function makeChunk(cx, cz) {
         const r = rnd(a, b);
         if (sea(a, b)) { if (b == 39) G.quad([a, -.5, b], [a + 1, -.5, b], [a + 1, 0, b + 1], [a, 0, b + 1], [0, 1, 0], undefined, '#cdb67a'); continue; }
         if (pier(a, b) && b < 40) { G.top(a, b, a + 1, b + 1, .02, TILE.madera, jit('#a87848', r)); if (b % 3 == 0) for (const q of [92.05, 94.95]) if (a == 92 || a == 94) G.cbox(q, -.5, b + .5, .12, .95, .12, '#6b4a30'); if (a == 92 || a == 94) { const q = a == 92 ? 92.05 : 94.95; G.box(q - .02, .38, b, q + .02, .42, b + 1, '#c08a58'); } continue; }
+        const sp = suelo(a, b); if (sp) { G.top(a, b, a + 1, b + 1, 0, TILE[sp[0]], jit(sp[1], r * .6 + .2)); solidoZona(G, a, b, r); continue; }
         const w = swamp(a, b), c = w ? (r < .3 ? '#3d6470' : '#557a48') : a >= 54 && b < 54 ? '#ecd9a0' : '#6aa84f';
         G.top(a, b, a + 1, b + 1, 0, TILE.pared, jit(c, r * r));
         if (c == '#6aa84f' && r > .6) for (let k = 0; k < 3; k++) { const gx = a + rnd(a, b, k + 1), gz = b + rnd(a, b, k + 4); G.quad([gx, 0, gz], [gx + .06, 0, gz], [gx + .05, .13, gz], [gx + .02, .13, gz], [0, 1, 0], undefined, r > .93 ? '#ffe36b' : '#86c364'); }
@@ -252,7 +272,7 @@ function makeChunk(cx, cz) {
     else if (a >= 82 && a <= 84 && b <= 78) { G.top(a, b, a + 1, b + 1, HH, TILE.liso, '#8f9aa5', true); G.top(a, b, a + 1, b + 1, HH + .08, TILE.pared, '#8f9aa5'); }
   }
   if (cx == 3 && cz == 3) { for (const q of [[73.8, 73.8, 82.2, 74], [73.8, 82, 82.2, 82.2], [73.8, 73.8, 74, 82.2], [82, 73.8, 82.2, 82.2]]) G.box(q[0], 1.12, q[1], q[2], 1.33, q[3], '#8c3f2c'); G.cbox(77.5, 1.08, 76.5, .5, .06, .5, '#fff', TILE.ventanaLuz); G.cbox(76, 1.08, 80, .4, .06, .4, '#fff', TILE.ventanaLuz); }
-  for (const f of FU) if (f.x >= x0 && f.x < x0 + CH && f.y >= z0 && f.y < z0 + CH) PROP[f.kind](G, f.x, f.y, f.v);
+  for (const f of [...FU, ...DE]) if (f.x >= x0 && f.x < x0 + CH && f.y >= z0 && f.y < z0 + CH) PROP[f.kind](G, f.x, f.y, f.v);
   /* Vías y andenes */
   if (97.5 >= x0 && 97.5 < x0 + CH) for (let b = Math.max(z0, 54); b < Math.min(z0 + CH, 87); b++) { G.cbox(97.2, .0, b + .5, .05, .05, 1, '#9aa0a8'); G.cbox(97.8, 0, b + .5, .05, .05, 1, '#9aa0a8'); for (const k of [.2, .7]) G.cbox(97.5, 0, b + k, .95, .025, .16, '#5a4030'); }
   for (const [sx, sz] of STA) if (sx >= x0 && sx < x0 + CH && sz >= z0 && sz < z0 + CH) { G.cbox(sx - 1.1, 1.5, sz, 1, .06, 3, '#1f4fbf'); for (const d of [-1.3, 1.3]) G.cbox(sx - 1.4, 0, sz + d, .06, 1.5, .06, '#444'); }
@@ -306,7 +326,7 @@ function daylight(tm, raining, dt, px, pz, inside) {
   let k = 0; while (DAY[k + 1][0] < tm) k++; const A = DAY[k], B = DAY[k + 1], f = (tm - A[0]) / (B[0] - A[0]), mix = (i, o) => o.copy(cA.set(A[i])).lerp(cB.set(B[i]), f), num = i => A[i] + (B[i] - A[i]) * f;
   rainK += ((raining ? 1 : 0) - rainK) * Math.min(1, dt * .8); night = num(6);
   mix(1, skyU.top.value).lerp(cA.copy(grey).multiplyScalar(.55 - night * .45), rainK * .8); mix(2, skyU.bot.value).lerp(cA.copy(grey).multiplyScalar(1 - night * .8), rainK * .8);
-  mix(3, sun.color); sun.intensity = num(4) * (1 - rainK * .65); hemi.intensity = num(5) * (inside ? 1.25 : 1); hemi.color.copy(skyU.bot.value).lerp(cA.set('#fff'), .5);
+  mix(3, sun.color); sun.intensity = num(4) * (1 - rainK * .65); hemi.intensity = num(5) * (inside ? 1.35 : 1); hemi.color.copy(skyU.bot.value).lerp(cA.set('#fff'), .5);
   const day = tm > 5.6 && tm < 19.8, q = day ? (tm - 5.6) / 14.2 : .35, a = q * Math.PI; skyU.sun.value.set(Math.cos(a), Math.sin(a) * .8 + .12, -.45).normalize();
   skyU.sunC.value.copy(sun.color).multiplyScalar(day ? 1 : .35); skyU.night.value = night; skyU.rain.value = rainK; skyU.t.value += dt;
   const s = 34 / 2048, X = Math.round(px / s) * s, Z = Math.round(pz / s) * s; sun.target.position.set(X, 0, Z); sun.position.set(X, 0, Z).addScaledVector(skyU.sun.value, 40);

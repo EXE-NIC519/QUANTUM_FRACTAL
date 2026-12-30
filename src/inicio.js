@@ -1,0 +1,18 @@
+/* Bucle principal */
+let last = 0, acc = 0, hudT = 0, slow = 0, frames = 0, fps0 = 0;
+function frame(now) {
+  requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000 || .016), t = now / 1000; last = now;
+  if (!panelOpen && !dive) { acc += dt; while (acc >= .04) { step(); acc -= .04; } if (started) movePlayer(dt); } else acc = 0;
+  hudT += dt; if (started && hudT > .1) { hudT = 0; refresh(); audioTick(); } if (dive) { buceo(dt, t); return; }
+  const first = camara(dt, t), dentro = started && !vuelo && !!bajoTecho(); updateChunks(camera.position.x, camera.position.z); daylight(tm, rain > 0, panelOpen ? .001 : dt, started ? p.x : camera.position.x + 6, started ? p.y : camera.position.z, dentro);
+  const term = dentro && p.x < 54; lamp.position.set(term ? p.x : dentro ? clamp(p.x, 76, 80) : P0.vx + Math.cos(p.a) * (drive ? 2.6 : 0), term ? 2 : dentro ? .95 : drive ? .7 : 1.4, term ? p.y : dentro ? 76.6 + (p.y > 78 ? 3 : 0) : P0.vy + Math.sin(p.a) * (drive ? 2.6 : 0)); lamp.intensity = dentro ? 2.2 : night * (drive ? 7 : 1.6);
+  seaU.cam.value.copy(camera.position); skyM.position.copy(camera.position); drawActors(panelOpen ? 0 : dt, first && started); drawRain(t, dentro); renderer.render(scene, camera); globo();
+  /* Ajuste automático: si el equipo no llega a 40 cuadros por segundo, baja la carga */
+  if (calidad == 'auto' && document.visibilityState == 'visible') { frames++; if (!fps0) fps0 = now; if (now - fps0 > 3000) { const f = frames * 1000 / (now - fps0); frames = 0; fps0 = now; if (f < 40) { if (ratio > 1.4) { ratio = 1.4; aplicar(); } else if (sombras) { sombras = false; aplicar(); } else if (ratio > 1) { ratio = 1; viewR = 2; aplicar(); } } } }
+}
+const guardado = load(); reset(guardado); tm = 17.6; T = { x: beto.x, y: beto.y }; P0.vx = 60; grafica(); updateChunks(90, 67.5, true);
+{ const real = { ...p }; p.x = 96; p.y = 67.5; for (let k = 0; k < 60; k++) step(); p = real; }
+function jugar(s) { reset(s); if (!s) save(); initSound(); ac?.resume?.(); updateChunks(p.x, p.y, true); started = true; $('titulo').hidden = true; $('hud').hidden = false; botones(); refresh(); if (!s) toast('Usá el joystick para acercarte a Don Muzzarella, el del traje negro.'); }
+if (guardado) { $('jugar').textContent = 'Continuar'; $('nueva').hidden = false; } $('jugar').onclick = () => jugar(load()); $('nueva').onclick = () => jugar();
+requestAnimationFrame(frame);
+if (location.hash == '#dev') self.__cc = { get alt() { return alt; }, set alt(v) { alt = v; }, get vuela() { return vuela; }, set subir(v) { subir = v; }, set bajar(v) { bajar = v; }, get viaje() { return viaje; }, get vuelo() { return vuelo; }, get partido() { return partido; }, get emp() { return emp; }, get trab() { return trab; }, get tit() { return tit; }, get multas() { return multas; }, get cars() { return cars; }, set cars(v) { cars = v; }, set people(v) { people = v; }, get say() { return say; }, get cam() { return camera.position; }, saltar, alternarVuelo, infraccion, EST, AIR, apoyo, alto, empezarPartido, despegar, aterrizar, estudiar, conseguir, CARR, JOBS, trabajar, step, movePlayer, mv, my, people, M, set m(v) { m = v; }, get bot() { return bot; }, get wanted() { return wanted; }, police, bucear, plano, celular, pausa, barber, turno, local, SH, get p() { return p; }, set tm(v) { tm = v; }, set yaw(v) { camYaw = v; }, set pitch(v) { camPitch = v; }, set rain(v) { rain = v; }, set coins(v) { coins = v; }, get T() { return T; }, teleport, accion, usar, start, renderer, NEW, spot, cell, nearHome, sea, state: () => ({ m, n, on, coins, drive, bike, cop: !!cop, wanted, time, cars: cars.length, people: people.length, tm, x: p.x, y: p.y, caso, sail, v: my.v, fz, proofs: proofs.length, dive: !!dive }) };

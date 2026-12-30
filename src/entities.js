@@ -28,7 +28,7 @@ const groundY = (x, y) => { if (sea(x, y)) return -.3; if (x < 54 || y < 54) ret
 
 function person3(o, L, y, d) {
   /* L: {shirt, pants, hair, skin, k, long, style, hairLen, beard, hat, swim, chain, badge, tool, pose} */
-  const S = .7 * (L.k || 1), sp = o.sp2 || 0, w = Math.min(1, sp / 1.6), sw = Math.sin(o.ph || 0) * .75 * w, bob = Math.abs(Math.cos(o.ph || 0)) * .025 * w, skin = L.skin || '#d9a07a', pants = L.pants || '#2c3e66', shoe = L.shoe || '#1d1d24', sit = L.pose == 'bici', swims = L.pose == 'nada';
+  const S = .7 * (L.k || 1), sp = o.sp2 || 0, w = Math.min(1, sp / 1.6), sw = Math.sin(o.ph || 0) * .75 * w, bob = Math.abs(Math.cos(o.ph || 0)) * .025 * w, skin = L.skin || '#d9a07a', pants = L.pants || '#2c3e66', shoe = L.shoe || '#1d1d24', sit = L.pose == 'bici', swims = L.pose == 'nada' || L.pose == 'vuela';
   at(o.vx ?? o.x, y + bob, o.vy ?? o.y, L.a ?? o.va, S, swims ? -1.15 : sit ? -.12 : 0);
   const legC = L.swim ? skin : pants, lA = sit ? .9 + Math.sin(o.ph * 1.2) * .45 : swims ? Math.sin(tick * .5) * .4 : sw, lB = sit ? .9 - Math.sin(o.ph * 1.2) * .45 : swims ? -lA : -sw;
   for (const [z, r] of [[-.08, lA], [.08, lB]]) { P('box', 0, .44, z, .13, .42, .13, legC, r, -.2); P('box', .035, .44, z, .22, .08, .14, L.swim ? skin : shoe, r, -.41); }
@@ -52,6 +52,7 @@ function person3(o, L, y, d) {
     if (L.suit) { P('box', .088, .67, 0, .012, .22, .1, '#fff'); P('box', .094, .65, 0, .012, .2, .035, '#c01f2f'); }
     if (L.badge && !L.chain) P('box', .092, .69, -.08, .012, .06, .05, '#ffd23f');
   }
+  if (L.pose == 'vuela' || L.capa) { const f = Math.sin(tick * .5) * .1; P('box', -.13, .8, 0, .03, .3, .32, '#e11d74', -.12 - f, -.15); P('box', -.17, .54, 0, .03, .34, .4, '#c41463', -.25 - f * 2, -.13); }
   if (L.moust) P('box', .137, .91, 0, .02, .03, .13, H);
 }
 function bike3(o, y) {
@@ -123,12 +124,29 @@ function drawActors(dt, first) {
   /* Tito y su vehículo */
   my.mine = 1; if (!drive) { my.va = my.a; my.vx = my.x; my.vy = my.y; } else { my.vx = P0.vx; my.vy = P0.vy; my.va = P0.va; }
   if (dd(my) < 40 && !(drive && first)) car3(my, 0, dd(my));
-  const y = groundY(px, py), wet = sea(p.x, p.y) && !sail;
-  if (!drive && !sail && !first) { if (bike) bike3(P0, y); person3(P0, { ...titoLook(), pose: bike ? 'bici' : wet ? 'nada' : '' }, wet ? -.28 : y + (bike ? .1 : 0), 1); }
+  const y = groundY(px, py), wet = enAgua() && !sail;
+  if (!drive && !sail && !vuelo && !first) { if (bike) bike3(P0, Math.max(y, alt)); person3(P0, { ...titoLook(), pose: vuela && alt > .3 ? 'vuela' : bike ? 'bici' : wet ? 'nada' : '', capa: vuela }, wet ? -.28 : Math.max(y, alt) + (bike ? .1 : 0) + (vuela && alt > .3 ? .35 : 0), 1); }
   if (drive && first) { at(P0.vx, 0, P0.vy, P0.va, 1); P('box', .42, .3, 0, .4, .04, .56, my.c); }
   /* Objetivo */
-  const c = on ? M[m % M.length].c : '#ffd23f'; beamM.visible = Math.hypot(T.x - px, T.y - py) > (on ? 1.3 : 9); beamM.position.set(T.vx ?? T.x, 0, T.vy ?? T.y); beamM.material.color.set(c); beamM.material.opacity = .28 + Math.sin(tick * .15) * .08;
-  if (on) { const run = M[m % M.length].run; if (run) { vis(T, dt); person3(T, { shirt: '#e8f0ff', hair: '#d9b25f', pants: '#8a3b34', hat: '#e8403a' }, groundY(T.vx, T.vy), 5); } else { T.vx = T.x; T.vy = T.y; at(T.x, .45, T.y, tick * .06, 1); const k = M[m % M.length].obj; if (k == 'maletin') { P('box', 0, 0, 0, .12, .26, .38, '#5b3520'); P('box', 0, .16, 0, .05, .05, .14, '#ffd23f'); } else if (k == 'aro') { for (let n = 0; n < 16; n++) { const a = n * .3927; P('luz', 0, .35 + Math.sin(a) * .7, Math.cos(a) * .7, .08, .15, .15, n % 2 ? '#fff' : c); } } else if (k == 'gato') { P('box', 0, -.1, 0, .3, .14, .14, '#e08a3a'); P('box', .18, .02, 0, .14, .13, .14, '#e08a3a'); for (const z of [-.045, .045]) P('box', .17, .11, z, .04, .07, .04, '#e08a3a'); } else P('box', 0, 0, 0, .24, .24, .24, c, .78); } at(T.vx, 1.5 + Math.sin(tick * .12) * .1, T.vy, tick * .08, 1); P('luz', 0, 0, 0, .16, .16, .16, c, .785, 0, .785); }
+  const c = on ? cur().c : viaje ? '#7fd0ff' : emp ? '#5af0c8' : '#ffd23f'; beamM.visible = !vuelo && !partido && Math.hypot(T.x - px, T.y - py) > (on || viaje || emp ? 1.3 : 9); actoresZona(dt, who, dd, R); beamM.position.set(T.vx ?? T.x, 0, T.vy ?? T.y); beamM.material.color.set(c); beamM.material.opacity = .28 + Math.sin(tick * .15) * .08;
+  if (on && !cur().esp) { const run = cur().run; if (run) { vis(T, dt); person3(T, { shirt: '#e8f0ff', hair: '#d9b25f', pants: '#8a3b34', hat: '#e8403a' }, groundY(T.vx, T.vy), 5); } else { T.vx = T.x; T.vy = T.y; at(T.x, .45, T.y, tick * .06, 1); const k = cur().obj; if (k == 'maletin') { P('box', 0, 0, 0, .12, .26, .38, '#5b3520'); P('box', 0, .16, 0, .05, .05, .14, '#ffd23f'); } else if (k == 'aro') { for (let n = 0; n < 16; n++) { const a = n * .3927; P('luz', 0, .35 + Math.sin(a) * .7, Math.cos(a) * .7, .08, .15, .15, n % 2 ? '#fff' : c); } } else if (k == 'gato') { P('box', 0, -.1, 0, .3, .14, .14, '#e08a3a'); P('box', .18, .02, 0, .14, .13, .14, '#e08a3a'); for (const z of [-.045, .045]) P('box', .17, .11, z, .04, .07, .04, '#e08a3a'); } else P('box', 0, 0, 0, .24, .24, .24, c, .78); } at(T.vx, 1.5 + Math.sin(tick * .12) * .1, T.vy, tick * .08, 1); P('luz', 0, 0, 0, .16, .16, .16, c, .785, 0, .785); }
   flush();
 }
 let doorK = 0;
+/* --- Aeropuerto, universidad, estadios y avión --- */
+const LOOK = { ventas: { shirt: '#e11d74', hair: '#4a2a18', long: 1 }, checkin: { shirt: '#1d4f8f', hair: '#15110f', skin: '#9a6440' }, segu: { shirt: '#f2f2f2', hat: '#1c2433', badge: 1, pants: '#1c2433' }, migra: { shirt: '#17633f', hat: '#0e4229', badge: 1 }, puerta: { shirt: '#1d4f8f', hair: '#d9b25f', long: 1 }, shop: { shirt: '#ffd23f', hair: '#8a4a22' }, viajero: { shirt: '#7b4fb5', hair: '#4a2a18' }, alumno: { shirt: '#f2b134', hair: '#15110f' }, profe: { shirt: '#5a2430', sleeve: '#5a2430', hair: '#ccc', suit: 1, beard: .7 }, pista: { shirt: '#ff8c1a', hat: '#ffd23f', pants: '#33363d' } };
+function avion3(o, k = 1) {
+  at(o.x, o.z + .62, o.y, o.a, k, o.pitch || 0, o.roll || 0); const w = '#f4f7fa', b = '#1d4f8f', rosa = '#e11d74';
+  P('box', 0, 0, 0, 4.4, .72, .72, w); P('box', 2.35, -.04, 0, .5, .56, .56, w); P('box', 2.62, -.08, 0, .24, .36, .36, w); P('box', 0, -.18, 0, 4.42, .1, .73, rosa); P('box', -2.5, .08, 0, .8, .4, .4, w);
+  P('box', 2.38, .12, 0, .3, .16, .5, '#26324a'); for (let i = -5; i < 6; i++) P(night > .3 ? 'luz' : 'box', i * .34, .08, 0, .16, .16, .74, night > .3 ? '#ffe2a0' : '#6fa6c4');
+  for (const s of [-1, 1]) { P('box', -.1, -.2, s * 1.4, 1, .08, 2.4, '#dfe6ec', 0, 0, 0, s * .28); P('box', -2.6, .2, s * .6, .5, .06, 1, '#dfe6ec', 0, 0, 0, s * .28); P('cyl', .15, -.36, s * 1.15, .3, .8, .3, b, 1.571); P('luz', -.45, -.17, s * 2.6, .1, .07, .07, s > 0 ? '#2aff7a' : '#ff3030'); if (o.z < 3) { P('cyl', -.3, -.52, s * .35, .26, .1, .26, '#16161a', 0, 0, 1.571); P('box', -.3, -.4, s * .35, .05, .24, .05, '#888'); } }
+  P('box', -2.55, .6, 0, .7, .9, .08, rosa, .35); P('luz', -2.75, 1.08, 0, .05, .05, .05, tick % 20 < 5 ? '#ff3030' : '#802020'); if (o.z < 3) P('cyl', 1.8, -.52, 0, .2, .1, .2, '#16161a', 0, 0, 1.571);
+}
+function actoresZona(dt, who, dd, R) {
+  for (const o of STAFF) if (dd(o) < R) who(o, LOOK[o.r]);
+  const av = vuelo || AVION; if (dd(av) < 70) { avion3(av); if (!vuelo) { at(24.7, 0, 97, 0, 1); for (let k = 0; k < 4; k++) P('box', .1 - k * .17, .08 + k * .09, 0, .2, .05, .5, '#cfd6dd'); } }
+  for (const a of [44, 40, 32]) if (g[96][a] && Math.hypot(a - camera.position.x, 97 - camera.position.z) < R) { at(a + .5, 0, 97, 0, 1); for (const z of [-.9, .9]) P('box', 0, .3, z, .12, .6, .12, '#444'); P('box', 0, .45, 0, .06, .1, 1.8, '#d62828'); for (let k = -2; k < 3; k++) P('box', 0, .45, k * .36, .065, .102, .16, '#fff'); }
+  for (const e of EST) if (dd({ x: e.cx, y: e.cy }) < 32) { const b = e.b; vis(b, dt); at(b.vx, .13, b.vy, 0, 1); P('ball', 0, 0, 0, .26, .26, .26, '#fff', -(b.x + b.y) * 6); P('box', 0, 0, 0, .19, .19, .19, '#222', -(b.x + b.y) * 6); }
+  if (partido) for (const o of partido.jug) who(o, { shirt: o.arq ? '#39d98a' : o.eq ? '#33363d' : '#e11d74', sleeve: o.arq ? '#39d98a' : undefined, pants: '#fff', hair: o.h, skin: o.s });
+  if (vuelo?.aros) vuelo.aros.forEach((o, i) => { if (dd(o) > 90) return; at(o.x, o.z, o.y, o.a, 1); const c = i ? '#fff3da' : '#39d98a'; for (let n = 0; n < 20; n++) { const a = n * .31416; P('luz', 0, Math.sin(a) * 2.3, Math.cos(a) * 2.3, .18, .3, .3, n % 2 ? c : '#e11d74'); } });
+}
