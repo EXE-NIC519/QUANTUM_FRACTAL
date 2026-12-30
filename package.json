@@ -1,0 +1,26 @@
+{
+  "name": "ciudad-cubo-2003",
+  "version": "1.0.0",
+  "description": "Ciudad Cubo 2003: juego 3D de mundo abierto",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EXE-NIC519/QUANTUM_FRACTAL.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/EXE-NIC519/QUANTUM_FRACTAL/issues"
+  },
+  "homepage": "https://github.com/EXE-NIC519/QUANTUM_FRACTAL#readme",
+  "devDependencies": {
+    "@fontsource/lilita-one": "^6.0.0",
+    "@fontsource/nunito": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  },
+  "private": true
+}

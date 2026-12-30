@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ciudad Cubo 2003</title>
+<meta name="claude:search" content="Ciudad Cubo 2003 es un juego 3D de mundo abierto en un barrio porteño de cubos, con pizzerías, heladerías, playa y tren. Manejás a Tito Ladrillo a pie, en bici o en auto, y cumplís encargos de un jefe mafioso de caricatura. Se juega en celular o computadora, con día, noche, lluvia, minijuegos y guardado automático.">
+<style>/*CSS*/</style></head><body>
+<canvas id="c" aria-label="Vista 3D de la ciudad"></canvas>
+<canvas id="buceo" hidden></canvas>
+<div id="sinGL" hidden>Este navegador no tiene activada la aceleración 3D (WebGL). Probá con Chrome o Safari actualizado.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bici" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16l4-7h6l3 7M9.500 9l3 7h-7M12.500 16l3.500-7M14 6h2.500M8 7h3"/></g></symbol>
+<symbol id="i-cel" viewBox="0 0 24 24"><rect x="6" y="1.500" width="12" height="21" rx="3" fill="currentColor"/><rect x="8" y="4" width="8" height="6.500" fill="#9db88a"/><path d="M9 14h.5M11.800 14h.5M14.500 14h.5M9 17h.5M11.800 17h.5M14.500 17h.5M9 20h.5M11.800 20h.5M14.500 20h.5" stroke="#fff3da" stroke-width="1.800"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/></symbol>
+<symbol id="i-pausa" viewBox="0 0 24 24"><path d="M7 4h3.500v16H7zM13.500 4H17v16h-3.500z" fill="currentColor"/></symbol>
+</defs></svg>
+<div id="hud" hidden>
+  <div id="arriba">
+    <div id="izq"><div class="fila"><span id="plata"><i></i><b>20</b></span><span id="hora">Día 9:00</span></div>
+      <div id="mision"><b></b><span></span></div>
+      <div id="busca" hidden><b>Te busca la policía</b><i><u></u></i></div></div>
+    <div id="der"><button id="mapa" aria-label="Abrir mapa"><canvas id="mini" width="232" height="232"></canvas></button><button id="pausa" class="red" aria-label="Pausa"><svg><use href="#i-pausa"/></svg></button></div>
+  </div>
+  <div id="globo" hidden></div>
+  <div id="aviso" role="status" aria-live="polite"></div>
+  <div id="joy" aria-label="Joystick para moverte"><i></i></div>
+  <div id="botones">
+    <button id="accion" hidden></button>
+    <div class="fila"><button id="b" class="red" aria-label="Bici"><svg><use href="#i-bici"/></svg></button><button id="v" class="red" aria-label="Cambiar cámara"><svg><use href="#i-cam"/></svg></button><button id="f" class="red" aria-label="Celular"><svg><use href="#i-cel"/></svg></button></div>
+  </div>
+</div>
+<section id="titulo">
+  <h1>Ciudad Cubo <span>2003</span></h1>
+  <div class="menu"><p>Sos Tito Ladrillo. Don Muzzarella tiene trabajo para vos.</p><button id="jugar" class="gr">Jugar</button><button id="nueva" hidden>Partida nueva</button>
+  <small>Celular: joystick para moverte, deslizá la pantalla para mirar. Compu: WASD, mouse, E acción, B bici, F celular, C cámara, M mapa.</small></div>
+</section>
+<div id="panel" hidden><div id="hoja" role="dialog" aria-modal="true" aria-labelledby="pt"><h2 id="pt"></h2><div id="pc"></div><div id="pb"></div></div></div>
+<script>/*THREE*/</script>
+<script>
+(async () => {
+"use strict";
+try { await Promise.all([document.fonts.load('40px "Lilita One"'), document.fonts.load('700 16px "Nunito"')]); } catch (e) { }
+/*JS*/
+})();
+</script>
+</body></html>
