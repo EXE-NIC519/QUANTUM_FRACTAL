@@ -32,6 +32,8 @@ svg{width:28px;height:28px;display:block;margin:auto}
 .red{width:54px;height:54px;border-radius:50%;padding:0}
 #poder{background:var(--rosa);color:#fff}.red.on{background:var(--rosa);color:#fff}
 #globo{position:absolute;left:0;top:0;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:4px 10px;font-size:14px;max-width:230px;text-align:center;will-change:transform}
+#letra{position:absolute;left:50%;bottom:max(190px,29vh);translate:-50% 0;width:min(92vw,560px);padding:12px 16px;border-radius:16px;background:rgba(20,40,80,.86);border:3px solid #74acdf;color:#fff;text-align:center}#letra b{display:block;font:400 24px/1.15 "Lilita One",Impact,sans-serif}#letra span{display:block;min-height:18px;margin-top:5px;font-size:14px;color:#cfe4f7}#letra.canta b{color:#ffd23f}#letra[hidden]{display:none}
+.kar{position:relative;height:18px;border:3px solid var(--ink);border-radius:9px;background:#cfd8e6;margin:4px 34px 26px 4px}.kar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#8a6a3a,#39b36b 50%,#ffd23f)}.kar b{position:absolute;top:18px;translate:-50% 0;font-size:13px;white-space:nowrap}
 #aviso{position:absolute;left:50%;top:58%;translate:-50% 0;width:max-content;max-width:min(88vw,430px);padding:11px 18px;border-radius:14px;background:var(--ink);color:var(--cream);text-align:center;opacity:0;transition:opacity .25s}
 #aviso.ver{opacity:1}#aviso.bien{background:#17633f}#aviso.mal{background:#a3202c}
 #joy{position:absolute;left:max(18px,env(safe-area-inset-left,0px));bottom:max(22px,env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(43,27,61,.38);border:3px solid rgba(255,243,218,.75);touch-action:none}

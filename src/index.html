@@ -27,6 +27,7 @@
     <div id="der"><button id="mapa" aria-label="Abrir mapa"><canvas id="mini" width="232" height="232"></canvas></button><div class="fila"><button id="rumbo" aria-label="Brújula y GPS">Norte</button><button id="pausa" class="red" aria-label="Pausa"><svg><use href="#i-pausa"/></svg></button></div><button id="linea" hidden></button></div>
   </div>
   <div id="nombres"></div><div id="globo" hidden></div>
+  <div id="letra" hidden aria-live="off"><b></b><span></span></div>
   <div id="aviso" role="status" aria-live="polite"></div>
   <div id="barraB" hidden><button id="matB" aria-label="Elegir material"><i></i>Material</button><button id="romperB">Romper</button></div>
   <div id="joy" aria-label="Joystick para moverte"><i></i></div>
@@ -42,6 +43,7 @@
   <small id="version"></small><small>Celular: joystick para moverte, deslizá la pantalla para mirar. Compu: WASD, mouse, E acción, espacio salta, V vuela, B vehículos, F celular, C cámara, M mapa, Z poder o láser.</small></div>
 </section>
 <div id="panel" hidden><div id="hoja" role="dialog" aria-modal="true" aria-labelledby="pt"><h2 id="pt"></h2><div id="pc"></div><div id="pb"></div></div></div>
+<script type="text/plain" id="himnoA">/*HIMNO*/</script>
 <script>/*THREE*/</script>
 <script>
 (async () => {

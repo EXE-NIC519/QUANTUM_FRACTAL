@@ -1,0 +1,33 @@
+/* ===== HIMNO NACIONAL ARGENTINO =====
+   Letra de Vicente López y Planes, música de Blas Parera (1813). La música es assets/himno.mp3, si está: la grabación de la Banda de la Marina
+   de los Estados Unidos, de dominio público (Wikimedia Commons). Sin ese archivo el acto va solo con la letra. Cada verso lleva el segundo en que empieza y termina en esa grabación. */
+const LETRA = [[64, 71, 'Oíd, mortales, el grito sagrado:'], [72, 77, '¡Libertad! ¡Libertad! ¡Libertad!'], [78, 84, 'Oíd el ruido de rotas cadenas,'], [85, 89, 'ved en trono a la noble igualdad.'], [90, 97, 'Ya su trono dignísimo abrieron'], [97, 102.5, 'las Provincias Unidas del Sud,'], [104.5, 109, 'y los libres del mundo responden:'], [110, 114.5, '¡Al gran pueblo argentino, salud!'], [115, 120, '¡Al gran pueblo argentino, salud!'], [121, 127, 'Y los libres del mundo responden:'], [128, 133, '¡Al gran pueblo argentino, salud!'], [133, 140, 'Y los libres del mundo responden:'], [141, 147, '¡Al gran pueblo argentino, salud!'], [170.5, 174.5, 'Sean eternos los laureles'], [175.5, 178.5, 'que supimos conseguir,'], [179, 185, 'que supimos conseguir.'], [186, 195, 'Coronados de gloria vivamos,'], [196, 199, '¡o juremos con gloria morir!'], [200, 203, '¡o juremos con gloria morir!'], [204, 209, '¡o juremos con gloria morir!']], FINH = 213, FINALH = 168;
+const CORO = [['#74acdf', '#15110f', 0], ['#fff', '#6b4a30', 1], ['#f2b134', '#b5451b', 0], ['#39a86b', '#15110f', 1], ['#e8403a', '#cfc9c0', 0], ['#fff', '#2b1a10', 1], ['#3f7fd9', '#6b4a30', 1], ['#ffc2dd', '#d9b04a', 1]];
+const musH = $('himnoA').textContent.trim(); let him = null, himOk = false; const segH = () => him ? him.desde + ac.currentTime - him.t0 : 0;
+function himno() { abrir('Himno Nacional Argentino', '<p>Letra de Vicente López y Planes, música de Blas Parera. Se aprobó el 11 de mayo de 1813: por eso ese día es el Día del Himno.</p>', [['Izar la bandera y cantar el final', () => cantaH(FINALH), 'Sean eternos los laureles…', 'gr'], ['Leer la letra', () => abrir('Himno Nacional Argentino', `<p style="line-height:1.6">${[...new Set(LETRA.map(l => l[2][0].toUpperCase() + l[2].slice(1)))].slice(0, 8).join('<br>')}<br><br>Coro<br>Sean eternos los laureles<br>que supimos conseguir.<br>Coronados de gloria vivamos,<br>¡o juremos con gloria morir!</p>${musH ? '<p><small>Grabación: Banda de la Marina de los Estados Unidos, dominio público.</small></p>' : ''}`, [['Cantar el final', () => cantaH(FINALH), '', 'gr'], ['Volver', himno]])], ['Cerrar', cerrar]]); }
+async function cantaH(desde) {
+  if (inv || !libre8() || him) return inv ? toast('Primero echemos a los extraterrestres.') : undefined; if (musH && !snd) return toast('El sonido está apagado. Prendelo en Pausa, Sonido y voces.'); initSound(); if (!ac) return toast('Este navegador no puede reproducir el himno.'); cerrar(); toast('Preparando la ceremonia…');
+  let b; try { await ac.resume(); if (musH) { const t = atob(musH), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); b = await ac.decodeAudioData(u.buffer); } } catch (e) { return toast('No se pudo abrir la grabación del himno.', 'mal'); } if (him || inv || viaj8 || vuelo || cohete || musH && !snd) return;
+  drive = bike = vuela = false; if (panelOpen) cerrar(); teleport(66.5, 76.2, -1.571); camYaw = -1.571; try { speechSynthesis.cancel(); } catch (e) { }
+  const s = ac.createBufferSource(), g1 = ac.createGain(); if (b) s.buffer = b; g1.gain.value = .85; s.connect(g1).connect(ac.destination); him = { s, g: g1, desde, t0: ac.currentTime + .1, mus, x: p.x, y: p.y }; s.start(him.t0, b ? desde : 0); mus = false; izada = 0; botones(); refresh();
+}
+function finH(todo) { if (!him) return; const h = him; him = null; try { h.g.gain.setTargetAtTime(0, ac.currentTime, .15); h.s.stop(ac.currentTime + .8); } catch (e) { } mus = h.mus; izada = 1; camFija = null; $('letra').hidden = true; botones(); if (todo) { toast('¡Viva la Patria!', 'bien'); if (!himOk) { himOk = true; suma('re', 2); save(); } } }
+function pasoH() {
+  if (!him) return; const t = segH(); if (t > FINH) return finH(1); if (musH && !snd || !started || document.visibilityState == 'hidden' || dist(p, him) > 4 || inv || viaj8) return finH(); sayT = 0; say = '';
+  izada = clamp((t - him.desde) / (FINH - 12 - him.desde), 0, 1); const k = clamp((t - him.desde) / (FINH - him.desde), 0, 1), v = innerWidth < innerHeight; camFija = { p: [66.5 + Math.sin(t * .05) * 1.5, 1.55 + k * .5, 80.7], l: [66.8, 1.75 + izada * .75, 74.6], f: v ? 80 : 60, him: 1 };
+}
+/* La letra se actualiza diez veces por segundo; el verso que viene se muestra un poco antes */
+function letraH() { const L = $('letra'); if (!him) return void (L.hidden = true); const t = segH(), i = LETRA.findIndex(l => t < l[1] + .4), l = LETRA[i], ya = l && t >= l[0] - .5; L.hidden = !!panelOpen; L.className = ya ? 'canta' : ''; set(L.children[0], !l ? '¡Viva la Patria!' : ya ? l[2] : l[0] - t > 9 ? '♪' : 'Preparate…'); set(L.children[1], !l ? '' : ya ? LETRA[i + 1]?.[2] ?? '' : l[2]); }
+const movePlayerH = movePlayer; movePlayer = function (dt) { if (him) return; movePlayerH(dt); };
+const accionNueva6 = accionNueva; accionNueva = function () { return him ? ['Terminar', () => finH()] : accionNueva6(); };
+const accion6 = accion; accion = function () { return him ? ['Terminar', () => finH()] : accion6(); };
+const pasoNuevo7 = pasoNuevo; pasoNuevo = function () { pasoNuevo7(); pasoH(); };
+const refresh3 = refresh; refresh = function () { refresh3(); letraH(); if (him) $('mision').hidden = true; };
+const botonesH = botones; botones = function () { botonesH(); if (him) for (const k of ['saltar', 'volar', 'b', 'bajar', 'poder']) $(k).hidden = true; };
+const placaBandera1 = placaBandera; placaBandera = function () { himno(); };
+const dibujaNuevo7 = dibujaNuevo; dibujaNuevo = function (dt, who, dd, R) {
+  dibujaNuevo7(dt, who, dd, R); if (!him) return; const t = segH(), canta = LETRA.some(l => t >= l[0] && t < l[1]);
+  CORO.forEach(([c, h, f], i) => { const o = him['c' + i] ||= { x: 66.5 + (i < 4 ? [-2.1, -1.05, 1.05, 2.1][i] : [-2.6, -1.55, 1.55, 2.6][i - 4]), y: i < 4 ? 76.2 : 76.8, a: -1.571 }; who(o, { shirt: c, hair: h, fem: f, long: f, pants: '#33507a', skin: SKIN[i % SKIN.length], k: .94 + i % 3 * .05, pose: canta && t > 170 ? 'saludo' : '' }); });
+  if (t > FINH - 14) for (let k = 0; k < 26; k++) { const q = (tick * .012 + k * .137) % 1, a = k * 2.4; at(66.5 + Math.cos(a) * (1 + k % 5 * .6), 4.6 - q * 4.4, 76.8 + Math.sin(a) * (1 + k % 4 * .5), tick * .1 + k, 1, q * 9); P('box', 0, 0, 0, .09, .02, .07, k % 3 ? '#74acdf' : '#fff'); }
+};
+document.addEventListener('visibilitychange', () => { if (him && document.visibilityState == 'hidden') finH(); });

@@ -38,6 +38,8 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/chistes.js`: comediantes, chistes y álbum de memes
 - `src/mundo5.js`: Villa Olímpica, terrenos nuevos y locales de oficios
 - `src/pampa.js`: continente de 9000 × 9000 calculado por funciones (relieve, rutas, vías, 72 ciudades y pueblos)
+- `src/himno.js`: Himno Nacional con letra sincronizada. Música opcional en `assets/himno.mp3` (todavía falta): Banda de la Marina de EE. UU., dominio público (Wikimedia Commons, «Himno Nacional Argentino instrumental.ogg»)
+- `src/graficos.js`: relieve, reflejos, lluvia en la calle, hojas y resplandor, en tres niveles
 - `src/gps.js`: brújula, recorridos a pie de calle e indicaciones con voz
 - `src/continente.js`: dibujo del continente y minimapa local
 - `src/mundo6.js`: locales de ciudad grande, terminal de trenes y casa por fuera

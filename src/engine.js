@@ -104,9 +104,9 @@ class Geo {
   box(x0, y0, z0, x1, y1, z1, col, uv) { this.wall(0, z1, x0, x1, y0, y1, uv, col); this.wall(1, z0, x0, x1, y0, y1, uv, col); this.wall(2, x1, z0, z1, y0, y1, uv, col); this.wall(3, x0, z0, z1, y0, y1, uv, col); this.top(x0, z0, x1, z1, y1, uv, col); }
   /* caja centrada en planta */
   cbox(x, y, z, w, h, d, col, uv) { this.box(x - w / 2, y, z - d / 2, x + w / 2, y + h, z + d / 2, col, uv); }
-  mesh(base, x, y, z, sx, sy, sz, col) {
+  mesh(base, x, y, z, sx, sy, sz, col, HO) {
     const P = base.attributes.position, M = base.attributes.normal, k = this.p.length / 3, h = hex(col), T = TILE.liso, mu = (T[0] + T[2]) / 2, mv = (T[1] + T[3]) / 2;
-    for (let j = 0; j < P.count; j++) { const yy = P.getY(j), s = .72 + .28 * (yy + 1) / 2; this.p.push(x + P.getX(j) * sx, y + yy * sy, z + P.getZ(j) * sz); this.n.push(M.getX(j), M.getY(j), M.getZ(j)); this.c.push(h[0] * s, h[1] * s, h[2] * s); this.u.push(mu, mv); this.i.push(k + j); }
+    for (let j = 0; j < P.count; j++) { const yy = P.getY(j), s = .72 + .28 * (yy + 1) / 2; this.p.push(x + P.getX(j) * sx, y + yy * sy, z + P.getZ(j) * sz); this.n.push(M.getX(j), M.getY(j), M.getZ(j)); this.c.push(h[0] * s, h[1] * s, h[2] * s); HO ? this.u.push(HO[0] + (P.getX(j) * .5 + .5) * (HO[2] - HO[0]), HO[1] + (P.getY(j) * .35 + P.getZ(j) * .15 + .5) * (HO[3] - HO[1])) : this.u.push(mu, mv); this.i.push(k + j); }
   }
   build(mat) { const b = new THREE.BufferGeometry(); for (const [n, a, s] of [['position', this.p, 3], ['normal', this.n, 3], ['uv', this.u, 2], ['color', this.c, 3]]) b.setAttribute(n, new THREE.Float32BufferAttribute(a, s)); b.setIndex(this.i); const m = new THREE.Mesh(b, mat); m.receiveShadow = true; return m; }
 }

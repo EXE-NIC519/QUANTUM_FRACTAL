@@ -7,9 +7,9 @@ function frame(now) {
   const first = camara(dt, t), dentro = started && !vuelo && !!bajoTecho(); updateChunks(camera.position.x, camera.position.z); daylight(tm, rain > 0, panelOpen ? .001 : dt, started ? p.x : camera.position.x + 6, started ? p.y : camera.position.z, dentro);
   cieloLunar(dt); climaE(panelOpen ? 0 : dt, dentro);
   const term = dentro && p.x < 54; lamp.position.set(term ? p.x : dentro ? clamp(p.x, 76, 80) : P0.vx + Math.cos(p.a) * (drive ? 2.6 : 0), term ? 2 : dentro ? .95 : drive ? .7 : 1.4, term ? p.y : dentro ? 76.6 + (p.y > 78 ? 3 : 0) : P0.vy + Math.sin(p.a) * (drive ? 2.6 : 0)); lamp.intensity = dentro ? 2.2 : night * (drive ? 7 : 1.6);
-  seaU.cam.value.copy(camera.position); skyM.position.copy(camera.position); drawActors(panelOpen ? 0 : dt, first && started); drawRain(t, dentro || estac == 'invierno' && enBarrio(p.x, p.y)); renderer.render(scene, camera); globo(); nombres();
+  seaU.cam.value.copy(camera.position); skyM.position.copy(camera.position); drawActors(panelOpen ? 0 : dt, first && started); drawRain(t, dentro || estac == 'invierno' && enBarrio(p.x, p.y)); dibuja3(); globo(); nombres();
   /* Ajuste automático: si el equipo no llega a 40 cuadros por segundo, baja la carga */
-  if (calidad == 'auto' && document.visibilityState == 'visible') { frames++; if (!fps0) fps0 = now; if (now - fps0 > 3000) { const f = frames * 1000 / (now - fps0); frames = 0; fps0 = now; if (f < 40) { if (ratio > 1.4) { ratio = 1.4; aplicar(); } else if (sombras) { sombras = false; aplicar(); } else if (ratio > 1) { ratio = 1; viewR = 2; aplicar(); } } } }
+  if (calidad == 'auto' && document.visibilityState == 'visible') { frames++; if (!fps0) fps0 = now; if (now - fps0 > 3000) { const f = frames * 1000 / (now - fps0); frames = 0; fps0 = now; if (gfx > 1 && f < 50) ponGfx(1); else if (f < 40) { if (ratio > 1.4) { ratio = 1.4; aplicar(); } else if (sombras) { sombras = false; ponGfx(0); aplicar(); } else if (ratio > 1) { ratio = 1; viewR = 2; aplicar(); } } } }
 }
 const guardado = load(); reset(guardado); tm = 17.6; T = { x: beto.x, y: beto.y }; P0.vx = 60; grafica(); updateChunks(90, 67.5, true);
 { const real = { ...p }; p.x = 96; p.y = 67.5; for (let k = 0; k < 60; k++) step(); p = real; }

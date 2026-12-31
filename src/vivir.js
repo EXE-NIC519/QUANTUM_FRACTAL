@@ -117,7 +117,7 @@ function pasoVoley() {
 /* --- Charlar y jugar con cualquiera de la calle --- */
 const NOMN = [['Beto', 'Rama', 'Nahuel', 'Santi', 'Fede', 'Lauti', 'Pipa'], ['Caro', 'Lu', 'Agus', 'Sofi', 'Vale', 'Mili', 'Pau']];
 function charla(o, msg) { o.n ||= pick(NOMN[o.f ? 1 : 0]); abrir(o.n, `<p>${msg || `«¡Hola, ${yo()}!»`}</p>`, [['Jugar a algo', () => juegos(o), '', 'gr'], ['Charlar', () => charla(o, `«${pick(isla(p.x, p.y)?.hola || LINES)}»`)], ['Convidar un alfajor', () => { if (!moch[4]) return charla(o, 'No te quedan alfajores. Se compran en el súper.'); if (!--moch[4]) delete moch[4]; charla(o, `«¡Gracias, ${yo()}! Sos lo más.»`); }], ['Chau', cerrar]]); }
-const accion = () => accion0() || accionCalle() || (() => { if (vuelo || drive || sail || dive || partido || voley || bike || on || alt > .8) return null; const o = people.find(o => !o.swim && dist(o, p) < 1.15); return o ? ['Hablar', () => charla(o)] : null; })();
+let accion = () => accion0() || accionCalle() || (() => { if (vuelo || drive || sail || dive || partido || voley || bike || on || alt > .8) return null; const o = people.find(o => !o.swim && dist(o, p) < 1.15); return o ? ['Hablar', () => charla(o)] : null; })();
 
 /* --- Dibujos --- */
 const ry0 = 1.571;
