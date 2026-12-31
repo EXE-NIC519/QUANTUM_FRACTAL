@@ -6,6 +6,9 @@ require('./lib.cjs')({ width: 300, height: 500 }, 'alta', async p => {
   for (const n of [2, 1, 0]) for (const [t, s] of [['de día', 'rain=0;rainK=0;tm=12'], ['con lluvia', 'rain=900;rainK=1'], ['de noche', 'rain=0;rainK=0;tm=23']]) { await E(`ponGfx(${n});${s};0`); await p.waitForTimeout(250); const [m, c] = await mira(); ok(`nivel ${n} ${t}`, m > 12 && m < 235 && c > 40, [m, c]); }
   ok('la placa no protesta', !ruido.length, ruido.slice(0, 3));
   await E("ponGfx(2);sinPost=true;ponGfx(2);0"); ok('si no lo soporta, baja solo', await E('gfx==1&&!rtA')); await E("sinPost=false;grafica('baja');0"); ok('Livianos queda como antes', await E('gfx==0&&ratio==1')); await E("grafica('alta');0"); ok('vuelve a Altos', await E('gfx==2'));
+  await E("renderer.debug.onShaderError();0"); await p.waitForTimeout(200); ok('si un material no compila, vuelve a los de siempre', await E('gfx==0')); await E("malSh=sinPost=false;grafica('alta');0");
   await E('innerWidth;size();0'); const [m, c] = await mira(); ok('cambiar el tamaño no rompe la imagen', m > 12 && c > 40, [m, c]);
+  /* Automático: empieza sin resplandor y, si el equipo es lento (acá lo es), apaga primero las mejoras visuales */
+  await E("calidad='auto';grafica('auto');0"); ok('Automático empieza sin resplandor', await E('gfx==1&&!rtA')); await p.waitForFunction(() => ev('gfx==0'), null, { timeout: 15000 }).catch(() => { }); ok('si va lento, apaga las mejoras', await E('gfx==0&&!rtA'), await E('gfx'));
   console.log(mal ? mal + ' fallas' : 'todo bien'); if (mal) process.exitCode = 1;
 });

@@ -18,7 +18,7 @@ gP=instanceMatrix*gP;
 gW=(modelMatrix*gP).xyz;
 #include <project_vertex>`);
     s.fragmentShader = s.fragmentShader.replace('#include <lights_lambert_pars_fragment>', '#include <lights_lambert_pars_fragment>\n' + COMUN).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nvec3 gN0=inverseTransformDirection(normal,viewMatrix),gV=normalize(gW-cameraPosition);float gD=length(gW-cameraPosition);\n' + normal).replace('#include <opaque_fragment>', luz + '\n#include <opaque_fragment>'); };
-  m.customProgramCacheKey = () => nom + gfx + base0; return m;
+  m.customProgramCacheKey = () => nom + (gfx > 0) + base0; return m;
 }
 mejora(matCity, 'city', `
 #ifdef USE_MAP
@@ -66,7 +66,11 @@ function dibuja3() {
   renderer.setRenderTarget(rtA); renderer.render(scene, camera); const sm = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
   mBri.uniforms.a.value = rtA.texture; mBri.uniforms.d.value = [1 / w, 1 / h]; pinta3(mBri, rtB); for (let i = 1; i < 3; i++) { mDes.uniforms.a.value = rtB.texture; mDes.uniforms.d.value = [i / W, 0]; pinta3(mDes, rtC); mDes.uniforms.a.value = rtC.texture; mDes.uniforms.d.value = [0, i / H]; pinta3(mDes, rtB); }
   Object.assign(mFin.uniforms.a, { value: rtA.texture }); mFin.uniforms.b.value = rtB.texture; mFin.uniforms.k.value = .38 + night * .5; pinta3(mFin, null); renderer.shadowMap.autoUpdate = sm;
-  if (revisa) { revisa--; const gl = renderer.getContext(); let e = gl.getError(), q = 0; while (e && q++ < 9) { if (e == gl.INVALID_OPERATION || e == gl.INVALID_FRAMEBUFFER_OPERATION || e == gl.OUT_OF_MEMORY) sinPost = true; e = gl.getError(); } if (sinPost) { ponGfx(1); renderer.render(scene, camera); } }
+  if (revisa) { revisa--; const gl = renderer.getContext(); let e = gl.getError(), q = 0; while (e && q++ < 9) { if (e == gl.INVALID_OPERATION || e == gl.INVALID_FRAMEBUFFER_OPERATION || e == gl.OUT_OF_MEMORY) sinPost = true; e = gl.getError(); } if (!sinPost && !revisa) { const w = canvasEl.width, h = canvasEl.height, q8 = new Uint8Array(4); let luz = 0; for (let k = 1; k < 10; k++) { gl.readPixels(w * k / 10 | 0, h * (k * 3 % 10) / 10 | 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, q8); luz += q8[0] + q8[1] + q8[2]; } if (luz < 12) sinPost = true; } if (sinPost) { ponGfx(1); renderer.render(scene, camera); } }
 }
-function ponGfx(n) { if (sinPost) n = Math.min(n, 1); if (n == gfx) return; gfx = n; for (const m of [matCity, matRoad, ...['box', 'ball', 'cyl'].map(k => INST[k].m.material)]) m.needsUpdate = true; if (n < 2 && rtA) { for (const r of [rtA, rtB, rtC]) r.dispose(); rtA = rtB = rtC = null; } }
-const grafica1 = grafica; grafica = function (q = calidad) { ponGfx(q == 'baja' ? 0 : 2); grafica1(q); };
+function ponGfx(n) { if (sinPost) n = Math.min(n, 1); if (n == gfx) return; const otro = n > 0 != gfx > 0; gfx = n; if (otro) for (const m of [matCity, matRoad, ...['box', 'ball', 'cyl'].map(k => INST[k].m.material)]) m.needsUpdate = true; if (n < 2 && rtA) { for (const r of [rtA, rtB, rtC]) r.dispose(); rtA = rtB = rtC = null; } }
+/* En Automáticos el resplandor empieza apagado: solo se prende si el celular sostiene 57 cuadros por segundo, y si después baja de 50 no se vuelve a probar */
+let subeG = 0; const grafica1 = grafica; grafica = function (q = calidad) { ponGfx(q == 'baja' ? 0 : q == 'alta' ? 2 : 1); subeG = 0; grafica1(q); };
+
+/* Si un celular no puede compilar los materiales nuevos, se vuelve a los de siempre */
+let malSh = false; renderer.debug.onShaderError = () => { if (malSh) return; malSh = sinPost = true; setTimeout(() => ponGfx(0), 0); }; const ponGfx1 = ponGfx; ponGfx = function (n) { ponGfx1(malSh ? 0 : n); };
