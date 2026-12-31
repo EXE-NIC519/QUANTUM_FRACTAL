@@ -32,6 +32,10 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/personaje.js`: editor de personaje, valores y situaciones
 - `src/sitios.js`: estallido, restaurantes, cocina, La Bajada, monumentos, cohete y Luna
 - `src/oficios.js`: veterinaria, arquitectura y bomberos
+- `src/mundo4.js`: paseo Mundo Gamer y terreno de bloques
+- `src/gamer.js`: Pío Furia, Cubo Dash, Zona Final y Pupo (versiones propias, sin material de los originales)
+- `src/bloques.js`: construir y romper en 3D
+- `src/chistes.js`: comediantes, chistes y álbum de memes
 - `src/red.js`: juego en línea
 - `src/inicio.js`: arranque y bucle principal
 
@@ -42,4 +46,4 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 
 Para agregar una misión, sumá una línea a la lista `M` en `src/game.js`.
 
-Compilar: `npm install && npm run build`. Pruebas (requieren Playwright): `node test/reglas.cjs`, `partida`, `lugares`, `aeropuerto`, `vida`, `salas`, `social`, `vivir`, `fiesta`, `ajedrez`, `nuevo`, `nuevo2` y `linea`.
+Compilar: `npm install && npm run build`. Pruebas (requieren Playwright): `node test/reglas.cjs`, `partida`, `lugares`, `aeropuerto`, `vida`, `salas`, `social`, `vivir`, `fiesta`, `ajedrez`, `nuevo`, `nuevo2`, `gamer`, `bloques` y `linea`.

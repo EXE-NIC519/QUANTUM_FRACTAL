@@ -25,13 +25,13 @@ function guia() { if (enLuna(p.x, p.y)) return guiaLuna(); if (inc) return ['Apa
 function cumplir(esp) { if (on && cur().esp == esp) { const q = cur(), r = premio(); gain(r); m++; hechas++; idle(); save(); fanfare(); return `Misión del Don cumplida: «${q.n}», +$${r}.`; } save(); return ''; }
 const nivel = () => 1 + (m / M.length | 0), premio = () => 100 + (nivel() - 1) * 25, limite = q => q.t ? Math.max(q.t * .6, q.t * (1 - (nivel() - 1) * .08)) | 0 : 0;
 const KEY = 'ciudad-cubo-2003';
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ m, coins, fz, hair, beard, style, caso: caso == 3 ? 3 : 0, tm, hechas, v: 2, trab, tit, pas, vuelos, res, tinte, barbaE, album, apodo, amigos: guardaAmigos(), ...guardaVivir(), pj, val, medalla, dil: dilHechos, rec, barr, entr, lunas })); } catch (e) { } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ m, coins, fz, hair, beard, style, caso: caso == 3 ? 3 : 0, tm, hechas, v: 2, trab, tit, pas, vuelos, res, tinte, barbaE, album, apodo, amigos: guardaAmigos(), ...guardaVivir(), pj, val, medalla, dil: dilHechos, rec, barr, entr, lunas, ...guardaGamer() })); } catch (e) { } };
 const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && !s.v) s.m = (s.m / 7 | 0) * M.length + s.m % 7; return s; } catch (e) { return null; } };
 function reset(s) {
   p = { x: 76.5, y: 80.5, a: -1.57 }; Object.assign(P0, { x: p.x, y: p.y, vx: p.x, vy: p.y, va: -1.57, ph: 0, sp2: 0 });
   m = s?.m | 0; coins = s ? s.coins | 0 : 20; fz = s?.fz | 0; hair = s?.hair ?? 20; beard = s?.beard ?? 10; style = CORTES.some(q => q[1] == s?.style) ? s.style : 'fade'; caso = s?.caso == 3 ? 3 : 0; tm = clamp(+s?.tm || 9, 0, 23.9); hechas = s?.hechas | 0;
   trab = JOBS[s?.trab] ? s.trab : null; tit = s?.tit && typeof s.tit == 'object' ? s.tit : {}; pas = !!s?.pas; vuelos = s?.vuelos | 0; viaje = vuelo = partido = emp = mis = null; alt = vz = 0; vuela = false; barreras(0);
-  res = clamp(s?.res | 0, 0, 20); tinte = TINTES.some(q => q[1] == s?.tinte) ? s.tinte : '#2b1b14'; barbaE = BARBAS.some(q => q[1] && q[1] == s?.barbaE) ? s.barbaE : 'completa'; album = {}; for (const d of MUNDO) if (s?.album?.[d.k]) album[d.k] = 1; apodo = limpio(s?.apodo); cargaAmigos(s?.amigos); cargaVivir(s); cargaPj(s); cargaNuevo(s); rut = ejer = camFija = null; pose = ''; miga.length = 0;
+  res = clamp(s?.res | 0, 0, 20); tinte = TINTES.some(q => q[1] == s?.tinte) ? s.tinte : '#2b1b14'; barbaE = BARBAS.some(q => q[1] && q[1] == s?.barbaE) ? s.barbaE : 'completa'; album = {}; for (const d of MUNDO) if (s?.album?.[d.k]) album[d.k] = 1; apodo = limpio(s?.apodo); cargaAmigos(s?.amigos); cargaVivir(s); cargaPj(s); cargaNuevo(s); cargaGamer(s); rut = ejer = camFija = null; pose = ''; miga.length = 0;
   bike = drive = false; sail = 0; dive = null; proofs = []; people = []; pets = []; cars = []; cop = null; wanted = robbed = rain = 0; Object.assign(my, { x: 83, y: 76, a: -1.57, v: 0 }); idle(); camYaw = -1.57; camPitch = .22;
 }
 function idle() { on = false; n = 0; T = { x: beto.x, y: beto.y }; }
@@ -145,7 +145,7 @@ function movePlayer(dt) {
 }
 
 const enSuelo = () => alt <= apoyo(p.x, p.y, alt) + .02;
-function saltar() { if (panelOpen || drive || sail || dive || vuelo || vuela || cohete || !enSuelo()) return; vz = 3.7 + Math.min(fz, 20) * .06; alt += .02; beep(420, .12, 'triangle'); beep(620, .12, 'triangle', .06); }
+function saltar() { if (panelOpen || drive || sail || dive || vuelo || vuela || cohete || !enSuelo()) return; vz = Math.max(enGamer(p.x, p.y) ? 4.9 : 0, 3.7 + Math.min(fz, 20) * .06); alt += .02; beep(420, .12, 'triangle'); beep(620, .12, 'triangle', .06); }
 function alternarVuelo() { if (panelOpen || dive || vuelo) return; if (drive || sail) return toast('Primero bajate.'); if (partido || voley) return toast('En el partido no vale volar.'); if (!vuela && bajoTecho()) return toast('Salí al aire libre para volar.'); if (enLuna(p.x, p.y)) return toast('En la Luna no hace falta: saltá y vas a flotar.'); if (cohete) return; vuela = !vuela; if (vuela) { bike = false; estallido(p.x, p.y, alt, 1); alt += .1; vz = 14; velV = 5; toast('¡A volar! Joystick a fondo para ir más rápido. ▲ sube y ▼ baja en picada.'); } botones(); }
 
 /* ===== FÚTBOL ===== */

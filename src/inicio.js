@@ -3,7 +3,7 @@ let last = 0, acc = 0, hudT = 0, slow = 0, frames = 0, fps0 = 0;
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000 || .016), t = now / 1000; last = now;
   if (!panelOpen && !dive) { acc += dt; while (acc >= .04) { step(); acc -= .04; } if (started) movePlayer(dt); } else acc = 0;
-  hudT += dt; if (started && hudT > .1) { hudT = 0; refresh(); audioTick(); pasoRed(); } if (dive) { buceo(dt, t); return; }
+  hudT += dt; if (started && hudT > .1) { hudT = 0; refresh(); audioTick(); pasoRed(); barraB(); } if (dive) { buceo(dt, t); return; }
   const first = camara(dt, t), dentro = started && !vuelo && !!bajoTecho(); updateChunks(camera.position.x, camera.position.z); daylight(tm, rain > 0, panelOpen ? .001 : dt, started ? p.x : camera.position.x + 6, started ? p.y : camera.position.z, dentro);
   cieloLunar(dt);
   const term = dentro && p.x < 54; lamp.position.set(term ? p.x : dentro ? clamp(p.x, 76, 80) : P0.vx + Math.cos(p.a) * (drive ? 2.6 : 0), term ? 2 : dentro ? .95 : drive ? .7 : 1.4, term ? p.y : dentro ? 76.6 + (p.y > 78 ? 3 : 0) : P0.vy + Math.sin(p.a) * (drive ? 2.6 : 0)); lamp.intensity = dentro ? 2.2 : night * (drive ? 7 : 1.6);

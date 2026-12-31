@@ -28,7 +28,7 @@ const pisos = (i, j, t) => { const d = distrito(i, j); return d && !PISOS[t] ? d
 const pisos0 = (i, j, t) => PISOS[t] || (t == 10 ? 6 + (rnd(i, j, 1) * 4 | 0) : t == 11 ? 2 : 2 + (rnd(i, j, 1) * 3.3 | 0));
 function alto(x, y) {
   const a = x | 0, b = y | 0, v = cell(x, y); if (!v) return 0; if (v == 5) return 1.5; if (v == 1) return 99; if (v == 6 || v == 12 || v == 13) return 1.33;
-  if (v == 40) return 2.6; if (v == 41) return .5; if (v == 44) return 1.1; if (v == 42) return 3.1; if (v == 45) return 5.4; if (v == 46) return isla(x, y)?.h ?? 4; if (v == 48) return 1; if (v == 47) return sala(x, y)?.h ?? 2;
+  if (v == 50) return bloq[bk(a, b)]?.length || 0; if (v == 51) return 2.1; if (v == 40) return 2.6; if (v == 41) return .5; if (v == 44) return 1.1; if (v == 42) return 3.1; if (v == 45) return 5.4; if (v == 46) return isla(x, y)?.h ?? 4; if (v == 48) return 1; if (v == 47) return sala(x, y)?.h ?? 2;
   if (v == 43) { const e = estadioDe(x, y), d = Math.min(a - e.x0, e.x1 - 1 - a, b - e.y0, e.y1 - 1 - b); return [2.1, 1.4, .7][d]; }
   const i = a / 6 | 0, j = b / 6 | 0; if ((i == 12 || i == 13) && (j == 12 || j == 13)) return v * F + .04; return pisos(i, j, v) * F + (v == 11 ? .5 : .14);
 }
@@ -37,6 +37,7 @@ const tapado = (x, y, z) => { const t = techo(x, y); if (t && z >= t.h - .25) re
 
 /* Pista, plataforma, senderos y canchas: [textura, color] */
 function suelo(a, b) {
+  if (enGamer(a, b)) return enTB(a, b) ? ['pared', (a + b) % 2 ? '#74bd52' : '#6cb24a'] : b > 25 ? ['pared', (a + b) % 2 ? '#dcd3ee' : '#cdc1e6'] : undefined;
   if (enLuna(a, b)) return ['pared', '#8f9298']; if (enR(a, b, 14, 41, 43, 61)) return ['pared', a < 32 && b > 41 ? '#9a9ca0' : '#b4b0a6'];
   if (b >= 158 && a < 54) { const s = sala(a, b); return s && ['pared', s.piso[(a + b) % 2]]; }
   if (enR(a, b, 10, 80, 16, 152)) return ['pared', '#4a4b52']; if (enR(a, b, 16, 84, 32, 104) || enR(a, b, 21, 104, 26, 146) || enR(a, b, 16, 141, 26, 146)) return ['pared', '#a5a39c'];
