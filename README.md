@@ -38,6 +38,7 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/chistes.js`: comediantes, chistes y álbum de memes
 - `src/mundo5.js`: Villa Olímpica, terrenos nuevos y locales de oficios
 - `src/pampa.js`: continente de 9000 × 9000 calculado por funciones (relieve, rutas, vías, 72 ciudades y pueblos)
+- `src/gps.js`: brújula, recorridos a pie de calle e indicaciones con voz
 - `src/continente.js`: dibujo del continente y minimapa local
 - `src/mundo6.js`: locales de ciudad grande, terminal de trenes y casa por fuera
 - `src/viajes.js`: tren, CuboViaje (auto a pedido), crucero, embarcaciones, mapa grande y tránsito con conductores

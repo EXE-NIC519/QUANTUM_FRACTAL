@@ -22,8 +22,9 @@
   <div id="arriba">
     <div id="izq"><div class="fila"><span id="plata"><i></i><b>20</b></span><span id="hora">Día 9:00</span></div>
       <div id="mision"><b></b><span></span></div>
+      <button id="gps" hidden aria-label="Recorrido del GPS"><svg viewBox="0 0 24 24"><path d="M12 2l8 9h-5v11H9V11H4z" fill="currentColor"/></svg><span><b></b><i></i></span></button>
       <div id="busca" hidden><b>Te busca la policía</b><i><u></u></i></div><div id="ener" hidden><b>Energía</b><i><u></u></i></div></div>
-    <div id="der"><button id="mapa" aria-label="Abrir mapa"><canvas id="mini" width="232" height="232"></canvas></button><button id="pausa" class="red" aria-label="Pausa"><svg><use href="#i-pausa"/></svg></button><button id="linea" hidden></button></div>
+    <div id="der"><button id="mapa" aria-label="Abrir mapa"><canvas id="mini" width="232" height="232"></canvas></button><div class="fila"><button id="rumbo" aria-label="Brújula y GPS">Norte</button><button id="pausa" class="red" aria-label="Pausa"><svg><use href="#i-pausa"/></svg></button></div><button id="linea" hidden></button></div>
   </div>
   <div id="nombres"></div><div id="globo" hidden></div>
   <div id="aviso" role="status" aria-live="polite"></div>
