@@ -41,7 +41,7 @@ const tapado = (x, y, z) => { const t = techo(x, y); if (t && z >= t.h - .25) re
 function suelo(a, b) {
   if (enVilla(a, b)) return ['pared', b >= 70 && b < 75 && a >= 6 && a < 29 ? b % 2 ? '#c4553a' : '#b54a32' : (a + b) % 2 ? '#d9cfb8' : '#cfc4aa']; if (enR(a, b, 45, 9, 53, 35)) return ['pared', (a + b) % 2 ? '#74bd52' : '#6cb24a']; if (enR(a, b, 14, 356, 26, 368)) return ['pared', (a + b) % 2 ? '#a3a6ac' : '#999ca3'];
   if (enGamer(a, b)) return enTB(a, b) ? ['pared', (a + b) % 2 ? '#74bd52' : '#6cb24a'] : b > 25 ? ['pared', (a + b) % 2 ? '#dcd3ee' : '#cdc1e6'] : undefined;
-  if (enLuna(a, b)) return ['pared', '#8f9298']; if (enR(a, b, 14, 41, 43, 61)) return ['pared', a < 32 && b > 41 ? '#9a9ca0' : '#b4b0a6'];
+  if (enMarte(a, b)) return ['pared', enR(a, b, 14, 434, 26, 446) ? (a + b) % 2 ? '#c98a62' : '#c08058' : ['#b5603a', '#ad5934', '#bb6840'][(a * 7 + b * 3) % 3]]; if (enLuna(a, b)) return ['pared', '#8f9298']; if (enR(a, b, 14, 41, 43, 61)) return ['pared', a < 32 && b > 41 ? '#9a9ca0' : '#b4b0a6'];
   if (b >= 158 && a < 54) { const s = sala(a, b); return s && ['pared', s.piso[(a + b) % 2]]; }
   if (enR(a, b, 10, 80, 16, 152)) return ['pared', '#4a4b52']; if (enR(a, b, 16, 84, 32, 104) || enR(a, b, 21, 104, 26, 146) || enR(a, b, 16, 141, 26, 146)) return ['pared', '#a5a39c'];
   if (enR(a, b, 32, 90, 52, 104)) return ['pared', (a + b) % 2 ? '#e6e2da' : '#d5d0c6']; if (enR(a, b, 52, 95, 54, 100) || enR(a, b, 50, 72, 54, 75)) return ['pared', '#8d8a85'];

@@ -45,6 +45,9 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/cine.js`: ocho cortos animados propios, parodias originales
 - `src/urbe.js`: batidos, museo, electrodomésticos, shopping y demás locales
 - `src/invasion.js`: invasión extraterrestre, defensa con vecinos, aliados de Saturno, láseres y rayos de tormenta
+- `src/equipo.js`: la misma invasión entre varios celulares conectados
+- `src/marte.js`: Marte, explorador, recursos y base
+- `src/dinos.js`: portal del tiempo y dinosaurios
 - `src/estaciones.js`: estaciones, nieve, Navidad, aves y mascotas adoptadas
 - `src/deportes.js`: Juegos Cubolímpicos, tiro, arco y Cubotris
 - `src/sociedad.js`: once oficios más

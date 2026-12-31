@@ -18,6 +18,9 @@ const PAD = { x: 23, y: 50 }; pinta(14, 41, 43, 61, 0); pinta(22, 49, 24, 51, 46
 /* La Luna: un sector aparte de la grilla */
 const LUNA = { x: 31, y: 353 }; pinta(8, 330, 54, 376, 0); pinta(30, 344, 32, 346, 46); deco('modulo', 31, 345);
 for (let k = 0; k < 26; k++) deco('crater', 10 + rnd(k, 5) * 42, 332 + rnd(k, 9) * 42, .6 + rnd(k, 2) * 1.8); for (let k = 0; k < 44; k++) { const a = k * .1428, q = Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))); deco('cerro', 31 + Math.cos(a) / q * 22, 353 + Math.sin(a) / q * 22, 1.2 + rnd(k, 3) * 2.2); }
+/* Marte: otro sector aparte, debajo de la Luna en la grilla */
+pinta(8, 404, 62, 458, 0); pinta(34, 416, 36, 418, 46); deco('modulo', 35, 417); for (let k = 0; k < 50; k++) { const a = k * .1257, q = Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))); deco('cerroM', 35 + Math.cos(a) / q * 26, 431 + Math.sin(a) / q * 26, 2 + rnd(k, 3) * 3.4); }
+for (let k = 0; k < 60; k++) { const x = 11 + rnd(k, 15) * 48, y = 407 + rnd(k, 19) * 48; if (!enR(x, y, 13, 433, 27, 447) && !enR(x, y, 28, 413, 47, 432)) deco('piedraM', x, y, .12 + rnd(k, 12) * .4); }
 /* Plaza central: General San Martín al sur y Monumento a la Bandera al norte */
 g[82][66] = g[74][66] = 0; pinta(66, 81, 67, 83, 46); pinta(65, 74, 68, 75, 46); deco('sanMartin', 66.5, 82); deco('bandera', 66.5, 74.5);
 for (let k = FU.length - 1; k >= 0; k--) if (cell(FU[k].x, FU[k].y) || enR(FU[k].x, FU[k].y, 14, 41, 43, 61)) if (cell(FU[k].x, FU[k].y) >= 27) FU.splice(k, 1);

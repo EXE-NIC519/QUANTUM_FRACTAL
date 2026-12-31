@@ -62,7 +62,9 @@ const noCars = (x, y) => cell(x, y) || sea(x, y) || plazaM(x, y) || (enP(x, y) |
 const largoV = o => o.tp == 'colectivo' || o.tp == 'camion' ? .6 : 0;
 const campo8 = () => enP(p.x, p.y) && !ciudadEn(p.x, p.y) || puente(p.x, p.y);
 function traffic() {
-  if (cars.length < 14) { const o = car(); if (!noCars(o.x, o.y)) cars.push(o); }
+  /* Calles cortadas durante una invasión o con dinosaurios sueltos */
+  if ((inv || din) && !lejos(p.x, p.y)) cars = [];
+  else if (cars.length < 14) { const o = car(); if (!noCars(o.x, o.y)) cars.push(o); }
   cars.forEach((o, i) => {
     const again = () => { const c = car(); if (!noCars(c.x, c.y)) cars[i] = c; else { cars.splice(i, 1); } };
     if (Math.hypot(o.x - p.x, o.y - p.y) > 30) return again(); if (o.crash) { if (!--o.crash) again(); return; }
@@ -113,7 +115,7 @@ function teleport(x, y, a = p.a) { if (!lejos(x, y) && viaje?.paso == 7 && !vuel
 
 /* Paso fijo de 40 ms, igual que el original */
 function step() {
-  tick++; const h0 = tm; if (viaj8) { tm = (tm + .0025) % 24; if (tm < h0 - 12) amanece(); sayT = 0; say = ''; return; } if (vuelo) { tm = (tm + .0025) % 24; if (tm < h0 - 12) amanece(); return; } if (cohete || enLuna(p.x, p.y)) { people = []; cars = []; pets = []; rain = 0; pasoNuevo(); if (tick % 250 == 0) save(); const G = guia(); T.x = G[1]; T.y = G[2]; return; } world(); pasoNuevo(); traffic(); futbol(); pasoSocial(); const tope = campo8() ? 0 : inv && inv.f != 'organiza' ? 14 : calidad == 'baja' ? 30 : 52; let nv = 0; while (people.length < tope && !sala(p.x, p.y) && nv++ < (lejos(p.x, p.y) ? 6 : 60)) people.push(person()); pasoVoley(); if (turbo) turbo--; life(); if (tm < h0 - 12) amanece();
+  tick++; const h0 = tm; if (viaj8) { tm = (tm + .0025) % 24; if (tm < h0 - 12) amanece(); sayT = 0; say = ''; return; } if (vuelo) { tm = (tm + .0025) % 24; if (tm < h0 - 12) amanece(); return; } if (cohete || enLuna(p.x, p.y)) { people = []; cars = []; pets = []; rain = 0; pasoNuevo(); if (tick % 250 == 0) save(); const G = guia(); T.x = G[1]; T.y = G[2]; return; } world(); pasoNuevo(); traffic(); futbol(); pasoSocial(); const tope = campo8() ? 0 : inv && inv.f != 'organiza' ? 14 : din ? 18 : calidad == 'baja' ? 30 : 52; let nv = 0; while (people.length < tope && !sala(p.x, p.y) && nv++ < (lejos(p.x, p.y) ? 6 : 60)) people.push(person()); pasoVoley(); if (turbo) turbo--; life(); if (tm < h0 - 12) amanece();
   if (tick % 125 == 0) { hair = Math.min(100, hair + 3); beard = Math.min(100, beard + 4); }
   if (tick % 250 == 0 && started) save(); if (!started) return; if (!on || cur().esp) { const G = guia(); T.x = G[1]; T.y = G[2]; return; } const q = cur();
   if (q.run) { const dx = bot.x - T.x, dy = bot.y - T.y, d = Math.hypot(dx, dy); if (d < .1) { T.x = bot.x; T.y = bot.y; for (let k = 0; k < 12; k++) { const ax = pick(['x', 'y']), o = pick([6, -6]), b = { ...bot }; b[ax] += o; const mid = { ...bot }; mid[ax] += o / 2; if (b[ax] > 55 && b[ax] < 476 && ![b, mid].some(c => cell(c.x, c.y) || nearHome(c.x, c.y))) { bot = b; break; } } } else { T.x += dx / d * .075; T.y += dy / d * .075; } }
@@ -124,7 +126,7 @@ function step() {
 const mv = { x: 0, y: 0 };                         // joystick o teclado, -1..1
 function walk(dx, dy) {
   const hit = (a, b) => FU.some(f => { const d = Math.hypot(f.x - a, f.y - b); return alt < .45 && !(bike == 'cuatri' && f.kind == 'arbusto') && d < (f.r || .38) && d < Math.hypot(f.x - p.x, f.y - p.y); }), noSea = (a, b) => enBote() ? !sea(a, b) : (drive || bike) && alt < .1 && sea(a, b) && !sea(p.x, p.y), R = drive ? .4 : .22;
-  const edge = (a, b) => a < 1.5 || a > 4996 || b > 4996 || b < 6 || p.x < 56 && p.y > 329 && p.y < 377 && !(a > 10.5 && a < 51.5 && b > 332.5 && b < 373.5);
+  const edge = (a, b) => a < 1.5 || a > 4996 || b > 4996 || b < 6 || p.x < 56 && p.y > 329 && p.y < 377 && !(a > 10.5 && a < 51.5 && b > 332.5 && b < 373.5) || enMarte(p.x, p.y) && !(a > 11.5 && a < 58.5 && b > 407.5 && b < 454.5);
   if (!tapado(p.x + dx + Math.sign(dx) * R, p.y, alt) && !hit(p.x + dx, p.y) && !noSea(p.x + dx, p.y) && !edge(p.x + dx, p.y)) p.x += dx;
   if (!tapado(p.x, p.y + dy + Math.sign(dy) * R, alt) && !hit(p.x, p.y + dy) && !noSea(p.x, p.y + dy) && !edge(p.x, p.y + dy)) p.y += dy;
 }
@@ -142,13 +144,13 @@ function movePlayer(dt) {
     if (!dragging) camYaw += mv.x * (.6 + .9 * Math.min(1, -mv.y + .6)) * dt * 1.5;
   }
   /* Salto, gravedad y vuelo */
-  if (!sail) { const t = bajoTecho(), piso = apoyo(p.x, p.y, alt); if (vuela) { vz += (((subir ? 1 : 0) - (bajar ? 1 : 0)) * (bajar ? 8 : 5) - vz) * (1 - Math.exp(-dt * 6)); alt = Math.min(22, alt + vz * dt); if (alt <= piso + .01 && vz < 0) { if (vz < -4) estallido(p.x, p.y, piso, .75); vuela = false; vz = 0; alt = piso; botones(); } } else if (alt > piso || vz > 0) { vz -= (enLuna(p.x, p.y) ? 1.7 : 9.5) * dt; alt += vz * dt; } if (alt <= piso) { if (vz < -2) beep(120, .08); alt = piso; vz = 0; } if (t && alt > t.h - .95) { alt = Math.max(0, t.h - .95); vz = Math.min(0, vz); } }
+  if (!sail) { const t = bajoTecho(), piso = apoyo(p.x, p.y, alt); if (vuela) { vz += (((subir ? 1 : 0) - (bajar ? 1 : 0)) * (bajar ? 8 : 5) - vz) * (1 - Math.exp(-dt * 6)); alt = Math.min(22, alt + vz * dt); if (alt <= piso + .01 && vz < 0) { if (vz < -4) estallido(p.x, p.y, piso, .75); vuela = false; vz = 0; alt = piso; botones(); } } else if (alt > piso || vz > 0) { vz -= (enMarte(p.x, p.y) ? 3.7 : enLuna(p.x, p.y) ? 1.7 : 9.5) * dt; alt += vz * dt; } if (alt <= piso) { if (vz < -2) beep(120, .08); alt = piso; vz = 0; } if (t && alt > t.h - .95) { alt = Math.max(0, t.h - .95); vz = Math.min(0, vz); } }
   const m0 = Math.hypot(p.x - P0.vx, p.y - P0.vy); P0.x = P0.vx = p.x; P0.y = P0.vy = p.y; P0.va += angDiff(p.a, P0.va) * Math.min(1, dt * 12); P0.ph += m0 * (bike ? 3 : 6.5); P0.sp2 += (m0 / Math.max(dt, .001) - P0.sp2) * Math.min(1, dt * 12);
 }
 
 const enSuelo = () => alt <= apoyo(p.x, p.y, alt) + .02;
 function saltar() { if (panelOpen || drive || sail || dive || vuelo || vuela || cohete || !enSuelo()) return; vz = Math.max(enGamer(p.x, p.y) || tbDe(p.x, p.y, 1.5) && !enLuna(p.x, p.y) ? 4.9 : 0, 3.7 + Math.min(fz, 20) * .06); alt += .02; beep(420, .12, 'triangle'); beep(620, .12, 'triangle', .06); }
-function alternarVuelo() { if (panelOpen || dive || vuelo || viaj8 || crz) return; if (drive || sail) return toast('Primero bajate.'); if (partido || voley) return toast('En el partido no vale volar.'); if (!vuela && bajoTecho()) return toast('Salí al aire libre para volar.'); if (enLuna(p.x, p.y)) return toast('En la Luna no hace falta: saltá y vas a flotar.'); if (cohete) return; vuela = !vuela; if (vuela) { bike = false; estallido(p.x, p.y, alt, 1); alt += .1; vz = 14; velV = 5; toast('¡A volar! Joystick a fondo para ir más rápido. ▲ sube y ▼ baja en picada.'); } botones(); }
+function alternarVuelo() { if (panelOpen || dive || vuelo || viaj8 || crz) return; if (drive || sail) return toast('Primero bajate.'); if (partido || voley) return toast('En el partido no vale volar.'); if (!vuela && bajoTecho()) return toast('Salí al aire libre para volar.'); if (enLuna(p.x, p.y)) return toast('Acá hay poca gravedad: saltá y vas a flotar.'); if (cohete) return; vuela = !vuela; if (vuela) { bike = false; estallido(p.x, p.y, alt, 1); alt += .1; vz = 14; velV = 5; toast('¡A volar! Joystick a fondo para ir más rápido. ▲ sube y ▼ baja en picada.'); } botones(); }
 
 /* ===== FÚTBOL ===== */
 const gol = e => ({ izq: e.cx - 8, der: e.cx + 8 });
