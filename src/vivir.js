@@ -70,7 +70,7 @@ function tramites(msg) {
     ['Pasaporte', () => { if (pas) return tramites('Tu pasaporte está vigente.'); if (!dni) return tramites('Primero sacá el DNI.'); if (!pag(10)) return; pas = true; save(); tramites('¡Pasaporte listo! Ya podés viajar al exterior.'); }, pas ? 'listo' : '$10'],
     ['Registro de conducir', () => { if (reg) return tramites('Ya tenés registro.'); if (!dni) return tramites('Primero sacá el DNI.'); if (!pag(15)) return; const Q = mezcla(VIAL).slice(0, 3); const f = i => i == 3 ? (reg = true, save(), fanfare(), tramites('¡Aprobaste! Manejá con cuidado.')) : preg(`Examen vial ${i + 1} de 3`, Q[i][0], Q[i].slice(1), Q[i][1], () => f(i + 1), () => tramites(`Desaprobado. Lo correcto era: ${Q[i][1].toLowerCase()}.`)); f(0); }, reg ? 'listo' : '$15'], salir]);
 }
-function amanece() { dia++; if (bco.deuda) { let c = Math.min(22, bco.deuda); const a = Math.min(c, bco.saldo); bco.saldo -= a; bco.deuda -= a; c -= a; const b = Math.min(c, coins); coins -= b; bco.deuda -= b; if (a + b) toast(`Cuota del préstamo: $${a + b}. ${bco.deuda ? 'Te falta $' + bco.deuda + '.' : '¡Terminaste de pagar!'}`); } if (bco.pf?.d == dia) toast('Venció tu plazo fijo: pasá por el banco a cobrarlo.', 'bien'); }
+function amanece() { dia++; if (aplicaE()) toast(`Hoy es un día de ${ESTS[estac].toLowerCase()}.`); if (bco.deuda) { let c = Math.min(22, bco.deuda); const a = Math.min(c, bco.saldo); bco.saldo -= a; bco.deuda -= a; c -= a; const b = Math.min(c, coins); coins -= b; bco.deuda -= b; if (a + b) toast(`Cuota del préstamo: $${a + b}. ${bco.deuda ? 'Te falta $' + bco.deuda + '.' : '¡Terminaste de pagar!'}`); } if (bco.pf?.d == dia) toast('Venció tu plazo fijo: pasá por el banco a cobrarlo.', 'bien'); }
 const guardaVivir = () => ({ moch, bco, dia, dni, reg });
 function cargaVivir(s) { const e = v => Math.max(0, Number(v) | 0), q = s?.bco || {}; carro = {}; moch = {}; for (const c of COM) if (e(s?.moch?.[c.i])) moch[c.i] = e(s.moch[c.i]); bco = { cta: q.cta ? 1 : 0, saldo: e(q.saldo), deuda: e(q.deuda), pf: q.pf && e(q.pf.m) ? { m: e(q.pf.m), d: e(q.pf.d) } : null }; dia = e(s?.dia) || 1; dni = !!s?.dni; reg = !!s?.reg; turbo = velo = 0; voley = null; volverA = null; }
 /* --- Foto de cerca de Tito --- */
@@ -116,7 +116,7 @@ function pasoVoley() {
 /* --- Charlar y jugar con cualquiera de la calle --- */
 const NOMN = [['Beto', 'Rama', 'Nahuel', 'Santi', 'Fede', 'Lauti', 'Pipa'], ['Caro', 'Lu', 'Agus', 'Sofi', 'Vale', 'Mili', 'Pau']];
 function charla(o, msg) { o.n ||= pick(NOMN[o.f ? 1 : 0]); abrir(o.n, `<p>${msg || `«¡Hola, ${yo()}!»`}</p>`, [['Jugar a algo', () => juegos(o), '', 'gr'], ['Charlar', () => charla(o, `«${pick(isla(p.x, p.y)?.hola || LINES)}»`)], ['Convidar un alfajor', () => { if (!moch[4]) return charla(o, 'No te quedan alfajores. Se compran en el súper.'); if (!--moch[4]) delete moch[4]; charla(o, `«¡Gracias, ${yo()}! Sos lo más.»`); }], ['Chau', cerrar]]); }
-const accion = () => accion0() || (() => { if (vuelo || drive || sail || dive || partido || voley || bike || on || alt > .8) return null; const o = people.find(o => !o.swim && dist(o, p) < 1.15); return o ? ['Hablar', () => charla(o)] : null; })();
+const accion = () => accion0() || accionCalle() || (() => { if (vuelo || drive || sail || dive || partido || voley || bike || on || alt > .8) return null; const o = people.find(o => !o.swim && dist(o, p) < 1.15); return o ? ['Hablar', () => charla(o)] : null; })();
 
 /* --- Dibujos --- */
 const ry0 = 1.571;

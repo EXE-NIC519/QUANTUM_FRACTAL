@@ -3,7 +3,7 @@ const CAP = 5200, matI = () => new THREE.MeshLambertMaterial();
 const INST = {};
 for (const [k, geo, mat, n] of [
   ['box', new THREE.RoundedBoxGeometry(1, 1, 1, 1, .1), matI(), CAP], ['ball', new THREE.IcosahedronGeometry(.5, 2), matI(), 900],
-  ['cyl', new THREE.CylinderGeometry(.5, .5, 1, 14), matI(), 700], ['luz', new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial(), 200]]) {
+  ['cyl', new THREE.CylinderGeometry(.5, .5, 1, 14), matI(), 700], ['luz', new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial(), 900]]) {
   const m = new THREE.InstancedMesh(geo, mat, n); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.setColorAt(0, new THREE.Color()); m.frustumCulled = false; m.count = 0; m.castShadow = k != 'luz'; m.receiveShadow = k != 'luz'; scene.add(m); INST[k] = { m, n: 0, max: n };
 }
 const base = new THREE.Matrix4(), mA = new THREE.Matrix4(), mB = new THREE.Matrix4(), eu = new THREE.Euler(), qt = new THREE.Quaternion(), vp = new THREE.Vector3(), vs = new THREE.Vector3(), cT = new THREE.Color();
@@ -40,7 +40,7 @@ function person3(o, L, y, d) {
   for (const [z, r] of [[-.205, aA], [.205, aB]]) { P('box', 0, .76, z, .1, .2, .095, L.swim ? skin : L.shirt, r, -.08); P('box', 0, .76, z, .085, .18, .085, L.sleeve || skin, r, -.25); }
   P('box', 0, .81, 0, .09, .1, .1, skin); if (L.vestido || L.pollera) { const c = L.vestido ? L.shirt : L.falda || '#46527a'; P('box', 0, .46, 0, .24, .12, .36, c); P('box', 0, .36, 0, .29, .12, .41, c); }
   if (L.jet) { P('box', -.17, .64, 0, .16, .4, .3, '#dfe6ec'); P('box', .1, .66, 0, .04, .1, .16, '#2f66d0'); } if (L.mochila) { P('box', -.15, .62, 0, .13, .3, .26, '#e11d74'); P('box', -.22, .57, 0, .04, .14, .18, '#a3134f'); } if (L.franja) { P('box', 0, .56, 0, .19, .04, .33, L.franja); for (const z of [-.08, .08]) P('box', 0, .2, z, .138, .035, .138, L.franja); } if (L.muscu) for (const z of [-.13, .13]) P('box', 0, .775, z, .185, .04, .07, skin);
-  P('box', .01, .95, 0, .24, .25, .25, skin);
+  P('box', .01, .95, 0, .24, .25, .25, skin); if (L.navi) { P('box', -.01, 1.12, 0, .31, .08, .32, '#fff'); P('box', -.03, 1.22, 0, .24, .16, .24, '#d62828'); P('box', -.09, 1.33, 0, .16, .12, .15, '#d62828', .5); P('ball', -.19, 1.35, 0, .1, .1, .1, '#fff'); }
   const H = L.hair || '#2b1b14', e = L.hairLen ?? .3;
   if (L.pose == 'pesas') { const Y = .76 - Math.cos(br) * .38, X1 = Math.sin(br) * .38; P('box', X1, Y, 0, .05, .05, 1, '#cfd6dc'); for (const z of [-.48, -.38, .38, .48]) P('cyl', X1, Y, z, .28, .07, .28, '#e11d74', 0, 0, 1.571); }
   if (PELO[L.style]) PELO[L.style](H);
@@ -108,12 +108,12 @@ function train3(o, i) {
 
 /* --- Dibujo de todo lo que se mueve --- */
 const beamM = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 9, 20, 1, true).translate(0, 4.5, 0), new THREE.MeshBasicMaterial({ transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false, alphaMap: (() => { const c = mk(4, 64), q = c.getContext('2d'), k = q.createLinearGradient(0, 0, 0, 64); k.addColorStop(0, '#000'); k.addColorStop(1, '#fff'); q.fillStyle = k; q.fillRect(0, 0, 4, 64); return new THREE.CanvasTexture(c); })() })); scene.add(beamM);
-const titoLook = () => { const L = aspecto(); return { ...L, falda: pj.pantalon, hair: tinte == 'arco' ? `hsl(${tick * 3 % 360},85%,55%)` : tinte, gorro: junta?.fiesta && Math.hypot(junta.x - P0.vx, junta.y - P0.vy) < 5, casco: L.casco || bike == 'moto' || bike == 'cuatri', quieto: bike != 'bici' }; };
+const titoLook = () => { const L = aspecto(); return { ...L, navi: navi && gorroN && !L.casco && bike != 'moto' && bike != 'cuatri' && !uniT, falda: pj.pantalon, hair: tinte == 'arco' ? `hsl(${tick * 3 % 360},85%,55%)` : tinte, gorro: junta?.fiesta && Math.hypot(junta.x - P0.vx, junta.y - P0.vy) < 5, casco: L.casco || bike == 'moto' || bike == 'cuatri', quieto: bike != 'bici' }; };
 function drawActors(dt, first) {
   const px = P0.vx, py = P0.vy, dd = o => Math.hypot(o.x - camera.position.x, o.y - camera.position.z), R = 30;
   const who = (o, L) => { const d = dd(o); if (d > R) return; vis(o, dt); if (o.sp2 < .15 && Math.hypot(o.x - p.x, o.y - p.y) < 2.2) o.va += angDiff(Math.atan2(p.y - o.y, p.x - o.x), o.va) * Math.min(1, dt * 5); person3(o, L, groundY(o.vx, o.vy), d); };
   who(beto, { shirt: '#1b1b22', sleeve: '#1b1b22', pants: '#1b1b22', hair: '#111', suit: 1, moust: 1, hat: '#1b1b22', k: 1.08, pose: Math.hypot(beto.x - p.x, beto.y - p.y) < 6 && !on ? 'saludo' : '' });
-  for (const o of people) who(o, { shirt: o.c, hair: o.h, skin: o.s, pants: o.pt, k: o.k, long: o.f, swim: o.swim });
+  for (const o of people) who(o, { shirt: o.c, hair: o.h, skin: o.s, pants: o.pt, k: o.k, long: o.f, swim: o.swim, navi: navi && !o.swim && o.f && o.k == 1 });
   who(pepe, { swim: '#111827', skin: '#c68a5e', hair: '#888', beard: .6, k: 1.05, hat: '#ffd23f' });
   who(MAYOR, { shirt: '#d97757', sleeve: '#d97757', hair: '#444', suit: 1, k: 1.1 }); who(HERO, { shirt: '#0f8b8d', sleeve: '#0f8b8d', pants: '#ff8c1a', hair: '#ff8c1a', hat: '#ffd23f', k: 1.05 });
   for (const o of lg) who(o, { swim: o.swim, hair: '#d9b25f', skin: '#c68a5e' }); for (const o of FUT) who(o, { shirt: o.c, hair: o.h, pants: '#fff' });

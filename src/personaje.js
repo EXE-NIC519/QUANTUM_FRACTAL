@@ -6,7 +6,8 @@ const ALTOS = [['Baja', .84], ['Media', .93], ['Alta', 1], ['Muy alta', 1.1]], R
 const UNIF = {
   '': ['Mi ropa', {}], vet: ['Veterinaria', { shirt: '#2fae9a', sleeve: '#2fae9a', pants: '#2fae9a', badge: 1 }], ing: ['Ingeniería', { shirt: '#ff8c1a', hat: '#ffd23f', pants: '#33363d' }], arq: ['Arquitectura', { shirt: '#f4f4f4', suit: 1, hat: '#fff' }],
   bom: ['Bomberos', { shirt: '#2a2a30', sleeve: '#2a2a30', pants: '#2a2a30', casco: '#d62828', franja: '#e8f03a', long: 0 }], ast: ['Astronauta', { shirt: '#f4f7fa', sleeve: '#f4f7fa', pants: '#f4f7fa', shoe: '#aab4be', casco: '#f4f7fa', jet: 1, long: 0 }], med: ['Medicina', { shirt: '#fff', sleeve: '#fff', badge: 1 }], chef: ['Cocina', { shirt: '#fff', sleeve: '#fff', gorroChef: 1 }], heroe: ['Superhéroe', { shirt: '#2456c9', sleeve: '#2456c9', pants: '#2456c9', shoe: '#e11d74', capa: 1, long: 0 }] };
-const fem = t => pj.g != 'm' ? t : ({ Médico: 'Médica', Ingeniero: 'Ingeniera', Maestro: 'Maestra', Bombero: 'Bombera', Arquitecto: 'Arquitecta', Veterinario: 'Veterinaria', Cocinero: 'Cocinera', Operario: 'Operaria' })[t] || t, nombre = () => (apodo || 'Tito') + ' Ladrillo';
+let fem = t => pj.g != 'm' ? t : ({ Médico: 'Médica', Ingeniero: 'Ingeniera', Maestro: 'Maestra', Bombero: 'Bombera', Arquitecto: 'Arquitecta', Veterinario: 'Veterinaria', Cocinero: 'Cocinera', Operario: 'Operaria' })[t] || t;
+const nombre = () => (apodo || 'Tito') + ' Ladrillo';
 /* Aspecto que dibuja person3: sirve para el juego, las fotos y los amigos en línea */
 function aspecto() {
   const r = pj.ropa, L = { shirt: pj.remera, pants: pj.pantalon, skin: pj.piel, hair: tinte, k: pj.alto, style, hairLen: hair / 100, beard: pj.g == 'm' ? 0 : beard / 100, be: barbaE, shoe: pj.zapas, sleeve: pj.piel, fem: pj.g == 'm' ? 1 : 0 };

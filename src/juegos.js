@@ -49,7 +49,7 @@ function penales(r, a = 0, z = 0, k = 0) {
 /* --- Ciber --- */
 function compu() { if (coins < 2) return abrir('Ciber 2003', '<p>Te faltan $2 para la hora.</p>', [salir]); coins -= 2; beep(880, .1); beep(660, .1, 'sine', .1); escritorio(); }
 const venta = (t, b, l, two) => abrir(t, b, l, 'win', two);
-function escritorio(msg) { venta('Cubo XP', `<p>${msg || '¿Qué hacemos?'}</p>`, [['Viborita', () => viborita()], ['Rompeladrillos', () => ladrillos()], ['Mundo Gamer', () => mundoGamer()], ['Ajedrez en línea', () => ajedrez({ n: pick(['xX_Alfil_Xx', 'ReyDeRoque', 'PeonFurioso']) })], ['Chat', chat], ['Avisos de trabajo', empleo], ['Planeta Cubo', () => planeta()], ['Apagar la compu', cerrar]]); }
+function escritorio(msg) { venta('Cubo XP', `<p>${msg || '¿Qué hacemos?'}</p>`, [['Viborita', () => viborita()], ['Rompeladrillos', () => ladrillos()], ['Cubotris', () => cubotris()], ['Mundo Gamer', () => mundoGamer()], ['Ajedrez en línea', () => ajedrez({ n: pick(['xX_Alfil_Xx', 'ReyDeRoque', 'PeonFurioso']) })], ['Chat', chat], ['Avisos de trabajo', empleo], ['Planeta Cubo', () => planeta()], ['Apagar la compu', cerrar]]); }
 function chat(o, L = []) {
   if (!o || !o.n) return venta('Cubo Messenger', '<p>Contactos conectados:</p>', [...AMIGOS.map(o => [nom(o), () => chat(o, [[nom(o), pick(['holaaa', 'q hacés??', 'zumbido!!!'])]])]), ['Volver', () => escritorio()]]);
   const R = { '¿Qué hacés?': ['acá, bajando un tema. le faltan 3 horas', 'tarea de mate, un embole'], '¿Jugamos al vóley?': ['dale!! te busco en la playa', 'siii, armá el partido'], '¡Mirá mi corte nuevo!': ['jajaja estás re facha', 'a ver, mandá foto!'], 'Te mando un zumbido': ['EPAAA casi se cae el monitor', 'bzzzzzz'] };

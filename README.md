@@ -36,6 +36,10 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/gamer.js`: Pío Furia, Cubo Dash, Zona Final y Pupo (versiones propias, sin material de los originales)
 - `src/bloques.js`: construir y romper en 3D
 - `src/chistes.js`: comediantes, chistes y álbum de memes
+- `src/mundo5.js`: Villa Olímpica, terrenos nuevos y locales de oficios
+- `src/estaciones.js`: estaciones, nieve, Navidad, aves y mascotas adoptadas
+- `src/deportes.js`: Juegos Cubolímpicos, tiro, arco y Cubotris
+- `src/sociedad.js`: once oficios más
 - `src/red.js`: juego en línea
 - `src/inicio.js`: arranque y bucle principal
 
