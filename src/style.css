@@ -29,7 +29,7 @@ svg{width:28px;height:28px;display:block;margin:auto}
 #mapa{padding:0;border-radius:50%;width:116px;height:116px;overflow:hidden;border-width:4px}
 #mini{width:100%;height:100%;display:block}
 .red{width:54px;height:54px;border-radius:50%;padding:0}
-.red.on{background:var(--rosa);color:#fff}
+#poder{background:var(--rosa);color:#fff}.red.on{background:var(--rosa);color:#fff}
 #globo{position:absolute;left:0;top:0;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:4px 10px;font-size:14px;max-width:230px;text-align:center;will-change:transform}
 #aviso{position:absolute;left:50%;top:58%;translate:-50% 0;width:max-content;max-width:min(88vw,430px);padding:11px 18px;border-radius:14px;background:var(--ink);color:var(--cream);text-align:center;opacity:0;transition:opacity .25s}
 #aviso.ver{opacity:1}#aviso.bien{background:#17633f}#aviso.mal{background:#a3202c}

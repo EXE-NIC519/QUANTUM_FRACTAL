@@ -9,7 +9,7 @@ await ev(()=>{const s=__cc.SH.find(q=>q[3]=='ESCUELA');__cc.teleport(6*s[0]+4.5,
 // caso del concejal
 ok('caso del Alcalde',await ev(()=>{const c0=__cc.state().coins;__cc.teleport(66.5,75.2,0);__cc.usar();for(const [x,y] of [[56.5,79.5],[95.5,73.5],[79.5,55.5]]){__cc.teleport(x,y,0);__cc.step()}__cc.teleport(66.5,75.2,0);__cc.usar();return __cc.state().caso==3&&__cc.state().coins==c0+150}));
 // crucero completo, tren, buceo
-ok('crucero ida y vuelta',await ev(()=>{__cc.teleport(93.5,32,0);__cc.usar();const a=__cc.state().sail;for(let i=0;i<2200;i++)__cc.step();return a==1&&!__cc.state().sail&&Math.abs(__cc.p.y-32)<.1}));
-ok('tren',await ev(()=>{__cc.teleport(96,81.5,0);__cc.usar();return __cc.p.y<60&&!__cc.cell(__cc.p.x,__cc.p.y)}));
+ok('crucero ida y vuelta',await ev(()=>{__cc.teleport(93.5,32,0);__cc.usar();[...document.querySelectorAll('#panel button')].find(b=>/Paseo/.test(b.textContent)).click();const a=__cc.state().sail;for(let i=0;i<2200;i++)__cc.step();return a==1&&!__cc.state().sail&&Math.abs(__cc.p.y-32)<.1}));
+ok('tren',await ev(()=>{__cc.teleport(96,81.5,0);__cc.usar();for(let i=0;i<400;i++)__cc.movePlayer(.04);return __cc.p.y<60&&!__cc.cell(__cc.p.x,__cc.p.y)}));
 ok('buceo',await ev(()=>{__cc.teleport(80.5,45,0);__cc.usar();const a=__cc.state().dive;__cc.usar();return a&&!__cc.state().dive}));
 await ev(()=>__cc.plano());const b=await p.locator('#plano').boundingBox();await p.locator('#plano').click({position:{x:b.width*(80.5-46)/80,y:b.height*(47-26)/98}});await p.click('#pb .gr');ok('taxi a la playa',await ev(()=>Math.abs(__cc.p.x-80.5)<1&&Math.abs(__cc.p.y-55.5)<1))})

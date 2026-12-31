@@ -1,4 +1,4 @@
-/* ===== MUNDO: la misma ciudad del juego original, en una grilla de 481 x 481 celdas =====
+/* ===== MUNDO: la misma ciudad del juego original, en el rincón de 481 x 481 celdas donde empezó todo =====
    Cada manzana mide 6x6: 3 de calle + 3 de edificio. 0 = se puede caminar, >0 = sólido. */
 const N = 481;
 const g = [...Array(N)].map((_, b) => Uint8Array.from({ length: N }, (_, a) =>
@@ -44,9 +44,9 @@ for (const [a, b] of [[62, 74], [66, 74], [70, 74], [62, 78], [70, 80], [62, 82]
 for (let b = 1; b < N - 1; b++) for (let a = 1; a < 54; a++) g[b][a] = (a * 7 + b * 13) % 23 == 0 ? 5 : 0;
 for (let b = 1; b < 54; b++) for (let a = 44; a < N - 1; a++) g[b][a] = 0;
 const pier = (a, b) => a >= 92 && a < 95 && b > 28;
-const sea = (a, b) => a >= 54 && b < 40 && !pier(a, b) || oceano(a, b);
+const sea = (a, b) => enP(a, b) ? !t5(a, b) : a >= 54 && b < 40 && !pier(a, b) || oceano(a, b);
 const swamp = (a, b) => a >= 44 && a < 54 && b >= 40 && b < 62;
-const cell = (a, b) => (g[b | 0] || [])[a | 0] ?? 1;
+const cell = (a, b) => enP(a, b) ? cel5(a | 0, b | 0) : (g[b | 0] || [])[a | 0] ?? 1;
 
 /* Objetos fijos (con colisión) */
 const FU = [], add = (kind, x, y, v = 0) => FU.push({ kind, x, y, v });

@@ -22,6 +22,6 @@ const { chromium } = require('playwright'), path = require('path');
     await A.E('proponer();0'); ok(t + 'invita a la carrera', await W(B, "$('pt').textContent=='¡Carrera!'")); await B.click('text=¡Corro!'); await A.E('for(let i=0;i<5;i++){p.x=T.x;p.y=T.y;alt=0;step()}0'); ok(t + 'carrera terminada', await A.E("!!metas&&!on") && await W(B, 'RED.lista()[0].m&&RED.lista()[0].m.t>=0'));
     await A.E('cerrar();desconectar();0'); ok(t + 'aviso de salida', await W(B, '!RED||!RED.lista().length')); await A.close(); await B.close();
   }
-  const p = await abre('#dev', 'Uno'); ok('datos falsos se limpian', await p.E(`{const e=estadoOk({v:5,n:'<img src=x>',x:1e99,y:'a',a:NaN,po:99,ve:-3,L:{shirt:'red;url(x)',k:900,style:'__proto__',be:[]},c:{i:'a',p:[[1,2]]},g:{i:{},a:'b',t:'ppt'}});!/[<>]/.test(e.n)&&e.x<=480&&e.y==0&&e.a==0&&e.po==''&&e.L.k==1.15&&e.L.shirt=='#3f6fd0'&&!e.L.style&&!e.c&&!e.g&&estadoOk(5)==null}`));
+  const p = await abre('#dev', 'Uno'); ok('datos falsos se limpian', await p.E(`{const e=estadoOk({v:5,n:'<img src=x>',x:1e99,y:'a',a:NaN,po:99,ve:-3,L:{shirt:'red;url(x)',k:900,style:'__proto__',be:[]},c:{i:'a',p:[[1,2]]},g:{i:{},a:'b',t:'ppt'}});!/[<>]/.test(e.n)&&e.x<=4998&&e.y==0&&e.a==0&&e.po==''&&e.L.k==1.15&&e.L.shirt=='#3f6fd0'&&!e.L.style&&!e.c&&!e.g&&estadoOk(5)==null}`));
   clearTimeout(fin); await b.close(); console.log(bad ? bad + ' fallas' : 'todo bien');
 })();

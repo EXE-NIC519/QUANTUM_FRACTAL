@@ -32,7 +32,7 @@ function localO(t) { const [n, f, L] = LOCO[t]; abrir(n, `<p>${f}</p>`, [...L.ma
 
 /* --- Lo nuevo se suma a lo anterior: acciones, pasos, dibujo y guardado --- */
 function accion7() {
-  if (drive || sail || dive || vuelo || partido || voley || cohete || bike == 'acua' || inc) return; if (enLuna(p.x, p.y)) { const m = miraB(); return m ? ['Poner bloque', ponerB] : undefined; } if (!enGamer(p.x, p.y)) { const m = miraB(); if (m) return ['Poner bloque', ponerB]; } if (alt > .8 || lejos(p.x, p.y) || sala(p.x, p.y) || on && !cur().esp || robo?.t > 1000 && !patr && !wanted) return;
+  if (drive || sail || dive || vuelo || partido || voley || cohete || enBote() || inc) return; if (enLuna(p.x, p.y)) { const m = miraB(); return m ? ['Poner bloque', ponerB] : undefined; } if (!enGamer(p.x, p.y)) { const m = miraB(); if (m) return ['Poner bloque', ponerB]; } if (alt > .8 || lejos(p.x, p.y) || sala(p.x, p.y) || on && !cur().esp || robo?.t > 1000 && !patr && !wanted) return;
   const near = (x, y, r) => Math.hypot(x - p.x, y - p.y) < r; if (enVilla(p.x, p.y)) return near(9, 66.8, 2.2) ? ['Tiro al blanco', () => poligono()] : near(26.2, 66.8, 2.2) ? ['Tiro con arco', () => tiroB('arco')] : p.y > 69.8 && p.y < 75 ? ['Correr los 100 metros', () => cien()] : ['Juegos Cubolímpicos', () => olimpico()]; if (navi && near(NOEL.x, NOEL.y, 1.7)) return ['Hablar con Papá Noel', () => verNoel()];
   const m1 = accionGamer(); if (m1) return m1; const e = edificio(); if (e?.s && LOCO[e.t]) return cop ? null : accionLaboral(e.t) || ['Entrar', () => localO(e.t)];
 }

@@ -24,7 +24,7 @@ function vis(o, dt) {
   if (m > dt * .12) o.va += angDiff(Math.atan2(dy, dx), o.va) * Math.min(1, dt * 9);
   o.ph = (o.ph || 0) + m * 7.5; return o;
 }
-const groundY = (x, y) => { if (sea(x, y)) return -.3; if (x < 54 || y < 54) return 0; if (home(x, y) || plaza(x, y)) return .05; const u = x % 6, v = y % 6, r = q => q > .6 && q < 2.4; return r(u) || r(v) ? 0 : .04; };
+const groundY = (x, y) => { if (sea(x, y)) return -.3; if (enP(x, y) && !ciudadEn(x, y)) return 0; if (x < 54 || y < 54) return 0; if (home(x, y) || plaza(x, y)) return .05; const u = x % 6, v = y % 6, r = q => q > .6 && q < 2.4; return r(u) || r(v) ? 0 : .04; };
 
 function person3(o, L, y, d) {
   /* L: {shirt, pants, hair, skin, k, long, style, hairLen, beard, hat, swim, chain, badge, tool, pose} */
@@ -92,7 +92,7 @@ function sea3(o) {
   else { at(o.vx, .02 + bob, o.vy, a, 1); P('box', 0, 0, 0, 1, .05, .26, '#ff8c1a'); P('box', 0, .028, 0, .9, .01, .05, '#fff'); o.sp2 = 0; person3({ vx: o.vx, vy: o.vy, va: a + 1.3 }, { swim: '#18324f', pose: '', skin: '#c68a5e', hair: '#d9b25f' }, .04 + bob, 8); }
 }
 function ship3() {
-  at(ship.vx, 0, ship.vy, sail < 0 ? Math.PI : 0, 1); const B = (x, l, w, lo, hi, c) => P('box', x, (lo + hi) / 2, 0, l * 2, hi - lo, w * 2, c);
+  at(ship.vx, 0, ship.vy, ship.rum != null && (crz || !sail) ? ship.rum : sail < 0 ? Math.PI : 0, 1); const B = (x, l, w, lo, hi, c) => P('box', x, (lo + hi) / 2, 0, l * 2, hi - lo, w * 2, c);
   B(5, .8, .7, -.1, .75, '#1b2f57'); B(0, 4.6, 1.3, -.2, .15, '#b01f1f'); B(0, 4.6, 1.3, .1, .7, '#1b2f57'); B(0, 4.5, 1.25, .68, .73, '#c9a36b');
   for (let k = -8; k < 9; k++) P('luz', k * .5, .45, 0, .16, .12, 2.63, '#ffe9a0');
   [[0, 3.7, 1.1, .7], [-.2, 3.3, 1, 1.05], [-.4, 2.8, .9, 1.4], [-.2, 2, .8, 1.75]].forEach(([d, l, w, z]) => { B(d, l, w, z, z + .34, '#fff'); P('box', d, z + .19, 0, l * 2 - .3, .12, w * 2 + .02, '#6fa6c4'); });
@@ -118,12 +118,12 @@ function drawActors(dt, first) {
   who(MAYOR, { shirt: '#d97757', sleeve: '#d97757', hair: '#444', suit: 1, k: 1.1 }); who(HERO, { shirt: '#0f8b8d', sleeve: '#0f8b8d', pants: '#ff8c1a', hair: '#ff8c1a', hat: '#ffd23f', k: 1.05 });
   for (const o of lg) who(o, { swim: o.swim, hair: '#d9b25f', skin: '#c68a5e' }); for (const o of FUT) who(o, { shirt: o.c, hair: o.h, pants: '#fff' });
   for (const o of DET) { who(o, { shirt: '#7a8a4a', hair: '#6b3b1f', hat: '#c9b06a' }); if (dd(o) < R) { at(o.vx, 0, o.vy, o.va, 1); P('box', .3, .22, .14, .03, .5, .03, '#444', .5); P('cyl', .43, .03, .14, .26, .03, .26, '#ffd23f'); } }
-  for (const o of gang) if (!o.preso) who(o, { shirt: '#5b2a86', sleeve: '#5b2a86', hair: '#c22', style: 'cresta', hairLen: .8, k: 1.05, pants: '#15151a' });
+  for (const o of gang) if (!o.preso) who(o, { shirt: o.col || '#5b2a86', sleeve: o.col || '#5b2a86', hair: '#c22', style: 'cresta', hairLen: .8, k: 1.05, pants: '#15151a' });
   if (cop) { who(cop, { shirt: '#1f4fbf', pants: '#142a66', hair: '#111', hat: '#0d1b4c', badge: 1, k: 1.05 }); at(cop.vx ?? cop.x, .95, cop.vy ?? cop.y, 0, 1); P('luz', 0, 0, 0, .1, .05, .1, tick % 10 < 5 ? '#ff2a2a' : '#3a7bff'); }
-  for (const o of cars) { const d = dd(o); if (d < 40) { vis(o, dt); car3(o, 0, d); } }
+  for (const o of cars) { const d = dd(o); if (d < 40) { vis(o, dt); auto8(o, d); } }
   for (const o of pets) if (dd(o) < 20) { vis(o, dt); pet3(o, groundY(o.vx, o.vy)); }
   for (const o of AN) if (dd(o) < 40) { vis(o, dt); sea3(o); }
-  if (dd(TR[1]) < 70) TR.forEach((o, i) => { vis(o, dt); train3(o, i); }); if (dd(ship) < 75 || sail) { vis(ship, dt); ship3(); }
+  if (dd(TR[1]) < 70) TR.forEach((o, i) => { vis(o, dt); train3(o, i); }); if (dd(ship) < 75 || sail && !viaj8) { vis(ship, dt); ship3(); }
   if (dd(ball) < R) { vis(ball, dt); at(ball.vx, .09 + Math.abs(Math.sin(tick * .14)) * .2, ball.vy, tick * .1, 1); P('ball', 0, 0, 0, .17, .17, .17, '#fff'); P('box', 0, 0, 0, .12, .12, .12, '#222'); }
   for (const o of proofs) if (dd(o) < 45) { at(o.x, .5 + Math.sin(tick * .1) * .08, o.y, tick * .05, 1); P('luz', 0, 0, 0, .04, .24, .34, '#ffd23f'); P('box', 0, .13, -.09, .04, .06, .14, '#ffd23f'); }
   if (dd({ x: 66.5, y: 78.5 }) < 26) { at(66.5, .98, 78.5, 0, 1); for (let n = 0; n < 22; n++) { const k = (tick * .035 + n / 22) % 1, a = n * 2.4; P('ball', Math.cos(a) * k * .42, .32 * Math.sin(k * 3.3) - k * .25, Math.sin(a) * k * .42, .05, .05, .05, '#c8ecfb'); } }
@@ -132,10 +132,10 @@ function drawActors(dt, first) {
   my.mine = 1; if (!drive) { my.va = my.a; my.vx = my.x; my.vy = my.y; } else { my.vx = P0.vx; my.vy = P0.vy; my.va = P0.va; }
   if (dd(my) < 40 && !(drive && first)) car3(my, 0, dd(my));
   const y = groundY(px, py), wet = enAgua() && !sail;
-  if (!drive && !sail && !vuelo && !first) { if (bike) ({ bici: bike3, moto: moto3, cuatri: cuatri3, acua: acua3 })[bike](P0, Math.max(y, alt)); person3(P0, { ...titoLook(), f: pose ? esfuerzo() : tick * .3, pose: pose || (baile && junta && Math.hypot(junta.x - p.x, junta.y - p.y) < 4 ? 'baile' : '') || (vuela && alt > .3) ? pose || (vuela && alt > .3 ? 'vuela' : 'baile') : bike ? 'bici' : wet ? 'nada' : '', ...(vuela ? { capa: 1 } : 0) }, wet ? -.28 : Math.max(y, alt) + (bike ? { bici: .1, moto: .15, cuatri: .16, acua: 0 }[bike] : 0) + (vuela && alt > .3 ? .35 : 0) + (pose == 'barra' ? .36 + esfuerzo() * .22 : pose == 'cinta' ? .1 : pose == 'abdominal' ? .14 : pose == 'bici' || pose == 'sentado' ? .06 : 0), 1); }
+  if (!drive && !sail && !vuelo && !first && !viaj8) { if (bike) DIBV[bike](P0, Math.max(y, alt)); person3(P0, { ...titoLook(), f: pose ? esfuerzo() : tick * .3, pose: pose || (baile && junta && Math.hypot(junta.x - p.x, junta.y - p.y) < 4 ? 'baile' : '') || (vuela && alt > .3) ? pose || (vuela && alt > .3 ? 'vuela' : 'baile') : bike ? 'bici' : wet ? 'nada' : '', ...(vuela ? { capa: 1 } : 0) }, wet ? -.28 : Math.max(y, alt) + (bike ? ALTV[bike] : 0) + (vuela && alt > .3 ? .35 : 0) + (pose == 'barra' ? .36 + esfuerzo() * .22 : pose == 'cinta' ? .1 : pose == 'abdominal' ? .14 : pose == 'bici' || pose == 'sentado' ? .06 : 0), 1); }
   if (drive && first) { at(P0.vx, 0, P0.vy, P0.va, 1); P('box', .42, .3, 0, .4, .04, .56, my.c); }
   /* Objetivo */
-  const c = on ? cur().c : viaje ? '#7fd0ff' : emp ? '#5af0c8' : '#ffd23f'; beamM.visible = !vuelo && !partido && !voley && Math.hypot(T.x - px, T.y - py) > (on || viaje || emp ? 1.3 : 9); actoresZona(dt, who, dd, R); dibujaNuevo(dt, who, dd, R); beamM.position.set(T.vx ?? T.x, 0, T.vy ?? T.y); beamM.material.color.set(c); beamM.material.opacity = .28 + Math.sin(tick * .15) * .08;
+  const c = on ? cur().c : viaje ? '#7fd0ff' : emp ? '#5af0c8' : '#ffd23f'; beamM.visible = !vuelo && !viaj8 && !crz && !partido && !voley && Math.hypot(T.x - px, T.y - py) > (on || viaje || emp ? 1.3 : 9); actoresZona(dt, who, dd, R); dibujaNuevo(dt, who, dd, R); beamM.position.set(T.vx ?? T.x, 0, T.vy ?? T.y); beamM.material.color.set(c); beamM.material.opacity = .28 + Math.sin(tick * .15) * .08;
   if (on && !cur().esp) { const run = cur().run; if (run) { vis(T, dt); person3(T, { shirt: '#e8f0ff', hair: '#d9b25f', pants: '#8a3b34', hat: '#e8403a' }, groundY(T.vx, T.vy), 5); } else { T.vx = T.x; T.vy = T.y; at(T.x, .45, T.y, tick * .06, 1); const k = cur().obj; if (k == 'maletin') { P('box', 0, 0, 0, .12, .26, .38, '#5b3520'); P('box', 0, .16, 0, .05, .05, .14, '#ffd23f'); } else if (k == 'aro') { for (let n = 0; n < 16; n++) { const a = n * .3927; P('luz', 0, .35 + Math.sin(a) * .7, Math.cos(a) * .7, .08, .15, .15, n % 2 ? '#fff' : c); } } else if (k == 'gato') { P('box', 0, -.1, 0, .3, .14, .14, '#e08a3a'); P('box', .18, .02, 0, .14, .13, .14, '#e08a3a'); for (const z of [-.045, .045]) P('box', .17, .11, z, .04, .07, .04, '#e08a3a'); } else P('box', 0, 0, 0, .24, .24, .24, c, .78); } at(T.vx, 1.5 + Math.sin(tick * .12) * .1, T.vy, tick * .08, 1); P('luz', 0, 0, 0, .16, .16, .16, c, .785, 0, .785); }
   flush();
 }

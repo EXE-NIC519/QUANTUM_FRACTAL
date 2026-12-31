@@ -1,7 +1,7 @@
 /* ===== VILLA OLÍMPICA, TERRENOS NUEVOS Y LOCALES DE OFICIOS ===== */
 let estac = 'verano', navi = false;
 /* Estaciones: solo cambian el barrio, no las ciudades del mundo ni la Luna */
-const enBarrio = (x, y) => x < 150 && y < 210 && !(x < 54 && y > 156);
+const enBarrio = (x, y) => enP(x, y) || x < 150 && y < 210 && !(x < 54 && y > 156);
 const pasto = c => ({ otono: { '#6aa84f': '#b8973f', '#69a850': '#bd9a42', '#86c364': '#d9822b' }, primavera: { '#6aa84f': '#76c353', '#69a850': '#76c353', '#86c364': '#ff9ec4' }, invierno: { '#6aa84f': '#a9b59a', '#69a850': '#a9b59a', '#86c364': '#c9d2bf' } })[estac]?.[c] || c;
 const COPA = { otono: [['#d9632a', '#ee8a35', '#b9481f'], ['#e8b030', '#f4c84a', '#cc9220'], ['#b5362a', '#cf4d36', '#932a22']], primavera: [['#ff9ec4', '#ffb9d5', '#ee82ae'], ['#8f6fd0', '#a98be0', '#7a59bd'], ['#66b84a', '#7fce5e', '#52a03c']] };
 const VILLA = { x0: 5, y0: 63, x1: 30, y1: 79 }, enVilla = (x, y) => enR(x, y, VILLA.x0, VILLA.y0, VILLA.x1, VILLA.y1);

@@ -18,31 +18,31 @@ M.push({ n: 'Vuelo internacional', d: 'Llevale estos alfajores a mi prima, en ot
   { n: 'Clásico de barrio', d: 'Aposté una pizza a que ganás un partido. No me hagas quedar mal.', q: 1, t: 0, c: '#39d98a', esp: 'gol' });
 let mis = null, alt = 0, vz = 0, vuela = false, subir = 0, bajar = 0, viaje = null, vuelo = null, partido = null, emp = null, trab = null, tit = {}, pas = false, vuelos = 0, multas = 0;
 const AVION = { x: 22.6, y: 97, z: 0, a: -1.57 };
-const cur = () => on && mis || M[m % M.length], enAgua = () => sea(p.x, p.y) && alt < .1 && bike != 'acua', bajoTecho = () => { const t = techo(p.x, p.y); return t && alt < t.h - .25 ? t : null; };
+const cur = () => on && mis || M[m % M.length], enAgua = () => sea(p.x, p.y) && alt < .1 && !enBote() && !viaj8, bajoTecho = () => { const t = techo(p.x, p.y); return t && alt < t.h - .25 ? t : null; };
 /* Adónde te guía la luz cuando no hay un encargo común */
 const LUG = { empleo: [88.5, 80.4], estudio: [42, 71.6], gol: [40.5, 114.2] };
 function guia() { if (enLuna(p.x, p.y)) return guiaLuna(); if (inc) return ['Apagá las llamas', inc.x, inc.y, 'Incendio']; if (rut && sala(p.x, p.y)) { const q = maq(rut.L[rut.i]); return ['Rutina: ' + q.n.toLowerCase(), q.x, q.y]; } const e = on && cur().esp; if (viaje && (!on || e == 'vuelo')) { if (viaje.paso < 7) return AIR[viaje.paso]; const d = viaje.dest; return album[d.k] && viaje.foto ? ['Volvé al aeropuerto cuando quieras', ...aeropM(d)] : ['Sacate una foto en ' + d.mon, d.cx - 3.9, d.cy]; } if (junta && !on && !emp) return ['Te esperan en: ' + junta.n.toLowerCase(), junta.x, junta.y]; if (emp && (!on || e == 'empleo')) return ['Presentate a la entrevista', ...front(NEW.find(s => s[2] == JOBS[emp].t))]; if (e) return e == 'vuelo' ? AIR[0] : [cur().n, ...LUG[e]]; return ['', beto.x, beto.y]; }
 function cumplir(esp) { if (on && cur().esp == esp) { const q = cur(), r = premio(); gain(r); m++; hechas++; idle(); save(); fanfare(); return `Misión del Don cumplida: «${q.n}», +$${r}.`; } save(); return ''; }
 const nivel = () => 1 + (m / M.length | 0), premio = () => 100 + (nivel() - 1) * 25, limite = q => q.t ? Math.max(q.t * .6, q.t * (1 - (nivel() - 1) * .08)) | 0 : 0;
 const KEY = 'ciudad-cubo-2003';
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ m, coins, fz, hair, beard, style, caso: caso == 3 ? 3 : 0, tm, hechas, v: 2, trab, tit, pas, vuelos, res, tinte, barbaE, album, apodo, amigos: guardaAmigos(), ...guardaVivir(), pj, val, medalla, dil: dilHechos, rec, barr, entr, lunas, ...guardaGamer(), ...guarda7() })); } catch (e) { } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ m, coins, fz, hair, beard, style, caso: caso == 3 ? 3 : 0, tm, hechas, v: 2, trab, tit, pas, vuelos, res, tinte, barbaE, album, apodo, amigos: guardaAmigos(), ...guardaVivir(), pj, val, medalla, dil: dilHechos, rec, barr, entr, lunas, ...guardaGamer(), ...guarda7(), ...guarda8() })); } catch (e) { } };
 const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && !s.v) s.m = (s.m / 7 | 0) * M.length + s.m % 7; return s; } catch (e) { return null; } };
 function reset(s) {
   p = { x: 76.5, y: 80.5, a: -1.57 }; Object.assign(P0, { x: p.x, y: p.y, vx: p.x, vy: p.y, va: -1.57, ph: 0, sp2: 0 });
   m = s?.m | 0; coins = s ? s.coins | 0 : 20; fz = s?.fz | 0; hair = s?.hair ?? 20; beard = s?.beard ?? 10; style = CORTES.some(q => q[1] == s?.style) ? s.style : 'fade'; caso = s?.caso == 3 ? 3 : 0; tm = clamp(+s?.tm || 9, 0, 23.9); hechas = s?.hechas | 0;
   trab = JOBS[s?.trab] ? s.trab : null; tit = s?.tit && typeof s.tit == 'object' ? s.tit : {}; pas = !!s?.pas; vuelos = s?.vuelos | 0; viaje = vuelo = partido = emp = mis = null; alt = vz = 0; vuela = false; barreras(0);
-  res = clamp(s?.res | 0, 0, 20); tinte = TINTES.some(q => q[1] == s?.tinte) ? s.tinte : '#2b1b14'; barbaE = BARBAS.some(q => q[1] && q[1] == s?.barbaE) ? s.barbaE : 'completa'; album = {}; for (const d of MUNDO) if (s?.album?.[d.k]) album[d.k] = 1; apodo = limpio(s?.apodo); cargaAmigos(s?.amigos); cargaVivir(s); cargaPj(s); cargaNuevo(s); cargaGamer(s); carga7(s); rut = ejer = camFija = null; pose = ''; miga.length = 0;
+  res = clamp(s?.res | 0, 0, 20); tinte = TINTES.some(q => q[1] == s?.tinte) ? s.tinte : '#2b1b14'; barbaE = BARBAS.some(q => q[1] && q[1] == s?.barbaE) ? s.barbaE : 'completa'; album = {}; for (const d of MUNDO) if (s?.album?.[d.k]) album[d.k] = 1; apodo = limpio(s?.apodo); cargaAmigos(s?.amigos); cargaVivir(s); cargaPj(s); cargaNuevo(s); cargaGamer(s); carga7(s); carga8(s); rut = ejer = camFija = null; pose = ''; miga.length = 0;
   bike = drive = false; sail = 0; dive = null; proofs = []; people = []; pets = []; cars = []; cop = null; wanted = robbed = rain = 0; Object.assign(my, { x: 83, y: 76, a: -1.57, v: 0 }); idle(); camYaw = -1.57; camPitch = .22;
 }
 function idle() { on = false; n = 0; T = { x: beto.x, y: beto.y }; }
 function start(q = M[m % M.length]) { mis = q; on = true; n = 0; T = q.pts ? { x: q.pts[0][0], y: q.pts[0][1] } : spot(); time = limite(q); bot = { x: T.x, y: T.y }; beep(520, .15); beep(780, .3, 'sine', .15); }
 /* Un punto alcanzable: sobre una esquina, en tierra firme y fuera de la casa */
-function spot(far = 4) { let o, k = 0; do { const c = (v, r) => clamp((v / 6 | 0) + (Math.random() * (2 * r + 1) | 0) - r, 9, 78); o = { x: 1.5 + 6 * c(p.x, far), y: 1.5 + 6 * c(p.y, far) }; } while (k++ < 200 && (Math.hypot(o.x - p.x, o.y - p.y) < 8 || cell(o.x, o.y) || sea(o.x, o.y) || nearHome(o.x, o.y))); return o; }
+function spot(far = 4) { let o, k = 0; do { const c = (v, r) => clamp((v / 6 | 0) + (Math.random() * (2 * r + 1) | 0) - r, 9, enP(p.x, p.y) ? 780 : 78); o = { x: 1.5 + 6 * c(p.x, far), y: 1.5 + 6 * c(p.y, far) }; } while (k++ < 200 && (Math.hypot(o.x - p.x, o.y - p.y) < 8 || cell(o.x, o.y) || sea(o.x, o.y) || nearHome(o.x, o.y) || enP(o.x, o.y) && !ciudadEn(o.x, o.y))); return o; }
 const SKIN = ['#f0c8a0', '#d9a07a', '#c68a5e', '#9a6440', '#6e4630'];
 function person() {
   let o, k = 0; const common = () => ({ k: pick([1, 1, .95, .68]), f: Math.random() < .5, s: pick(SKIN), pt: pick(['#2c3e66', '#3a3a44', '#6b5a44', '#7a2f3f']), c: pick(['#e8403a', '#3f7fd9', '#f2b134', '#7b4fb5', '#2e8b57', '#ff7fb0', '#f4eedc']), h: pick(['#15110f', '#4a2a18', '#8a4a22', '#d9b25f']) });
   if (p.y < 58 && p.x > 54 && p.x < 144) return { ...common(), x: Math.max(56, p.x + Math.random() * 26 - 13), y: 41 + Math.random() * 11, ax: 'x', d: pick([-.02, .02]), swim: pick(['#e8403a', '#3f7fd9', '#ff3fa4', '#f2b134']) };
-  do { const ax = pick(['x', 'y']), line = q => 6 * clamp((q / 6 | 0) + (Math.random() * 5 | 0) - 2, 9, 78) + pick([.3, 2.7]), al = q => Math.max(55, q + Math.random() * 28 - 14); o = ax == 'y' ? { x: line(p.x), y: al(p.y), ax } : { x: al(p.x), y: line(p.y), ax }; } while (k++ < 25 && (cell(o.x, o.y) || sea(o.x, o.y) || nearHome(o.x, o.y) || people.length > 38 && Math.hypot(o.x - p.x, o.y - p.y) < 8));
+  do { const ax = pick(['x', 'y']), line = q => 6 * clamp((q / 6 | 0) + (Math.random() * 5 | 0) - 2, enP(p.x, p.y) ? 0 : 9, enP(p.x, p.y) ? 832 : 78) + pick([.3, 2.7]), al = q => Math.max(55, q + Math.random() * 28 - 14); o = ax == 'y' ? { x: line(p.x), y: al(p.y), ax } : { x: al(p.x), y: line(p.y), ax }; } while (k++ < 25 && (cell(o.x, o.y) || sea(o.x, o.y) || nearHome(o.x, o.y) || people.length > 38 && Math.hypot(o.x - p.x, o.y - p.y) < 8));
   return Object.assign(o, common(), { d: pick([-.026, .026]) });
 }
 function stroll(o) { const q = o[o.ax] + o.d, X = o.ax == 'x' ? q : o.x, Y = o.ax == 'y' ? q : o.y; if (cell(X, Y) || !o.swim && sea(X, Y) || nearHome(X, Y) && !nearHome(o.x, o.y)) o.d = -o.d; else o[o.ax] = q; return Math.hypot(o.x - p.x, o.y - p.y) > 20; }
@@ -57,25 +57,27 @@ function life() {
 }
 function police() { const x0 = snapRoad(p.x), y0 = snapRoad(p.y), x1 = x0 + (x0 < 240 ? 12 : -12); cop = { x: x1, y: y0, tx: x1, ty: y0 }; wanted = 1000; siren(); }
 const lane = (v, d, mm) => snapRoad(v) + (mm == 'x' ? .45 : -.45) * Math.sign(d);
-function car() { const mm = pick(['x', 'y']), k = mm == 'x' ? 'y' : 'x', o = { m: mm, d: pick([-.12, .12]), sp: .1, crash: 0, c: pick(['#d62828', '#2f66d0', '#f2b134', '#eeeeee', '#33363d', '#2e8b57', '#e2856a', '#8fc3dc']) }; o[k] = lane(Math.max(56, p[k] + Math.random() * 36 - 18), o.d, mm); o[mm] = Math.max(56, p[mm] + pick([-1, 1]) * (14 + Math.random() * 12)); o.va = mm == 'x' ? (o.d > 0 ? 0 : Math.PI) : (o.d > 0 ? 1.57 : -1.57); return o; }
-const noCars = (x, y) => cell(x, y) || sea(x, y) || plazaM(x, y) || lejos(x, y) && !distrito(x / 6 | 0, y / 6 | 0) || nearHome(x, y) || plaza(x, y) || y < 54.4 || x < 54.4 || Math.abs(x - 97.5) < 1.2 && y < 87;
+function car() { const mm = pick(['x', 'y']), k = mm == 'x' ? 'y' : 'x', o = { m: mm, tp: pick(TIPV), d: pick([-.12, .12]), sp: .1, crash: 0, c: pick(['#d62828', '#2f66d0', '#f2b134', '#eeeeee', '#33363d', '#2e8b57', '#e2856a', '#8fc3dc']) }; o[k] = lane(Math.max(56, p[k] + Math.random() * 36 - 18), o.d, mm); o[mm] = Math.max(56, p[mm] + pick([-1, 1]) * (14 + Math.random() * 12)); o.va = mm == 'x' ? (o.d > 0 ? 0 : Math.PI) : (o.d > 0 ? 1.57 : -1.57); return o; }
+const noCars = (x, y) => cell(x, y) || sea(x, y) || plazaM(x, y) || (enP(x, y) || puente(x, y) ? !vial(x, y) : lejos(x, y) && !distrito(x / 6 | 0, y / 6 | 0)) || nearHome(x, y) || plaza(x, y) || y < 54.4 || x < 54.4 || Math.abs(x - 97.5) < 1.2 && y < 87;
+const largoV = o => o.tp == 'colectivo' || o.tp == 'camion' ? .6 : 0;
+const campo8 = () => enP(p.x, p.y) && !ciudadEn(p.x, p.y) || puente(p.x, p.y);
 function traffic() {
   if (cars.length < 14) { const o = car(); if (!noCars(o.x, o.y)) cars.push(o); }
   cars.forEach((o, i) => {
     const again = () => { const c = car(); if (!noCars(c.x, c.y)) cars[i] = c; else { cars.splice(i, 1); } };
     if (Math.hypot(o.x - p.x, o.y - p.y) > 30) return again(); if (o.crash) { if (!--o.crash) again(); return; }
-    const s = Math.sign(o.d), k = o.m == 'x' ? 'y' : 'x', ahead = q => { const f = (q[o.m] - o[o.m]) * s; return f > 0 && f < 1.9 && Math.abs(q[k] - o[k]) < .6; }, other = cars.find(q => q != o && ahead(q));
+    const s = Math.sign(o.d), k = o.m == 'x' ? 'y' : 'x', ahead = q => { const f = (q[o.m] - o[o.m]) * s; return f > 0 && f < 1.9 + largoV(q) + largoV(o) && Math.abs(q[k] - o[k]) < .6; }, other = cars.find(q => q != o && ahead(q));
     if (other && Math.abs(other[o.m] - o[o.m]) < 1.25 && Math.random() < .002) { o.crash = other.crash = 150; if (dist(o, p) < 12) beep(90, .4, 'sawtooth'); return; }
     /* Bocina a quien cruza mal; en la senda peatonal se frena sin tocar */
     const peaton = [...(alt < .6 && !drive ? [p] : []), ...people].find(q => { const f = (q[o.m] - o[o.m]) * s; return f > 0 && f < 3.4 && Math.abs(q[k] - o[k]) < .75; });
     if (o.horn) o.horn--; if (peaton && !o.horn && infraccion(peaton.x, peaton.y)) { o.horn = 110; const vol = clamp(.07 - dist(o, p) * .004, 0, .07); if (vol > .006) for (const [f, d] of [[415, 0], [523, 0], [415, .22], [523, .22]]) beep(f, d ? .4 : .16, 'square', d, vol); if (dist(o, p) < 9) { sayO = o; say = peaton == p ? '¡Piiip! ¡Por la senda peatonal!' : '¡Piiip!'; sayT = 70; } if (peaton == p) multas++; }
     o.sp = ahead(p) && alt < 1 || other || people.some(q => ahead(q) && Math.abs(q[o.m] - o[o.m]) < 1.3) ? Math.max(0, o.sp - .009) : Math.min(.12, o.sp + .003); const q = o[o.m] + s * o.sp, mid = snapRoad(q);
-    if ((o[o.m] - mid) * (q - mid) < 0 && Math.random() < .25) { const nd = pick([-.12, .12]); o[o.m] = lane(mid, nd, k); o.m = k; o.d = nd; return; }
+    if ((o[o.m] - mid) * (q - mid) < 0 && Math.random() < .25 && [-2.5, 2.5].every(q => !noCars(k == 'x' ? o.x + q : mid, k == 'x' ? mid : o.y + q))) { const nd = pick([-.12, .12]); o[o.m] = lane(mid, nd, k); o.m = k; o.d = nd; return; }
     const X = o.m == 'x' ? q : o.x, Y = o.m == 'y' ? q : o.y; if (noCars(X + (o.m == 'x' ? s * .6 : 0), Y + (o.m == 'y' ? s * .6 : 0))) { if (dist(o, p) > 12) again(); else { o.d = -o.d; o[k] = lane(o[k], o.d, o.m); } } else o[o.m] = q;
   });
-  while (pets.length < 12) { const q = person(); delete q.swim; q.pet = pick(['perro', 'perro', 'gato', 'conejo', 'pájaro']); q.c = pick(['#8a5a2b', '#33302e', '#e8e2d0', '#d9902f', '#8d8d8d']); pets.push(q); }
+  while (pets.length < (campo8() ? 0 : 12)) { const q = person(); delete q.swim; q.pet = pick(['perro', 'perro', 'gato', 'conejo', 'pájaro']); q.c = pick(['#8a5a2b', '#33302e', '#e8e2d0', '#d9902f', '#8d8d8d']); pets.push(q); }
   pets = pets.filter(o => !stroll(o)); tm = (tm + .0025) % 24; if (rain > 0) rain--; else if (Math.random() < .0002) rain = 900;
-  if (robbed > 0) robbed--; else if (!drive && gang.some(o => !o.preso && dist(o, p) < 1.1) && alt < .6) { const q = Math.min(10 + (coins * .1 | 0), 60, coins); robbed = 250; if (q && !patr) { const c = gang.find(o => !o.preso && dist(o, p) < 1.1); robo = { sum: q, t: 1500, c: { x: c.x, y: c.y } }; } if (q) { coins -= q; toast(`Los pandilleros te sacaron $${q}. ¡Llamá a la policía!`, 'mal'); beep(140, .4, 'square'); } }
+  if (robbed > 0) robbed--; else if (!drive && gang.some(o => !o.preso && dist(o, p) < 1.1) && alt < .6) { const q = Math.min(10 + (coins * .1 | 0), 60, coins); robbed = 250; if (q && !patr) { const c = gang.find(o => !o.preso && dist(o, p) < 1.1); robo = { sum: q, t: 1500, c: { x: c.x, y: c.y } }; } if (q) { coins -= q; toast(`${gang.find(o => !o.preso && dist(o, p) < 1.1)?.b || 'Los pandilleros'} te sacaron $${q}. ¡Llamá a la policía!`, 'mal'); beep(140, .4, 'square'); } }
 }
 const phase = () => tm >= 5 && tm < 8 ? 'Amanecer' : tm >= 8 && tm < 18 ? 'Día' : tm >= 18 && tm < 20.5 ? 'Atardecer' : 'Noche';
 
@@ -94,7 +96,7 @@ function world() {
   if (sayT > 0) sayT--; else { const near = o => dist(o, p) < 1.7, o = !drive && people.find(near), f = FUT.find(near); if (near(pepe)) speak(pepe, '¿Buceamos?'); else if (f) speak(f, f.n + ': ¿Jugamos un picadito?'); else if (o) speak(o, isla(p.x, p.y) ? pick(isla(p.x, p.y).hola) : Math.random() < .2 ? `¡Qué hacés, ${yo()}!` : pick(LINES), 90); else if (!drive && VECINOS.find(near)) { const w = VECINOS.find(near); speak(w, w.t, 90); } else if (Math.random() < .12 && siguen().find(near)) speak(siguen().find(near), pick([`¿A dónde vamos, ${yo()}?`, '¡Qué buen paseo!', '¿Comemos algo?', 'Te sigo.']), 80); else if (say) { say = ''; sayO = null; } if (!say) sayT = 12; }
   ball.x = 75.25 + Math.sin(tick * .07) * 1.1;
   DET.forEach(o => { if (o.found) o.found--; else { o.x += o.d; if (Math.abs(o.x - o.x0) > 3) o.d = -o.d; if (Math.random() < .004) { o.found = 120; if (dist(o, p) < 4) { speak(o, '¡Encontré ' + pick(['una moneda antigua', 'un reloj', 'un anillo', 'una llave oxidada', 'una tapita']) + '!'); beep(1200, .25); } } } });
-  if (sail) { ship.x += .07 * sail; if (ship.x > 170) sail = -1; if (ship.x <= 100 && sail < 0) dock('Fin del paseo en crucero.'); else { p.x = ship.x; p.y = ship.y; } }
+  if (crz) pasoCrz(); else if (sail) { ship.x += .07 * sail; if (ship.x > 170) sail = -1; if (ship.x <= 100 && sail < 0) dock('Fin del paseo en crucero.'); else { p.x = ship.x; p.y = ship.y; } }
   else if (enAgua() && AN.some(o => o.ani == 'shark' && dist(o, p) < 1)) { teleport(93.5, 41, -1.57); toast('¡Tiburón! El salvavidas te sacó del agua.', 'mal'); }
   if (caso == 1) { const i = proofs.findIndex(o => dist(o, p) < 1.1); if (i >= 0) { proofs.splice(i, 1); beep(900, .3); if (proofs.length) toast(`Prueba encontrada (${3 - proofs.length} de 3).`, 'bien'); else { caso = 2; toast('Tenés las 3 pruebas. Llevalas al Alcalde Claude, en la plaza.', 'bien'); } } }
   const v = Math.hypot(p.x - 78, p.y - 74.5) < 2.2 ? 0 : 13; g[74][77] = g[74][78] = v;
@@ -107,11 +109,11 @@ function talkMayor() {
   else { caso = 1; proofs = [[56.5, 79.5], [95.5, 73.5], [79.5, 55.5]].map(([x, y]) => ({ x, y })); toast('Alcalde Claude: «El Concejal Billetera desvía plata. Juntá 3 carpetas amarillas con Pepito Farol».'); }
 }
 const gain = q => { coins += q; beep(880, .1); beep(1320, .22, 'sine', .08); };
-function teleport(x, y, a = p.a) { if (!lejos(x, y) && viaje?.paso == 7 && !vuelo) { viaje = null; barreras(0); } miga.length = 0; sayT = 0; say = ''; pose = ''; camFija = null; if (cohete) finCohete(); alt = vz = 0; vuela = false; voley = null; velo = 0; if (partido) partido = null; if (bike == 'acua') bike = false; p = { x, y, a }; Object.assign(P0, { x, y, vx: x, vy: y, va: a }); camYaw = a; people = []; cars = []; pets = []; updateChunks(x, y, true); botones(); }
+function teleport(x, y, a = p.a) { if (!lejos(x, y) && viaje?.paso == 7 && !vuelo) { viaje = null; barreras(0); } miga.length = 0; sayT = 0; say = ''; pose = ''; camFija = null; if (cohete) finCohete(); alt = vz = 0; vuela = false; voley = null; velo = 0; if (partido) partido = null; if (enBote()) bike = false; verC = null; p = { x, y, a }; Object.assign(P0, { x, y, vx: x, vy: y, va: a }); camYaw = a; people = []; cars = []; pets = []; updateChunks(x, y, true); botones(); }
 
 /* Paso fijo de 40 ms, igual que el original */
 function step() {
-  tick++; const h0 = tm; if (vuelo) { tm = (tm + .0025) % 24; if (tm < h0 - 12) amanece(); return; } if (cohete || enLuna(p.x, p.y)) { people = []; cars = []; pets = []; rain = 0; pasoNuevo(); if (tick % 250 == 0) save(); const G = guia(); T.x = G[1]; T.y = G[2]; return; } world(); pasoNuevo(); traffic(); futbol(); pasoSocial(); const tope = calidad == 'baja' ? 30 : 52; let nv = 0; while (people.length < tope && !sala(p.x, p.y) && nv++ < (lejos(p.x, p.y) ? 6 : 60)) people.push(person()); pasoVoley(); if (turbo) turbo--; life(); if (tm < h0 - 12) amanece();
+  tick++; const h0 = tm; if (viaj8) { tm = (tm + .0025) % 24; if (tm < h0 - 12) amanece(); sayT = 0; say = ''; return; } if (vuelo) { tm = (tm + .0025) % 24; if (tm < h0 - 12) amanece(); return; } if (cohete || enLuna(p.x, p.y)) { people = []; cars = []; pets = []; rain = 0; pasoNuevo(); if (tick % 250 == 0) save(); const G = guia(); T.x = G[1]; T.y = G[2]; return; } world(); pasoNuevo(); traffic(); futbol(); pasoSocial(); const tope = campo8() ? 0 : calidad == 'baja' ? 30 : 52; let nv = 0; while (people.length < tope && !sala(p.x, p.y) && nv++ < (lejos(p.x, p.y) ? 6 : 60)) people.push(person()); pasoVoley(); if (turbo) turbo--; life(); if (tm < h0 - 12) amanece();
   if (tick % 125 == 0) { hair = Math.min(100, hair + 3); beard = Math.min(100, beard + 4); }
   if (tick % 250 == 0 && started) save(); if (!started) return; if (!on || cur().esp) { const G = guia(); T.x = G[1]; T.y = G[2]; return; } const q = cur();
   if (q.run) { const dx = bot.x - T.x, dy = bot.y - T.y, d = Math.hypot(dx, dy); if (d < .1) { T.x = bot.x; T.y = bot.y; for (let k = 0; k < 12; k++) { const ax = pick(['x', 'y']), o = pick([6, -6]), b = { ...bot }; b[ax] += o; const mid = { ...bot }; mid[ax] += o / 2; if (b[ax] > 55 && b[ax] < 476 && ![b, mid].some(c => cell(c.x, c.y) || nearHome(c.x, c.y))) { bot = b; break; } } } else { T.x += dx / d * .075; T.y += dy / d * .075; } }
@@ -121,13 +123,13 @@ function step() {
 /* Movimiento continuo del jugador */
 const mv = { x: 0, y: 0 };                         // joystick o teclado, -1..1
 function walk(dx, dy) {
-  const hit = (a, b) => FU.some(f => { const d = Math.hypot(f.x - a, f.y - b); return alt < .45 && !(bike == 'cuatri' && f.kind == 'arbusto') && d < (f.r || .38) && d < Math.hypot(f.x - p.x, f.y - p.y); }), noSea = (a, b) => bike == 'acua' ? !sea(a, b) : (drive || bike) && alt < .1 && sea(a, b) && !sea(p.x, p.y), R = drive ? .4 : .22;
-  const edge = (a, b) => a < 1.5 || a > 479 || b < 6 || p.y > 329 && p.y < 377 && !(a > 10.5 && a < 51.5 && b > 332.5 && b < 373.5);
+  const hit = (a, b) => FU.some(f => { const d = Math.hypot(f.x - a, f.y - b); return alt < .45 && !(bike == 'cuatri' && f.kind == 'arbusto') && d < (f.r || .38) && d < Math.hypot(f.x - p.x, f.y - p.y); }), noSea = (a, b) => enBote() ? !sea(a, b) : (drive || bike) && alt < .1 && sea(a, b) && !sea(p.x, p.y), R = drive ? .4 : .22;
+  const edge = (a, b) => a < 1.5 || a > 4996 || b > 4996 || b < 6 || p.x < 56 && p.y > 329 && p.y < 377 && !(a > 10.5 && a < 51.5 && b > 332.5 && b < 373.5);
   if (!tapado(p.x + dx + Math.sign(dx) * R, p.y, alt) && !hit(p.x + dx, p.y) && !noSea(p.x + dx, p.y) && !edge(p.x + dx, p.y)) p.x += dx;
   if (!tapado(p.x, p.y + dy + Math.sign(dy) * R, alt) && !hit(p.x, p.y + dy) && !noSea(p.x, p.y + dy) && !edge(p.x, p.y + dy)) p.y += dy;
 }
 function movePlayer(dt) {
-  if (vuelo) return volar(dt); if (cohete) return; velV += ((vuela && Math.hypot(mv.x, mv.y) > .85 ? 10 : 5) - velV) * Math.min(1, dt * .9); const mag = Math.min(1, Math.hypot(mv.x, mv.y));
+  if (vuelo) return volar(dt); if (cohete) return; velV += ((vuela && Math.hypot(mv.x, mv.y) > .85 ? 10 : 5) + (vuela && pj.uni == 'hierro' ? 5 : 0) - velV) * Math.min(1, dt * .9); const mag = Math.min(1, Math.hypot(mv.x, mv.y));
   if (drive) {
     const gas = -mv.y; my.v += (gas > .1 ? 4.6 * gas : gas < -.1 ? (my.v > 0 ? 9 : 3) * gas : 0) * dt; my.v -= my.v * (.5 + (Math.abs(gas) < .1 ? .7 : 0)) * dt; my.v = clamp(my.v, -2, 7.6);
     p.a += mv.x * Math.min(1, Math.abs(my.v) / 2) * Math.sign(my.v) * 2.1 * dt; const ox = p.x, oy = p.y, k = my.v * dt; walk(Math.cos(p.a) * k, Math.sin(p.a) * k);
@@ -146,7 +148,7 @@ function movePlayer(dt) {
 
 const enSuelo = () => alt <= apoyo(p.x, p.y, alt) + .02;
 function saltar() { if (panelOpen || drive || sail || dive || vuelo || vuela || cohete || !enSuelo()) return; vz = Math.max(enGamer(p.x, p.y) || tbDe(p.x, p.y, 1.5) && !enLuna(p.x, p.y) ? 4.9 : 0, 3.7 + Math.min(fz, 20) * .06); alt += .02; beep(420, .12, 'triangle'); beep(620, .12, 'triangle', .06); }
-function alternarVuelo() { if (panelOpen || dive || vuelo) return; if (drive || sail) return toast('Primero bajate.'); if (partido || voley) return toast('En el partido no vale volar.'); if (!vuela && bajoTecho()) return toast('Salí al aire libre para volar.'); if (enLuna(p.x, p.y)) return toast('En la Luna no hace falta: saltá y vas a flotar.'); if (cohete) return; vuela = !vuela; if (vuela) { bike = false; estallido(p.x, p.y, alt, 1); alt += .1; vz = 14; velV = 5; toast('¡A volar! Joystick a fondo para ir más rápido. ▲ sube y ▼ baja en picada.'); } botones(); }
+function alternarVuelo() { if (panelOpen || dive || vuelo || viaj8 || crz) return; if (drive || sail) return toast('Primero bajate.'); if (partido || voley) return toast('En el partido no vale volar.'); if (!vuela && bajoTecho()) return toast('Salí al aire libre para volar.'); if (enLuna(p.x, p.y)) return toast('En la Luna no hace falta: saltá y vas a flotar.'); if (cohete) return; vuela = !vuela; if (vuela) { bike = false; estallido(p.x, p.y, alt, 1); alt += .1; vz = 14; velV = 5; toast('¡A volar! Joystick a fondo para ir más rápido. ▲ sube y ▼ baja en picada.'); } botones(); }
 
 /* ===== FÚTBOL ===== */
 const gol = e => ({ izq: e.cx - 8, der: e.cx + 8 });

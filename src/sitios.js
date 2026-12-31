@@ -106,7 +106,7 @@ function cieloLunar(dt) {
 /* --- Acciones de los lugares nuevos --- */
 function accionNueva() {
   const near = (x, y, r) => Math.hypot(x - p.x, y - p.y) < r; if (enLuna(p.x, p.y)) return near(31, 346.6, 2.2) ? ['Volver a la Tierra', volverT] : !bandL && alt < .3 ? ['Plantar la bandera', () => { bandL = { x: p.x + Math.cos(p.a) * .8, y: p.y + Math.sin(p.a) * .8 }; fanfare(); toast('¡La celeste y blanca flamea en la Luna!', 'bien'); }] : null;
-  if (inc) return ['¡Agua!', () => { inc.agua = 14; beep(300 + Math.random() * 80, .3, 'sawtooth', 0, .02); }]; if (drive || sail || dive || vuelo || partido || voley || alt > .8 || bike == 'acua') return;
+  if (inc) return ['¡Agua!', () => { inc.agua = 14; beep(300 + Math.random() * 80, .3, 'sawtooth', 0, .02); }]; if (drive || sail || dive || vuelo || partido || voley || alt > .8 || enBote()) return;
   if (suceso && dist(suceso, p) < 1.7) return ['¿Qué pasó?', () => { const i = suceso.i; suceso = null; proxS = 2200; dilema(i); }]; if (lejos(p.x, p.y) || sala(p.x, p.y)) return;
   if (near(66.5, 82, 2.1)) return ['San Martín', () => placaSM()]; if (near(66.5, 74.5, 2.4) && !near(MAYOR.x, MAYOR.y, .9)) return ['La Bandera', placaBandera]; if (near(70.6, 76.4, 1.5)) return ['Hablar con Rosa', () => abrir('Abuela Rosa', `<p>«En la vida, ${yo()}, lo que vale es cómo tratás a los demás. ¿Te cuento una situación?»</p>`, [['Contame', () => dilema(-1), '', 'gr'], ['Ver mis valores', misValores], salir])];
   if (Math.abs(p.x - 35) < 4.5 && p.y > 49.6 && p.y < 53.2) return ['Centro Espacial', () => centroEsp()]; if (near(PAD.x, PAD.y, 2.9)) return ['Subir al cohete', () => entr < 3 ? centroEsp('Para subir primero hay que entrenar.') : lanzar()];

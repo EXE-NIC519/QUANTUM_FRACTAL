@@ -17,6 +17,6 @@ MUNDO.forEach((d, i) => Object.assign(d, { x0: 204 + i % 3 * 108, y0: 72 + (i / 
 const isla = (a, b) => a < 198 ? null : MUNDO.find(d => a >= d.x0 - 6 && a < d.x0 + 54 && b >= d.y0 - 6 && b < d.y0 + 54);
 const distrito = (i, j) => i < 33 ? null : MUNDO.find(d => i >= d.x0 / 6 && i < d.x0 / 6 + 8 && j >= d.y0 / 6 && j < d.y0 / 6 + 8);
 const enLuna = (a, b) => b >= 330 && b < 376 && a >= 8 && a < 54;
-const oceano = (a, b) => (a >= 150 || b >= 210) && !isla(a, b) && !enLuna(a, b);
+const oceano = (a, b) => enP(a, b) ? !t5(a, b) : (a >= 150 || b >= 210) && !isla(a, b) && !enLuna(a, b) && !puente(a, b);
 const plazaM = (a, b) => { const d = isla(a, b); return d && a >= d.x0 + 21 && a < d.x0 + 30 && b >= d.y0 + 21 && b < d.y0 + 30 ? d : null; };
 const lejos = (x, y) => x >= 150 || y >= 210, aeropM = d => [d.x0 + 8, d.y0 + 25.5];
