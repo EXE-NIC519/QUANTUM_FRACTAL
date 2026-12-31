@@ -46,6 +46,7 @@ function suelo(a, b) {
   if (enR(a, b, 10, 80, 16, 152)) return ['pared', '#4a4b52']; if (enR(a, b, 16, 84, 32, 104) || enR(a, b, 21, 104, 26, 146) || enR(a, b, 16, 141, 26, 146)) return ['pared', '#a5a39c'];
   if (enR(a, b, 32, 90, 52, 104)) return ['pared', (a + b) % 2 ? '#e6e2da' : '#d5d0c6']; if (enR(a, b, 52, 95, 54, 100) || enR(a, b, 50, 72, 54, 75)) return ['pared', '#8d8a85'];
   if (enR(a, b, 36, 66, 48, 70) || enR(a, b, 40, 70, 44, 81) || enR(a, b, 34, 72, 50, 75)) return ['pared', '#d8c7a8'];
+  if (enR(a, b, 48, 66, 54, 72)) return ['pared', (a + b) % 2 ? '#e6e2da' : '#d5d0c6'];
   for (const e of EST) { if (enR(a, b, e.x0 + 3, e.y0 + 3, e.x1 - 3, e.y1 - 3)) return ['pared', (a - e.x0) / 2 % 2 < 1 ? '#4fa046' : '#5fb054']; if (enR(a, b, e.x0, e.y0, e.x1, e.y1) || enR(a, b, e.x0 + 10, e.y0 - 3, e.x0 + 15, e.y0)) return ['pared', '#b9b1a5']; }
 }
 /* Decoración sin colisión */

@@ -241,6 +241,7 @@ function makeChunk(cx, cz) {
         if (w && r > .75) for (let k = 0; k < 3; k++) G.cbox(a + .2 + k * .25, 0, b + r, .025, .35 + k * .1, .025, '#7f9a4a');
         if (g[b][a] == 5) tree(G, a + .5, b + .5, 3);
       }
+      if (i == MUSEO[0] && j == MUSEO[1]) building(G, i, j, 62, 'MUSEO');
       if (j == 8 && i >= 9 && i % 2) palm(G, X + 2, 53.4);
       if (isla(X + 3, Z + 3) && (i + j) % 2) palm(G, X + 3, Z + 3);
       continue;
@@ -293,7 +294,7 @@ function makeChunk(cx, cz) {
 let viewR = 3;
 function updateChunks(x, z, all) {
   const cx = Math.floor(x / CH), cz = Math.floor(z / CH), want = [];
-  for (let b = -viewR; b <= viewR; b++) for (let a = -viewR; a <= viewR; a++) { const X = cx + a, Z = cz + b; if (X >= 0 && Z >= 0 && X < 208 && Z < 208 && !chunks.has(X + ',' + Z)) want.push([Math.hypot((X + .5) * CH - x, (Z + .5) * CH - z), X, Z]); }
+  for (let b = -viewR; b <= viewR; b++) for (let a = -viewR; a <= viewR; a++) { const X = cx + a, Z = cz + b; if (X >= 0 && Z >= 0 && X < 375 && Z < 375 && !chunks.has(X + ',' + Z)) want.push([Math.hypot((X + .5) * CH - x, (Z + .5) * CH - z), X, Z]); }
   want.sort((m, n) => m[0] - n[0]);
   for (const [d, X, Z] of all ? want.filter(w => w[0] < 45) : want.slice(0, viaj8 ? 4 : 1)) chunks.set(X + ',' + Z, makeChunk(X, Z));
   for (const [k, o] of chunks) { const [X, Z] = k.split(',').map(Number); if (Math.abs(X - cx) > viewR + 1 || Math.abs(Z - cz) > viewR + 1) { o.traverse(m => m.geometry?.dispose()); scene.remove(o); chunks.delete(k); } }

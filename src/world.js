@@ -64,7 +64,7 @@ add('cartelTren', 95.6, 81.5); add('cartelTren', 95.6, 55.5);
 /* Paradas y lugares fijos */
 const STA = [[97.5, 81.5, 'Centro'], [97.5, 55.5, 'Playa']];
 const center = q => [6 * q[0] + 4.5, 6 * q[1] + 4.5];
-const front = q => [6 * q[0] + 4.5, 6 * q[1] + 2.4];
+const MUSEO = [8, 11], front = q => q[2] == 62 ? [52.5, 72.6] : [6 * q[0] + 4.5, 6 * q[1] + 2.4];
 const snapRoad = v => 6 * Math.round((v - 1.5) / 6) + 1.5;
 const pick = a => a[Math.random() * a.length | 0];
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);

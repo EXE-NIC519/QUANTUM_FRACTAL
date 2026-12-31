@@ -126,7 +126,7 @@ function step() {
 const mv = { x: 0, y: 0 };                         // joystick o teclado, -1..1
 function walk(dx, dy) {
   const hit = (a, b) => FU.some(f => { const d = Math.hypot(f.x - a, f.y - b); return alt < .45 && !(bike == 'cuatri' && f.kind == 'arbusto') && d < (f.r || .38) && d < Math.hypot(f.x - p.x, f.y - p.y); }), noSea = (a, b) => enBote() ? !sea(a, b) : (drive || bike) && alt < .1 && sea(a, b) && !sea(p.x, p.y), R = drive ? .4 : .22;
-  const edge = (a, b) => a < 1.5 || a > 4996 || b > 4996 || b < 6 || p.x < 56 && p.y > 329 && p.y < 377 && !(a > 10.5 && a < 51.5 && b > 332.5 && b < 373.5) || enMarte(p.x, p.y) && !(a > 11.5 && a < 58.5 && b > 407.5 && b < 454.5);
+  const edge = (a, b) => a < 1.5 || a > W5 - 4 || b > W5 - 4 || b < 6 || p.x < 56 && p.y > 329 && p.y < 377 && !(a > 10.5 && a < 51.5 && b > 332.5 && b < 373.5) || enMarte(p.x, p.y) && !(a > 11.5 && a < 58.5 && b > 407.5 && b < 454.5);
   if (!tapado(p.x + dx + Math.sign(dx) * R, p.y, alt) && !hit(p.x + dx, p.y) && !noSea(p.x + dx, p.y) && !edge(p.x + dx, p.y)) p.x += dx;
   if (!tapado(p.x, p.y + dy + Math.sign(dy) * R, alt) && !hit(p.x, p.y + dy) && !noSea(p.x, p.y + dy) && !edge(p.x, p.y + dy)) p.y += dy;
 }
