@@ -12,7 +12,7 @@ Juego 3D de mundo abierto. Sos Tito Ladrillo y hacés encargos para Don Muzzarel
 | Mirar | Deslizar la pantalla | Arrastrar el mouse |
 | Acción (entrar, hablar, subir) | Botón rosa | E |
 | Saltar / volar (▼ para bajar) | Botones | Espacio / V (Q para bajar) |
-| Bici / celular / cámara / mapa | Botones | B / F / C / M |
+| Vehículos / celular / cámara / mapa | Botones | B / F / C / M |
 
 ## Código
 - `src/world.js`: mapa, locales y objetos
@@ -24,10 +24,12 @@ Juego 3D de mundo abierto. Sos Tito Ladrillo y hacés encargos para Don Muzzarel
 - `src/mundo.js` y `src/mundo2.js`: doce ciudades, monumentos e interiores
 - `src/tierra.js`: continentes (generado con `tools/tierra.mjs`, datos de Natural Earth, dominio público)
 - `src/social.js`: amigos, juntadas, vecinos, fotos y policía 911
+- `src/vivir.js`: vehículos, súper, banco, cumpleaños y vóley
+- `src/juegos.js` y `src/ajedrez.js`: juegos con amigos y vecinos, ciber y ajedrez
 - `src/lugares.js`: peluquería, gimnasio y globo terráqueo
 - `src/vida.js`: trámites del aeropuerto, carreras y empleos
 - `src/inicio.js`: arranque y bucle principal
 
 Para agregar una misión, sumá una línea a la lista `M` en `src/game.js`.
 
-Compilar: `npm install && npm run build`. Pruebas (requieren Playwright): `node test/reglas.cjs`, `partida`, `lugares`, `aeropuerto`, `vida`, `salas` y `social`.
+Compilar: `npm install && npm run build`. Pruebas (requieren Playwright): `node test/reglas.cjs`, `partida`, `lugares`, `aeropuerto`, `vida`, `salas`, `social`, `vivir`, `fiesta` y `ajedrez`.

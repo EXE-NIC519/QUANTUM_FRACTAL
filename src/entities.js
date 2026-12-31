@@ -28,9 +28,9 @@ const groundY = (x, y) => { if (sea(x, y)) return -.3; if (x < 54 || y < 54) ret
 
 function person3(o, L, y, d) {
   /* L: {shirt, pants, hair, skin, k, long, style, hairLen, beard, hat, swim, chain, badge, tool, pose} */
-  const S = .7 * (L.k || 1), sp = o.sp2 || 0, w = Math.min(1, sp / 1.6), sw = Math.sin(o.ph || 0) * .75 * w, bob = Math.abs(Math.cos(o.ph || 0)) * .025 * w, skin = L.skin || '#d9a07a', pants = L.pants || '#2c3e66', shoe = L.shoe || '#1d1d24', F1 = L.f || 0, sent = L.pose == 'sentado', run = L.pose == 'cinta', sit = L.pose == 'bici', swims = L.pose == 'nada' || L.pose == 'vuela';
+  const S = .7 * (L.k || 1), sp = o.sp2 || 0, w = Math.min(1, sp / 1.6), sw = Math.sin(o.ph || 0) * .75 * w, bob = Math.abs(Math.cos(o.ph || 0)) * .025 * w, skin = L.skin || '#d9a07a', pants = L.pants || '#2c3e66', shoe = L.shoe || '#1d1d24', F1 = L.f || 0, sent = L.pose == 'sentado', run = L.pose == 'cinta', sit = L.pose == 'bici', ped = L.quieto ? 0 : .45, swims = L.pose == 'nada' || L.pose == 'vuela';
   at(o.vx ?? o.x, y + bob, o.vy ?? o.y, L.a ?? o.va, S, swims ? -1.15 : sit ? -.12 : L.pose == 'abdominal' ? 1.45 - F1 * .75 : 0);
-  const legC = L.swim ? skin : pants, lA = sit ? .9 + Math.sin(o.ph * 1.2) * .45 : sent || L.pose == 'abdominal' ? (sent ? 1.45 : .9) : run ? Math.sin(performance.now() * .012) * .8 : L.pose == 'baile' ? Math.max(0, Math.sin(F1)) * .7 : swims ? Math.sin(tick * .5) * .4 : sw, lB = sit ? .9 - Math.sin(o.ph * 1.2) * .45 : sent || L.pose == 'abdominal' ? lA : run ? -lA : L.pose == 'baile' ? Math.max(0, -Math.sin(F1)) * .7 : swims ? -lA : -sw;
+  const legC = L.swim ? skin : pants, lA = sit ? .9 + Math.sin(o.ph * 1.2) * ped : sent || L.pose == 'abdominal' ? (sent ? 1.45 : .9) : run ? Math.sin(performance.now() * .012) * .8 : L.pose == 'baile' ? Math.max(0, Math.sin(F1)) * .7 : swims ? Math.sin(tick * .5) * .4 : sw, lB = sit ? .9 - Math.sin(o.ph * 1.2) * ped : sent || L.pose == 'abdominal' ? lA : run ? -lA : L.pose == 'baile' ? Math.max(0, -Math.sin(F1)) * .7 : swims ? -lA : -sw;
   for (const [z, r] of [[-.08, lA], [.08, lB]]) { P('box', 0, .44, z, .13, .42, .13, legC, r, -.2); P('box', .035, .44, z, .22, .08, .14, L.swim ? skin : shoe, r, -.41); }
   if (L.swim) P('box', 0, .42, 0, .17, .13, .31, L.swim);
   P('box', 0, .61, 0, .18, .36, .32, L.swim && !L.long ? skin : L.swim || L.shirt);
@@ -41,15 +41,17 @@ function person3(o, L, y, d) {
   P('box', .01, .95, 0, .24, .25, .25, skin);
   const H = L.hair || '#2b1b14', e = L.hairLen ?? .3;
   if (L.pose == 'pesas') { const Y = .76 - Math.cos(br) * .38, X1 = Math.sin(br) * .38; P('box', X1, Y, 0, .05, .05, 1, '#cfd6dc'); for (const z of [-.48, -.38, .38, .48]) P('cyl', X1, Y, z, .28, .07, .28, '#e11d74', 0, 0, 1.571); }
-  if (L.style == 'rulos') for (let k = 0; k < 11; k++) { const a = k * 2.4, q = k / 11; P('ball', -.02 + Math.cos(a) * .11 * (1.2 - q * .5), 1.06 + q * .07 + e * .04, Math.sin(a) * .12, .13, .13, .13, H); P('ball', -.1, .95 + (k % 3) * .05, -.12 + k * .024, .1, .1, .1, H); }
+  if (PELO[L.style]) PELO[L.style](H);
+  else if (L.style == 'rulos') for (let k = 0; k < 11; k++) { const a = k * 2.4, q = k / 11; P('ball', -.02 + Math.cos(a) * .11 * (1.2 - q * .5), 1.06 + q * .07 + e * .04, Math.sin(a) * .12, .13, .13, .13, H); P('ball', -.1, .95 + (k % 3) * .05, -.12 + k * .024, .1, .1, .1, H); }
   else if (L.style == 'cresta') P('box', -.01, 1.09 + e * .04, 0, .25, .13 + e * .1, .07, H); else if (L.style == 'rapado') P('box', -.01, 1.055, 0, .245, .05 + e * .08, .255, H);
   else { P('box', -.015, 1.075, 0, .27, .09 + e * .07, .275, H); P('box', -.095, .98, 0, .09, .2, .272, H); }
-  if (L.long || e > .6 || L.style == 'largo') P('box', -.13, .86, 0, .08, .34, .26, H);
+  if (!PELO[L.style] && (L.long || e > .6 || L.style == 'largo')) P('box', -.13, .86, 0, .08, .34, .26, H);
+  if (L.gorro) gorro3(); if (L.casco) { P('ball', -.01, 1.02, 0, .36, .34, .36, '#e11d74'); P('box', .13, 1, 0, .08, .09, .26, '#26324a'); }
   if (L.hat) { P('box', 0, 1.1, 0, .28, .09, .28, L.hat); P('box', .15, 1.07, 0, .14, .025, .26, L.brim || L.hat); if (L.badge) P('box', .142, 1.105, 0, .012, .05, .05, '#ffd23f'); }
   if (d < 11) {
     for (const z of [-.06, .06]) { P('box', .13, .97, z, .015, .05, .05, '#fff'); P('box', .137, .967, z, .015, .036, .028, '#241a18'); P('box', .131, 1.015, z, .02, .016, .07, H); }
     P('box', .14, .93, 0, .035, .05, .04, skin); P('box', .131, .885, 0, .012, .018, .09, '#8a3b34');
-    if (L.beard > .25 && L.be == 'bigote') P('box', .137, .912, 0, .02, .03, .13, H); else if (L.beard > .25 && L.be == 'candado') { P('box', .137, .912, 0, .018, .022, .11, H); P('box', .13, .85, 0, .03, .07, .09, H); for (const z of [-.055, .055]) P('box', .134, .885, z, .016, .05, .014, H); } else if (L.beard > .25) { P('box', .075, .865, 0, .125, .075 + L.beard * .05, .2, H); P('box', .133, .908, 0, .014, .016, .11, H); }
+    if (L.beard > .25 && BARBA[L.be]) BARBA[L.be](H); else if (L.beard > .25 && L.be == 'bigote') P('box', .137, .912, 0, .02, .03, .13, H); else if (L.beard > .25 && L.be == 'candado') { P('box', .137, .912, 0, .018, .022, .11, H); P('box', .13, .85, 0, .03, .07, .09, H); for (const z of [-.055, .055]) P('box', .134, .885, z, .016, .05, .014, H); } else if (L.beard > .25) { P('box', .075, .865, 0, .125, .075 + L.beard * .05, .2, H); P('box', .133, .908, 0, .014, .016, .11, H); }
     if (L.chain) { P('box', .085, .74, 0, .03, .03, .19, '#ffcc33'); P('ball', .1, .69, 0, .05, .05, .05, '#ffcc33'); }
     if (L.suit) { P('box', .088, .67, 0, .012, .22, .1, '#fff'); P('box', .094, .65, 0, .012, .2, .035, '#c01f2f'); }
     if (L.badge && !L.chain) P('box', .092, .69, -.08, .012, .06, .05, '#ffd23f');
@@ -103,7 +105,7 @@ function train3(o, i) {
 
 /* --- Dibujo de todo lo que se mueve --- */
 const beamM = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 9, 20, 1, true).translate(0, 4.5, 0), new THREE.MeshBasicMaterial({ transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false, alphaMap: (() => { const c = mk(4, 64), q = c.getContext('2d'), k = q.createLinearGradient(0, 0, 0, 64); k.addColorStop(0, '#000'); k.addColorStop(1, '#fff'); q.fillStyle = k; q.fillRect(0, 0, 4, 64); return new THREE.CanvasTexture(c); })() })); scene.add(beamM);
-const titoLook = () => ({ shirt: '#3f6fd0', pants: '#46527a', skin: '#c68a5e', hair: tinte, style, hairLen: hair / 100, beard: beard / 100, be: barbaE, chain: 1, shoe: '#f2f2f2', sleeve: '#c68a5e' });
+const titoLook = () => ({ shirt: '#3f6fd0', pants: '#46527a', skin: '#c68a5e', hair: tinte == 'arco' ? `hsl(${tick * 3 % 360},85%,55%)` : tinte, gorro: junta?.fiesta && Math.hypot(junta.x - P0.vx, junta.y - P0.vy) < 5, casco: bike == 'moto' || bike == 'cuatri', quieto: bike != 'bici', style, hairLen: hair / 100, beard: beard / 100, be: barbaE, chain: 1, shoe: '#f2f2f2', sleeve: '#c68a5e' });
 function drawActors(dt, first) {
   const px = P0.vx, py = P0.vy, dd = o => Math.hypot(o.x - camera.position.x, o.y - camera.position.z), R = 30;
   const who = (o, L) => { const d = dd(o); if (d > R) return; vis(o, dt); if (o.sp2 < .15 && Math.hypot(o.x - p.x, o.y - p.y) < 2.2) o.va += angDiff(Math.atan2(p.y - o.y, p.x - o.x), o.va) * Math.min(1, dt * 5); person3(o, L, groundY(o.vx, o.vy), d); };
@@ -127,10 +129,10 @@ function drawActors(dt, first) {
   my.mine = 1; if (!drive) { my.va = my.a; my.vx = my.x; my.vy = my.y; } else { my.vx = P0.vx; my.vy = P0.vy; my.va = P0.va; }
   if (dd(my) < 40 && !(drive && first)) car3(my, 0, dd(my));
   const y = groundY(px, py), wet = enAgua() && !sail;
-  if (!drive && !sail && !vuelo && !first) { if (bike) bike3(P0, Math.max(y, alt)); person3(P0, { ...titoLook(), f: pose ? esfuerzo() : tick * .3, pose: pose || (baile && junta && Math.hypot(junta.x - p.x, junta.y - p.y) < 4 ? 'baile' : '') || (vuela && alt > .3) ? pose || (vuela && alt > .3 ? 'vuela' : 'baile') : bike ? 'bici' : wet ? 'nada' : '', capa: vuela }, wet ? -.28 : Math.max(y, alt) + (bike ? .1 : 0) + (vuela && alt > .3 ? .35 : 0) + (pose == 'barra' ? .36 + esfuerzo() * .22 : pose == 'cinta' ? .1 : pose == 'abdominal' ? .14 : pose == 'bici' || pose == 'sentado' ? .06 : 0), 1); }
+  if (!drive && !sail && !vuelo && !first) { if (bike) ({ bici: bike3, moto: moto3, cuatri: cuatri3, acua: acua3 })[bike](P0, Math.max(y, alt)); person3(P0, { ...titoLook(), f: pose ? esfuerzo() : tick * .3, pose: pose || (baile && junta && Math.hypot(junta.x - p.x, junta.y - p.y) < 4 ? 'baile' : '') || (vuela && alt > .3) ? pose || (vuela && alt > .3 ? 'vuela' : 'baile') : bike ? 'bici' : wet ? 'nada' : '', capa: vuela }, wet ? -.28 : Math.max(y, alt) + (bike ? { bici: .1, moto: .15, cuatri: .16, acua: 0 }[bike] : 0) + (vuela && alt > .3 ? .35 : 0) + (pose == 'barra' ? .36 + esfuerzo() * .22 : pose == 'cinta' ? .1 : pose == 'abdominal' ? .14 : pose == 'bici' || pose == 'sentado' ? .06 : 0), 1); }
   if (drive && first) { at(P0.vx, 0, P0.vy, P0.va, 1); P('box', .42, .3, 0, .4, .04, .56, my.c); }
   /* Objetivo */
-  const c = on ? cur().c : viaje ? '#7fd0ff' : emp ? '#5af0c8' : '#ffd23f'; beamM.visible = !vuelo && !partido && Math.hypot(T.x - px, T.y - py) > (on || viaje || emp ? 1.3 : 9); actoresZona(dt, who, dd, R); beamM.position.set(T.vx ?? T.x, 0, T.vy ?? T.y); beamM.material.color.set(c); beamM.material.opacity = .28 + Math.sin(tick * .15) * .08;
+  const c = on ? cur().c : viaje ? '#7fd0ff' : emp ? '#5af0c8' : '#ffd23f'; beamM.visible = !vuelo && !partido && !voley && Math.hypot(T.x - px, T.y - py) > (on || viaje || emp ? 1.3 : 9); actoresZona(dt, who, dd, R); beamM.position.set(T.vx ?? T.x, 0, T.vy ?? T.y); beamM.material.color.set(c); beamM.material.opacity = .28 + Math.sin(tick * .15) * .08;
   if (on && !cur().esp) { const run = cur().run; if (run) { vis(T, dt); person3(T, { shirt: '#e8f0ff', hair: '#d9b25f', pants: '#8a3b34', hat: '#e8403a' }, groundY(T.vx, T.vy), 5); } else { T.vx = T.x; T.vy = T.y; at(T.x, .45, T.y, tick * .06, 1); const k = cur().obj; if (k == 'maletin') { P('box', 0, 0, 0, .12, .26, .38, '#5b3520'); P('box', 0, .16, 0, .05, .05, .14, '#ffd23f'); } else if (k == 'aro') { for (let n = 0; n < 16; n++) { const a = n * .3927; P('luz', 0, .35 + Math.sin(a) * .7, Math.cos(a) * .7, .08, .15, .15, n % 2 ? '#fff' : c); } } else if (k == 'gato') { P('box', 0, -.1, 0, .3, .14, .14, '#e08a3a'); P('box', .18, .02, 0, .14, .13, .14, '#e08a3a'); for (const z of [-.045, .045]) P('box', .17, .11, z, .04, .07, .04, '#e08a3a'); } else P('box', 0, 0, 0, .24, .24, .24, c, .78); } at(T.vx, 1.5 + Math.sin(tick * .12) * .1, T.vy, tick * .08, 1); P('luz', 0, 0, 0, .16, .16, .16, c, .785, 0, .785); }
   flush();
 }

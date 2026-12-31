@@ -5,10 +5,16 @@ for (let b = 1; b < N - 1; b++) for (let a = 1; a < N - 1; a++) if (a >= 150 || 
   if (u % 6 < 3 || v % 6 < 3) { g[b][a] = 0; continue; } const i = a / 6 | 0, j = b / 6 | 0, z = rnd(i, j, 4); g[b][a] = z < .16 ? ((a + b) % 2 ? 5 : 0) : d.torre && z > 1 - d.torre ? 10 : 2;
 }
 for (let k = SH.length - 1; k >= 0; k--) if (SH[k][0] >= 25 || SH[k][1] >= 35) SH.splice(k, 1);
-/* Interiores: peluquería y gimnasio */
-const SALAS = [{ k: 'barberia', r: [30, 184, 41, 193], h: 2, pared: '#e9e2d2', zoc: '#1c1c26', piso: ['#f2f2f2', '#33363d'] }, { k: 'gimnasio', r: [30, 160, 47, 173], h: 2.3, pared: '#ffd9e6', zoc: '#8a2f55', piso: ['#4a4f59', '#565c67'] }];
+/* Locales para entrar en cada ciudad del planeta, sobre la avenida del aeropuerto */
+for (const d of MUNDO) for (const [a, b, t, n] of [[0, 3, 15, 'SÚPER CUBO'], [2, 3, 25, 'CIBER 2003'], [1, 4, 7, 'PIZZA'], [2, 4, 8, 'HELADOS'], [5, 3, 26, 'BANCO CUBO']]) { const i = d.x0 / 6 + a, j = d.y0 / 6 + b; SH.push([i, j, t, n]); block(i, j, t); }
+/* Interiores */
+const SALAS = [{ k: 'barberia', r: [30, 184, 41, 193], h: 2, pared: '#e9e2d2', zoc: '#1c1c26', piso: ['#f2f2f2', '#33363d'] }, { k: 'gimnasio', r: [30, 160, 47, 173], h: 2.3, pared: '#ffd9e6', zoc: '#8a2f55', piso: ['#4a4f59', '#565c67'] }, { k: 'ciber', r: [6, 160, 20, 171], h: 2, pared: '#22306b', zoc: '#141a3a', piso: ['#3a3f55', '#434960'] }, { k: 'super', r: [6, 174, 22, 186], h: 2.3, pared: '#e4f2e4', zoc: '#17633f', piso: ['#f4f4ee', '#e4e6dc'] }, { k: 'banco', r: [6, 190, 20, 201], h: 2.4, pared: '#f0e6d0', zoc: '#6e4a2a', piso: ['#e9dfca', '#d9c9a8'] }];
+pinta(4, 158, 28, 203, 0);
 const sala = (a, b) => SALAS.find(s => enR(a, b, ...s.r));
 for (const s of SALAS) { const [x0, y0, x1, y1] = s.r; pinta(x0 - 2, y0 - 2, x1 + 2, y1 + 2, 0); pinta(x0, y0, x1, y1, 47); pinta(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0); TECHO.push({ r: s.r, h: s.h, t: 1 }); }
+pinta(9, 177, 18, 178, 48); pinta(9, 181, 18, 182, 48); pinta(8, 193, 18, 194, 48); deco('gondola', 13.5, 177.5); deco('gondola', 13.5, 181.5); for (let k = 0; k < 4; k++) deco('heladera', 9 + k * 2.4, 175.3); deco('cajaS', 20.2, 182.2); deco('canastos', 17, 184.6); deco('ventanillas', 13, 193); deco('cvoley', 114, 47); deco('ajedrez', 64.1, 79.1);
+for (const x of [9, 11, 13, 15, 17]) for (const y of [162.5, 166.1]) deco('compu', x, y);
+for (const [t, x] of [['CAJA', 9.5], ['CUENTAS', 13], ['TRÁMITES', 16.5]]) deco('cartel', x, 193.4, { t, h: 1.72, l: 'z', w: 2.2 });
 for (const x of [33, 35.5, 38]) deco('sillon', x, 186.2); for (const x of [32, 33.2, 38.6, 39.4]) deco('sillaEspera', x, 191.4); deco('palo', 39.5, 185.6);
 const MAQ = [{ k: 'pesas', n: 'Pesas', x: 33, y: 163, s: 'fz' }, { k: 'barra', n: 'Barra fija', x: 36, y: 163, s: 'fz' }, { k: 'bolsa', n: 'Bolsa de boxeo', x: 39, y: 163, s: 'fz' }, { k: 'cinta', n: 'Cinta para correr', x: 33, y: 168, s: 'res' }, { k: 'bici', n: 'Bici fija', x: 36, y: 168, s: 'res' }, { k: 'abdominal', n: 'Abdominales', x: 39, y: 168, s: 'res' }];
 for (const q of MAQ) { deco('m_' + q.k, q.x, q.y); if (q.k != 'bolsa') deco('m_' + q.k, q.x + 1.3, q.y - (q.y < 165 ? .3 : -.3)); } deco('espejo', 38.5, 161.02);

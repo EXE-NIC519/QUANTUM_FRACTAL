@@ -78,3 +78,15 @@ h1 span{display:block}
 input{width:100%;font:700 18px Nunito,system-ui,sans-serif;padding:11px 13px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
 #globo3{touch-action:none;cursor:grab}
 @media(max-height:480px){#panel:has(.abajo){place-items:center end}#hoja.abajo{width:min(360px,46vw)}}
+#hoja.mesa{padding:14px}#hoja.mesa h2{font-size:23px}
+.aj{display:grid;grid-template-columns:repeat(8,1fr);border:3px solid var(--ink);border-radius:8px;overflow:hidden}
+.aj button,.tab button{all:unset;box-sizing:border-box;aspect-ratio:1;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.aj button{background:#f3dfb8}.aj button.n{background:#a9714b}.aj button.ult{background:#e9c94e}.aj button.sel{background:#ff8fbd}.aj button.jq{background:#ff5a4d}
+.aj button.va::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#17633fcc}.aj button.come{box-shadow:inset 0 0 0 4px #17633f}
+.aj button:focus-visible,.tab button:focus-visible{outline:3px solid var(--rosa);outline-offset:-3px}
+.aj svg{width:100%;height:100%;stroke:#2b1b3d;stroke-width:2;stroke-linejoin:round}.aj svg.b{fill:#fff}.aj svg.k{fill:#2b1b3d;stroke:#f3dfb8;stroke-width:1.2}
+.tab{display:grid;gap:6px;padding:8px;border-radius:14px;background:#2f66d0}.tab.c4{grid-template-columns:repeat(7,1fr)}.tab.c3{grid-template-columns:repeat(3,1fr);max-width:300px;margin:auto}
+.tab button{border-radius:50%;background:#173a86}.tab.c3 button{border-radius:14px}.tab button.yo{background:var(--rosa)}.tab button.el{background:#ffd23f}.tab button.ok{box-shadow:0 0 0 4px #fff}
+.arco{width:100%;height:auto;border:3px solid var(--ink);border-radius:12px}#hoja.tres #pb{grid-template-columns:repeat(3,1fr);gap:8px}#hoja.tres #pb button{justify-content:center;padding:8px 4px}
+#hoja.win{background:#ece9d8;border-radius:12px;padding:14px}#hoja.win h2{background:#1f5fd6;color:#fff;margin:-14px -14px 12px;padding:9px 14px;border-radius:7px 7px 0 0;font-size:21px}
+#arcade{width:100%;height:auto;aspect-ratio:1;border:3px solid var(--ink);border-radius:8px;touch-action:none;display:block}.chat{background:#fff;border:2px solid #7f9db9;padding:8px 10px;min-height:120px}.chat p{margin:0 0 4px!important}

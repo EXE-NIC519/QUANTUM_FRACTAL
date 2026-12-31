@@ -61,11 +61,11 @@ tile('casaVentana', (q, r) => { grime(q); zoc(r); r('#b5473f', 10, 14, 108, 6); 
 tile('casaCuadro', (q, r) => { grime(q); zoc(r); r('#c9a13b', 32, 22, 64, 48); r('#8ecbe8', 38, 28, 52, 22); r('#5f9e55', 38, 46, 52, 18); r('#e08a4a', 56, 38, 16, 14); r('#a8433a', 54, 34, 20, 5); });
 tile('madera', (q, r) => { for (let k = 0; k < 4; k++) { r(['#fff', '#e9dccb', '#f5ebdc', '#dccbb5'][k], 0, k * 32, 128, 32); r('#7a5a3c', 0, k * 32, 128, 2); r('#7a5a3c', (k * 53) % 128, k * 32, 2, 32); } });
 /* Carteles */
-const SIGN = {}, signs = [['PIZZA', '#b3261e', '#ffe9a8'], ['HELADOS', '#1c93ab', '#fff'], ['ESCUELA', '#1f5d3a', '#fff'], ['SÚPER CUBO', '#17633f', '#ffd23f'], ['HOSPITAL', '#fff', '#c81f2a'], ['AEROLÍNEA CUBO', '#1d4f8f', '#fff'], ['BARBERÍA', '#1c1c26', '#ffd23f'], ['FÁBRICA DE SILLAS', '#6e4a2a', '#ffe9c4'], ['FÁBRICA DE AUTOS', '#39424b', '#ffd23f'], ['FÁBRICA DE BICIS', '#2d6a45', '#fff'], ['MICROONDAS', '#5a3f50', '#ffd6ea'], ['GIMNASIO', '#8a2f55', '#fff'], ['TREN CENTRO', '#1f4fbf', '#fff'], ['TREN PLAYA', '#1f4fbf', '#fff'], ['KIOSCO', '#e11d74', '#fff'], ['ALMACÉN', '#c9781f', '#fff6e0'], ['FERRETERÍA', '#2b1b3d', '#ffd23f'], ['CIBER 2003', '#141a3a', '#5af0c8'], ['LIBRERÍA', '#365c9a', '#fff'], ['AEROPUERTO', '#1d4f8f', '#fff'], ['VENTA DE PASAJES', '#e11d74', '#fff'], ['CHECK-IN', '#1d4f8f', '#ffd23f'], ['SEGURIDAD', '#2b1b3d', '#fff'], ['MIGRACIONES', '#17633f', '#fff'], ['EMBARQUE', '#ffd23f', '#2b1b3d'], ['FREE SHOP', '#c9781f', '#fff'], ['UNIVERSIDAD', '#5a2430', '#ffe9c4'], ['EL LADRILLO', '#d8402a', '#fff3da'], ['LA MUZZA', '#2f66d0', '#ffd23f'], ['EMPLEO', '#0f6d6e', '#fff']];
+const SIGN = {}, signs = [['PIZZA', '#b3261e', '#ffe9a8'], ['HELADOS', '#1c93ab', '#fff'], ['ESCUELA', '#1f5d3a', '#fff'], ['SÚPER CUBO', '#17633f', '#ffd23f'], ['HOSPITAL', '#fff', '#c81f2a'], ['AEROLÍNEA CUBO', '#1d4f8f', '#fff'], ['BARBERÍA', '#1c1c26', '#ffd23f'], ['FÁBRICA DE SILLAS', '#6e4a2a', '#ffe9c4'], ['FÁBRICA DE AUTOS', '#39424b', '#ffd23f'], ['FÁBRICA DE BICIS', '#2d6a45', '#fff'], ['MICROONDAS', '#5a3f50', '#ffd6ea'], ['GIMNASIO', '#8a2f55', '#fff'], ['TREN CENTRO', '#1f4fbf', '#fff'], ['TREN PLAYA', '#1f4fbf', '#fff'], ['KIOSCO', '#e11d74', '#fff'], ['ALMACÉN', '#c9781f', '#fff6e0'], ['FERRETERÍA', '#2b1b3d', '#ffd23f'], ['CIBER 2003', '#141a3a', '#5af0c8'], ['LIBRERÍA', '#365c9a', '#fff'], ['AEROPUERTO', '#1d4f8f', '#fff'], ['VENTA DE PASAJES', '#e11d74', '#fff'], ['CHECK-IN', '#1d4f8f', '#ffd23f'], ['SEGURIDAD', '#2b1b3d', '#fff'], ['MIGRACIONES', '#17633f', '#fff'], ['EMBARQUE', '#ffd23f', '#2b1b3d'], ['FREE SHOP', '#c9781f', '#fff'], ['UNIVERSIDAD', '#5a2430', '#ffe9c4'], ['EL LADRILLO', '#d8402a', '#fff3da'], ['LA MUZZA', '#2f66d0', '#ffd23f'], ['EMPLEO', '#0f6d6e', '#fff'], ['BANCO CUBO', '#0e3b2e', '#ffd23f'], ['CAJA', '#0e3b2e', '#fff'], ['CUENTAS', '#0e3b2e', '#fff'], ['TRÁMITES', '#0e3b2e', '#fff']];
 signs.forEach(([w, bg, fg], i) => {
-  const X = i % 4 * 256, Y = 512 + (i / 4 | 0) * 64;
-  for (const [q, b, f] of [[qa, bg, fg], [qe, '#141414', fg]]) { q.fillStyle = b; q.fillRect(X, Y, 256, 64); q.strokeStyle = f; q.lineWidth = 3; q.strokeRect(X + 6, Y + 6, 244, 52); q.fillStyle = f; q.font = '38px "Lilita One",Impact,sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(w, X + 128, Y + 34, 226); }
-  SIGN[w] = [(X + 2) / 1024, 1 - (Y + 62) / 1024, (X + 254) / 1024, 1 - (Y + 2) / 1024];
+  const X = i % 4 * 256, Z = 512 + (i / 4 | 0) * 48, Y = 0;
+  for (const [q, b, f] of [[qa, bg, fg], [qe, '#141414', fg]]) { q.save(); q.translate(0, Z); q.scale(1, .75); q.fillStyle = b; q.fillRect(X, Y, 256, 64); q.strokeStyle = f; q.lineWidth = 3; q.strokeRect(X + 6, Y + 6, 244, 52); q.fillStyle = f; q.font = '38px "Lilita One",Impact,sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(w, X + 128, Y + 34, 226); q.restore(); }
+  SIGN[w] = [(X + 2) / 1024, 1 - (Z + 46) / 1024, (X + 254) / 1024, 1 - (Z + 2) / 1024];
 });
 const tex = (c, rep) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 const matCity = new THREE.MeshLambertMaterial({ map: tex(atlas), vertexColors: true, emissiveMap: tex(glowA), emissive: '#fff', emissiveIntensity: 0, side: THREE.DoubleSide });
@@ -119,12 +119,14 @@ const SPEC = {
   14: { f: 3, c: '#e9d8a6', g: 'ventana', w: 'ventana' }, 15: { f: 2, c: '#dfeee4', g: 'vidriera', aw: 'toldoV' }, 16: { f: 5, c: '#f2f5f7', g: 'vidriera', w: 'oficina' },
   17: { f: 6, c: '#9cc4ea', g: 'vidriera', w: 'oficina' }, 18: { f: 2, c: '#5a5a70', g: 'vidriera', aw: 'toldoR' },
   19: { f: 2, c: '#c79b72', ind: 1 }, 20: { f: 3, c: '#aab6c0', ind: 1 }, 21: { f: 2, c: '#9cc4a8', ind: 1 }, 22: { f: 2, c: '#c4a5b4', ind: 1 },
-  23: { f: 2, c: '#d06a94', g: 'vidriera' }, 24: { f: 3, c: '#bfe0dc', g: 'vidriera', w: 'oficina' }
+  23: { f: 2, c: '#d06a94', g: 'vidriera' }, 25: { f: 2, c: '#3a4a9a', g: 'vidriera' }, 26: { f: 3, c: '#e9dcc0', g: 'vidriera', w: 'oficina' }, 24: { f: 3, c: '#bfe0dc', g: 'vidriera', w: 'oficina' }
 };
+/* Cartel de los comercios comunes: también decide a dónde se puede entrar */
+const rotulo = (i, j, t) => !SPEC[t]?.c && t != 10 && t != 11 && rnd(i, j, 4) < .4 ? signs[14 + (rnd(i, j, 5) * 5 | 0)][0] : null;
 function building(G, i, j, t, label, D) {
   const x0 = 6 * i + 3, z0 = 6 * j + 3, x1 = x0 + 3, z1 = z0 + 3, R = k => rnd(i, j, k), sp = SPEC[t] || {}, tower = t == 10, house = t == 11;
   const f = pisos(i, j, t), col = sp.c || (tower ? pickR(['#cdd5dc', '#e3dccb', '#b7c6d4'], R(2)) : pickR(D ? D.pal : PAL, R(2)));
-  const H = f * F + .04, brick = !tower && !sp.c && R(3) < .3, local = !sp.c && !tower && !house && R(4) < .4 ? signs[14 + (R(5) * 5 | 0)][0] : null;
+  const H = f * F + .04, brick = !tower && !sp.c && R(3) < .3, local = rotulo(i, j, t);
   const sign = label || local;
   for (let s = 0; s < 4; s++) {
     const at = [z1, z0, x1, x0][s], o = s < 2 ? x0 : z0, out = s == 0 || s == 2 ? 1 : -1;

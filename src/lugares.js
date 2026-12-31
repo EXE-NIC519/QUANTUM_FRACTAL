@@ -1,15 +1,15 @@
 /* ===== PELUQUERÍA, GIMNASIO Y PLANETA ===== */
 const SALIDA = { barberia: () => front(NEW.find(s => s[2] == 18)), gimnasio: () => ultGym || front(NEW.find(s => s[2] == 23)) }; let ultGym = null;
-const entrarSala = k => { if (cop) return toast('Con la policía atrás no te dejan entrar.', 'mal'); if (k == 'gimnasio') { ultGym = [p.x, p.y]; teleport(43.5, 169.5, 3.6); toast('Hablá con el entrenador para armar tu rutina.'); } else { teleport(35.5, 190.6, -1.57); toast('Sentate en el sillón del medio.'); } beep(300, .2, 'triangle'); };
+const entrarSala = k => { bike = false; if (cop) return toast('Con la policía atrás no te dejan entrar.', 'mal'); if (k == 'gimnasio') { ultGym = [p.x, p.y]; teleport(43.5, 169.5, 3.6); toast('Hablá con el entrenador para armar tu rutina.'); } else { teleport(35.5, 190.6, -1.57); toast('Sentate en el sillón del medio.'); } beep(300, .2, 'triangle'); };
 const salirSala = s => { const q = SALIDA[s.k](); rut = null; teleport(q[0], q[1], -1.57); };
 /* --- Peluquería en vivo --- */
 let tinte = '#2b1b14', barbaE = 'completa', res = 0, rut = null, ejer = null;
-const CORTES = [['Fade', 'fade'], ['Cresta', 'cresta'], ['Rapado', 'rapado'], ['Rulos', 'rulos'], ['Melena', 'largo']], TINTES = [['Castaño oscuro', '#2b1b14'], ['Rubio', '#d9b25f'], ['Rojo', '#b5341b'], ['Azul', '#2f66d0'], ['Rosa', '#e11d74']], BARBAS = [['Afeitar todo', ''], ['Barba completa', 'completa'], ['Candado', 'candado'], ['Bigote', 'bigote']];
+const CORTES = [['Fade', 'fade'], ['Cresta', 'cresta'], ['Rapado', 'rapado'], ['Rulos', 'rulos'], ['Melena', 'largo'], ['Jopo', 'jopo'], ['Taza', 'taza'], ['Afro', 'afro'], ['Picos', 'picos'], ['Raya al costado', 'raya'], ['Rodete', 'rodete'], ['Colita', 'colita'], ['Trenzas', 'trenzas'], ['Rastas', 'dreads'], ['Pelado', 'pelado']], TINTES = [['Castaño oscuro', '#2b1b14'], ['Rubio', '#d9b25f'], ['Rojo', '#b5341b'], ['Azul', '#2f66d0'], ['Rosa', '#e11d74'], ['Negro', '#101014'], ['Castaño claro', '#8a5a33'], ['Platinado', '#efe9d6'], ['Gris', '#8d9299'], ['Naranja', '#ff7a1a'], ['Verde', '#2fae4e'], ['Celeste', '#5ac8f0'], ['Violeta', '#7b3fc4'], ['Arcoíris', 'arco']], BARBAS = [['Afeitar todo', ''], ['Barba completa', 'completa'], ['Candado', 'candado'], ['Bigote', 'bigote'], ['Barba larga', 'larga'], ['Vikinga', 'vikinga'], ['Chiva', 'chiva'], ['Patillas', 'patillas'], ['Mostacho', 'mostacho'], ['Barba de dos días', 'sombra']];
 function sillon(msg) {
   Object.assign(p, { x: 35.5, y: 186.35, a: -1.57 }); Object.assign(P0, { x: 35.5, y: 186.35, vx: 35.5, vy: 186.35, va: -1.57, sp2: 0 }); pose = 'sentado'; camFija = { p: [35.72, 1.02, 185.22], l: [35.5, .62, 186.4], f: 58 };
   const fin = () => { pose = ''; camFija = null; teleport(35.5, 188.4, -1.57); cerrar(); };
   const hacer = (t, $$, fn) => () => { if (coins < $$) return sillon('No te alcanza.'); coins -= $$; abrir('Barbería', `<p>${t}…</p><div class="tiempo"><i style="width:100%"></i></div>`, [], 'abajo'); const b = $('pc').querySelector('i'), t0 = performance.now(); let k = 0; (function f() { const q = (performance.now() - t0) / 1500; b.style.width = q * 100 + '%'; if (q * 8 > k) { k++; beep(2600 + k % 2 * 700, .04, 'square', 0, .02); } if (q < 1) raf = requestAnimationFrame(f); else { fn(); save(); sillon('¡Quedaste con facha, ' + yo() + '!'); } })(); };
-  const sub = (t, L) => () => abrir(t, '', [...L, ['Volver', () => sillon(), '', 'todo']], 'abajo', true);
+  const sub = (t, L, k = 0) => () => abrir(t, '', [...L.slice(k, k + 6), ...(L.length > 6 ? [['Ver más', sub(t, L, k + 6 < L.length ? k + 6 : 0), '', 'gr']] : []), ['Volver', () => sillon()]], 'abajo', true);
   abrir('Barbería', `<p style="margin:0">${msg || '¿Qué te hacemos?'} Tenés $${coins}.</p>`, [['Cabello', sub('Corte de cabello', CORTES.map(([n, k]) => [n, hacer('Cortando', 10, () => { style = k; hair = k == 'largo' ? 60 : 12; }), '$10']))], ['Barba', sub('Barba', BARBAS.map(([n, k]) => [n, hacer('Con navaja y espuma', 5, () => { beard = k ? 70 : 0; barbaE = k || 'completa'; }), '$5']))], ['Color', sub('Color', TINTES.map(([n, c]) => [n, hacer('Aplicando el color', 15, () => tinte = c), '$15']))], ['Listo', fin, '', 'gr']], 'abajo', true);
 }
 let pose = '';
@@ -39,13 +39,14 @@ Object.assign(PROP, {
 });
 function accionSala() {
   const s = sala(p.x, p.y); if (!s || alt > .8) return; const cerca = (x, y, r) => Math.hypot(x - p.x, y - p.y) < r;
+  if (ENTRA[s.k]) return accionInterior(s);
   if (s.k == 'barberia') return cerca(35.5, 186.6, 1.6) ? ['Sentarse', () => sillon()] : cerca(36.4, 186.9, 1.2) ? ['Sentarse', () => sillon()] : ['Salir a la calle', () => salirSala(s)];
   if (cerca(43.4, 166, 1.5)) return ['Hablar con el entrenador', entrenador]; const q = MAQ.map(q => [Math.hypot(q.x - p.x, q.y - p.y), q]).sort((a, b) => a[0] - b[0])[0]; return q[0] < 1.35 ? [q[1].n, () => ejercicio(q[1])] : ['Salir a la calle', () => salirSala(s)];
 }
 
 /* ===== PLANETA ===== */
 let album = {}; const enCiudad = () => isla(p.x, p.y);
-function aterrizaEn(d) { cerrar(); viaje.paso = 7; teleport(d.x0 + 10, d.y0 + 25.5, 0); toast(`${d.hola[1]} Tu objetivo: ${d.mon}.`, 'bien'); talk(d.hola[1]); refresh(); }
+function aterrizaEn(d) { cerrar(); viaje.paso = 7; teleport(d.x0 + 10, d.y0 + 25.5, 0); talk(d.hola[1]); refresh(); abrir('¡Llegaste a ' + d.n + '!', `<p>«${d.hola[1]}» La ciudad es toda tuya: recorrela con el joystick, entrá a los locales y buscá ${d.mon}.</p>`, [['Salir a caminar', cerrar, '', 'gr'], ['Alquilar un vehículo', () => vehiculos()], ['Ver el mapa de la ciudad', () => plano()]]); }
 const vuelta = () => aterrizar(() => { vuelos++; viaje = null; barreras(0); teleport(49.6, 97.5, 0); const x = cumplir('vuelo'); refresh(); abrir('De vuelta en casa', `<p>Vuelo completado. ${x}</p><div class="datos"><span>Vuelos: ${vuelos}</span><span>Ciudades: ${Object.keys(album).length} de 12</span></div>`, [['Seguir', cerrar, '', 'gr']]); });
 function accionMundo() {
   const d = enCiudad(); if (!d || alt > .8) return; const cerca = (x, y, r) => Math.hypot(x - p.x, y - p.y) < r, [ax, ay] = aeropM(d);
@@ -61,7 +62,7 @@ const guiaOk = {};
 let gLon = -58, gLat = -20;
 function planeta(sel) {
   const aca = enCiudad(), CC = { n: 'Ciudad Cubo', lat: -34.6, lon: -58.4, casa: 1 }, L = [CC, ...MUNDO], txt = d => d.casa ? 'Tu ciudad. Acá empieza todo.' : `${album[d.k] ? 'Ya la visitaste. ' : ''}Para ver: ${d.mon}. Pasaje $${d.p}.`;
-  abrir('Planeta Cubo', `<canvas id="globo3" width="760" height="760" aria-label="Globo terráqueo"></canvas><p id="ginfo" style="margin:10px 0 0">${sel ? `<b>${sel.n}</b>. ${txt(sel)}` : 'Girá el planeta y tocá una ciudad.'}</p>`, [...(sel && !sel.casa && !aca && !lejos(p.x, p.y) ? [[`Viajar a ${sel.n}`, () => { if (viaje) return toast('Ya tenés un viaje en curso.'); if (!pas) return ventas(); comprar(sel); }, on && cur().esp == 'vuelo' ? 'pago' : '$' + sel.p, 'gr']] : []), ...(lejos(p.x, p.y) ? [] : [['Mapa de la ciudad', () => plano(p.x < 54 && p.y > 60)]]), ['Cerrar', cerrar]]);
+  abrir('Planeta Cubo', `<canvas id="globo3" width="760" height="760" aria-label="Globo terráqueo"></canvas><p id="ginfo" style="margin:10px 0 0">${sel ? `<b>${sel.n}</b>. ${txt(sel)}` : 'Girá el planeta y tocá una ciudad.'}</p>`, [...(sel && !sel.casa && !aca && !lejos(p.x, p.y) ? [[`Viajar a ${sel.n}`, () => { if (viaje) return toast('Ya tenés un viaje en curso.'); if (!pas) return ventas(); comprar(sel); }, on && cur().esp == 'vuelo' ? 'pago' : '$' + sel.p, 'gr']] : []), ...(lejos(p.x, p.y) && !aca ? [] : [['Mapa de la ciudad', () => plano(p.x < 54 && p.y > 60)]]), ['Cerrar', cerrar]]);
   const cv = $('globo3'), q = cv.getContext('2d'), R = 330, rad = Math.PI / 180, pr = (la, lo) => { const a = la * rad, l = (lo - gLon) * rad, b = gLat * rad, ca = Math.cos(a); return [ca * Math.sin(l), Math.cos(b) * Math.sin(a) - Math.sin(b) * ca * Math.cos(l), Math.sin(b) * Math.sin(a) + Math.cos(b) * ca * Math.cos(l)]; }; let dr = null, mov = 0; if (sel) { gLon = sel.lon; gLat = clamp(sel.lat, -50, 50); }
   const pts = []; for (let b = 0; b < 90; b++) for (let a = 0; a < 180; a++) { const k = b * 180 + a, la = 89 - b * 2; if (TIERRA[k >> 3] >> (k & 7) & 1) { const s = Math.max(1, Math.round(1 / Math.max(.12, Math.cos(la * rad)))); if (a % s == 0) pts.push([la, -179 + a * 2, Math.abs(la) > 66 ? 2 : (la > 15 && la < 32 && a > 81 && a < 118 || la < -18 && la > -31 && a > 148 && a < 162) ? 1 : 0]); } }
   (function f() {
