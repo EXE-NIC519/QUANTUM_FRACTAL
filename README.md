@@ -21,9 +21,13 @@ Juego 3D de mundo abierto. Sos Tito Ladrillo y hacés encargos para Don Muzzarel
 - `src/entities.js`: personajes, autos y animales
 - `src/game.js`: misiones, policía, tránsito, guardado y sonido
 - `src/ui.js`: pantalla, controles y minijuegos
+- `src/mundo.js` y `src/mundo2.js`: doce ciudades, monumentos e interiores
+- `src/tierra.js`: continentes (generado con `tools/tierra.mjs`, datos de Natural Earth, dominio público)
+- `src/social.js`: amigos, juntadas, vecinos, fotos y policía 911
+- `src/lugares.js`: peluquería, gimnasio y globo terráqueo
 - `src/vida.js`: trámites del aeropuerto, carreras y empleos
 - `src/inicio.js`: arranque y bucle principal
 
 Para agregar una misión, sumá una línea a la lista `M` en `src/game.js`.
 
-Compilar: `npm install && npm run build`. Pruebas (requieren Playwright): `node test/reglas.cjs`, `partida`, `lugares`, `aeropuerto` y `vida`.
+Compilar: `npm install && npm run build`. Pruebas (requieren Playwright): `node test/reglas.cjs`, `partida`, `lugares`, `aeropuerto`, `vida`, `salas` y `social`.

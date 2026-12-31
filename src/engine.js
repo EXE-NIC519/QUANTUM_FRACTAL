@@ -121,9 +121,9 @@ const SPEC = {
   19: { f: 2, c: '#c79b72', ind: 1 }, 20: { f: 3, c: '#aab6c0', ind: 1 }, 21: { f: 2, c: '#9cc4a8', ind: 1 }, 22: { f: 2, c: '#c4a5b4', ind: 1 },
   23: { f: 2, c: '#d06a94', g: 'vidriera' }, 24: { f: 3, c: '#bfe0dc', g: 'vidriera', w: 'oficina' }
 };
-function building(G, i, j, t, label) {
+function building(G, i, j, t, label, D) {
   const x0 = 6 * i + 3, z0 = 6 * j + 3, x1 = x0 + 3, z1 = z0 + 3, R = k => rnd(i, j, k), sp = SPEC[t] || {}, tower = t == 10, house = t == 11;
-  const f = pisos(i, j, t), col = sp.c || (tower ? pickR(['#cdd5dc', '#e3dccb', '#b7c6d4'], R(2)) : PAL[R(2) * PAL.length | 0]);
+  const f = pisos(i, j, t), col = sp.c || (tower ? pickR(['#cdd5dc', '#e3dccb', '#b7c6d4'], R(2)) : pickR(D ? D.pal : PAL, R(2)));
   const H = f * F + .04, brick = !tower && !sp.c && R(3) < .3, local = !sp.c && !tower && !house && R(4) < .4 ? signs[14 + (R(5) * 5 | 0)][0] : null;
   const sign = label || local;
   for (let s = 0; s < 4; s++) {
@@ -173,7 +173,8 @@ function palm(G, x, z) { for (let k = 0; k < 5; k++) G.cbox(x + k * .035, k * .3
 
 /* Paredes de la terminal, mostradores y tribunas con hinchada */
 function solidoZona(G, a, b, r) {
-  const v = g[b][a];
+  const v = g[b][a], S = b >= 158 && a < 54 && sala(a, b);
+  if (S) { if (v == 47) for (let s = 0; s < 4; s++) { const [da, db] = [[0, 1], [0, -1], [1, 0], [-1, 0]][s]; if (g[b + db][a + da] == 47) continue; const at = [b + 1, b, a + 1, a][s], o = s < 2 ? a : b; G.wall(s, at, o, o + 1, 0, .3, undefined, S.zoc); G.wall(s, at, o, o + 1, .3, S.h, TILE.pared, S.pared); } G.top(a, b, a + 1, b + 1, S.h - .02, undefined, '#f4f1ea', true); G.top(a, b, a + 1, b + 1, S.h, TILE.pared, '#b9b1a5'); if (a % 3 == 1 && b % 3 == 0 && v != 47) G.cbox(a + .5, S.h - .08, b + .5, .9, .04, .16, '#fff', TILE.ventanaLuz); return; }
   if (v == 40) {
     for (let s = 0; s < 4; s++) { const [da, db] = [[0, 1], [0, -1], [1, 0], [-1, 0]][s], nb = g[b + db][a + da]; if (nb == 40) continue; const at = [b + 1, b, a + 1, a][s], o = s < 2 ? a : b, ext = !enR(a + da, b + db, 32, 90, 52, 104) || a == 32 || a == 51 || b == 90 || b == 103; G.wall(s, at, o, o + 1, 0, 1.3, TILE[ext ? 'vidriera' : 'pared'], ext ? '#fff' : '#e9edf2'); G.wall(s, at, o, o + 1, 1.3, 2.5, TILE[ext ? 'oficina' : 'pared'], ext ? '#fff' : '#cfdbe8'); }
   } else if (v == 41) { G.box(a, 0, b, a + 1, .44, b + 1, '#3f6fa8'); G.box(a - .03, .44, b - .03, a + 1.03, .5, b + 1.03, '#f2f5f7'); G.cbox(a + .3, .5, b + .5, .22, .2, .05, '#22262e'); }
@@ -219,19 +220,20 @@ function makeChunk(cx, cz) {
   for (let j = cz * 4; j < cz * 4 + 4; j++) for (let i = cx * 4; i < cx * 4 + 4; i++) {
     if (i < 0 || j < 0 || i > 79 || j > 79) continue;
     const X = 6 * i, Z = 6 * j;
-    if (i < 9 || j < 9) {                                       // verde, playa, pantano, muelle
+    const D = distrito(i, j); if (i < 9 || j < 9 || !D && (i > 24 || j > 34)) {                                       // verde, playa, pantano, muelle
       for (let b = Z; b < Z + 6; b++) for (let a = X; a < X + 6; a++) {
         const r = rnd(a, b);
         if (sea(a, b)) { if (b == 39) G.quad([a, -.5, b], [a + 1, -.5, b], [a + 1, 0, b + 1], [a, 0, b + 1], [0, 1, 0], undefined, '#cdb67a'); continue; }
         if (pier(a, b) && b < 40) { G.top(a, b, a + 1, b + 1, .02, TILE.madera, jit('#a87848', r)); if (b % 3 == 0) for (const q of [92.05, 94.95]) if (a == 92 || a == 94) G.cbox(q, -.5, b + .5, .12, .95, .12, '#6b4a30'); if (a == 92 || a == 94) { const q = a == 92 ? 92.05 : 94.95; G.box(q - .02, .38, b, q + .02, .42, b + 1, '#c08a58'); } continue; }
         const sp = suelo(a, b); if (sp) { G.top(a, b, a + 1, b + 1, 0, TILE[sp[0]], jit(sp[1], r * .6 + .2)); solidoZona(G, a, b, r); continue; }
-        const w = swamp(a, b), c = w ? (r < .3 ? '#3d6470' : '#557a48') : a >= 54 && b < 54 ? '#ecd9a0' : '#6aa84f';
+        const w = swamp(a, b), c = w ? (r < .3 ? '#3d6470' : '#557a48') : a >= 54 && b < 54 || isla(a, b) ? '#ecd9a0' : '#6aa84f';
         G.top(a, b, a + 1, b + 1, 0, TILE.pared, jit(c, r * r));
         if (c == '#6aa84f' && r > .6) for (let k = 0; k < 3; k++) { const gx = a + rnd(a, b, k + 1), gz = b + rnd(a, b, k + 4); G.quad([gx, 0, gz], [gx + .06, 0, gz], [gx + .05, .13, gz], [gx + .02, .13, gz], [0, 1, 0], undefined, r > .93 ? '#ffe36b' : '#86c364'); }
         if (w && r > .75) for (let k = 0; k < 3; k++) G.cbox(a + .2 + k * .25, 0, b + r, .025, .35 + k * .1, .025, '#7f9a4a');
         if (g[b][a] == 5) tree(G, a + .5, b + .5, 3);
       }
       if (j == 8 && i >= 9 && i % 2) palm(G, X + 2, 53.4);
+      if (isla(X + 3, Z + 3) && (i + j) % 2) palm(G, X + 3, Z + 3);
       continue;
     }
     rd(X, Z, X + 6, Z + 6, 0);
@@ -244,12 +246,12 @@ function makeChunk(cx, cz) {
         L.top(lx + d * .3 - 1.5, lz - 1.5, lx + d * .3 + 1.5, lz + 1.5, .06, full); L.wall(0, lz, lx + d * .3 - .4, lx + d * .3 + .4, 1.3, 2.1, full); L.wall(2, lx + d * .3, lz - .4, lz + .4, 1.3, 2.1, full);
       }
     }
-    if (inPlaza || inHome) continue;
+    if (inPlaza || inHome) continue; if (D && i - D.x0 / 6 >= 3 && i - D.x0 / 6 < 5 && j - D.y0 / 6 >= 3 && j - D.y0 / 6 < 5) { for (let b = Z; b < Z + 6; b++) for (let a = X; a < X + 6; a++) if (plazaM(a, b)) G.top(a, b, a + 1, b + 1, .05, TILE.pared, D.arena ? jit('#e6c98c', rnd(a, b)) : (a + b) % 2 ? '#ddd3bf' : '#cfc3ab'); continue; }
     const t = g[Z + 3][X + 3], t2 = g[Z + 3][X + 4];
     if (t == 5 || t2 == 5) {
-      G.top(X + 3, Z + 3, X + 6, Z + 6, .05, TILE.pared, '#69a850');
+      G.top(X + 3, Z + 3, X + 6, Z + 6, .05, TILE.pared, D?.arena ? '#e3c98f' : '#69a850');
       for (let b = 3; b < 6; b++) for (let a = 3; a < 6; a++) if (g[Z + b][X + a] == 5) tree(G, X + a + .5, Z + b + .5, 5);
-    } else { const s = SH.find(q => q[0] == i && q[1] == j); building(G, i, j, t, s && s[3]); }
+    } else { const s = SH.find(q => q[0] == i && q[1] == j); building(G, i, j, t, s && s[3], D); }
   }
   const x0 = cx * CH, z0 = cz * CH;
   /* Plaza y casa: celda por celda */
@@ -307,7 +309,7 @@ const skyM = new THREE.Mesh(new THREE.SphereGeometry(500, 32, 20), new THREE.Sha
   #include <colorspace_fragment>
   }` })); skyM.renderOrder = -1; skyM.frustumCulled = false; scene.add(skyM);
 const seaU = { t: skyU.t, fogC: { value: new THREE.Color() }, sun: skyU.sun, sunC: skyU.sunC, lum: { value: 1 }, cam: { value: new THREE.Vector3() } };
-const seaM = new THREE.Mesh(new THREE.PlaneGeometry(700, 340).rotateX(-Math.PI / 2).translate(404, -.07, -130), new THREE.ShaderMaterial({
+const seaM = new THREE.Mesh(new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2).translate(304, -.07, 150), new THREE.ShaderMaterial({
   uniforms: seaU, vertexShader: 'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
   fragmentShader: `varying vec3 w;uniform float t,lum;uniform vec3 fogC,sun,sunC,cam;${NOISE}
   void main(){vec2 p=w.xz;float a=ns(p*.9+vec2(t*.35,t*.25)),b=ns(p*2.3-vec2(t*.4,-t*.3)),k=ns(p*6.+t*.6);float D=distance(cam,w);

@@ -21,30 +21,31 @@ const AVION = { x: 22.6, y: 97, z: 0, a: -1.57 };
 const cur = () => on && mis || M[m % M.length], enAgua = () => sea(p.x, p.y) && alt < .1, bajoTecho = () => { const t = techo(p.x, p.y); return t && alt < t.h - .25 ? t : null; };
 /* Adónde te guía la luz cuando no hay un encargo común */
 const LUG = { empleo: [88.5, 80.4], estudio: [42, 71.6], gol: [40.5, 114.2] };
-function guia() { const e = on && cur().esp; if (viaje && (!on || e == 'vuelo')) return AIR[viaje.paso]; if (emp && (!on || e == 'empleo')) return ['Presentate a la entrevista', ...front(NEW.find(s => s[2] == JOBS[emp].t))]; if (e) return e == 'vuelo' ? AIR[0] : [cur().n, ...LUG[e]]; return ['', beto.x, beto.y]; }
+function guia() { if (rut && sala(p.x, p.y)) { const q = maq(rut.L[rut.i]); return ['Rutina: ' + q.n.toLowerCase(), q.x, q.y]; } const e = on && cur().esp; if (viaje && (!on || e == 'vuelo')) { if (viaje.paso < 7) return AIR[viaje.paso]; const d = viaje.dest; return album[d.k] && viaje.foto ? ['Volvé al aeropuerto cuando quieras', ...aeropM(d)] : ['Sacate una foto en ' + d.mon, d.cx - 3.9, d.cy]; } if (junta && !on && !emp) return ['Te esperan en: ' + junta.n.toLowerCase(), junta.x, junta.y]; if (emp && (!on || e == 'empleo')) return ['Presentate a la entrevista', ...front(NEW.find(s => s[2] == JOBS[emp].t))]; if (e) return e == 'vuelo' ? AIR[0] : [cur().n, ...LUG[e]]; return ['', beto.x, beto.y]; }
 function cumplir(esp) { if (on && cur().esp == esp) { const q = cur(), r = premio(); gain(r); m++; hechas++; idle(); save(); fanfare(); return `Misión del Don cumplida: «${q.n}», +$${r}.`; } save(); return ''; }
 const nivel = () => 1 + (m / M.length | 0), premio = () => 100 + (nivel() - 1) * 25, limite = q => q.t ? Math.max(q.t * .6, q.t * (1 - (nivel() - 1) * .08)) | 0 : 0;
 const KEY = 'ciudad-cubo-2003';
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ m, coins, fz, hair, beard, style, caso: caso == 3 ? 3 : 0, tm, hechas, v: 2, trab, tit, pas, vuelos })); } catch (e) { } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ m, coins, fz, hair, beard, style, caso: caso == 3 ? 3 : 0, tm, hechas, v: 2, trab, tit, pas, vuelos, res, tinte, barbaE, album, apodo, amigos: guardaAmigos() })); } catch (e) { } };
 const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && !s.v) s.m = (s.m / 7 | 0) * M.length + s.m % 7; return s; } catch (e) { return null; } };
 function reset(s) {
   p = { x: 76.5, y: 80.5, a: -1.57 }; Object.assign(P0, { x: p.x, y: p.y, vx: p.x, vy: p.y, va: -1.57, ph: 0, sp2: 0 });
-  m = s?.m | 0; coins = s ? s.coins | 0 : 20; fz = s?.fz | 0; hair = s?.hair ?? 20; beard = s?.beard ?? 10; style = ['cresta', 'rapado'].includes(s?.style) ? s.style : 'fade'; caso = s?.caso == 3 ? 3 : 0; tm = clamp(+s?.tm || 9, 0, 23.9); hechas = s?.hechas | 0;
+  m = s?.m | 0; coins = s ? s.coins | 0 : 20; fz = s?.fz | 0; hair = s?.hair ?? 20; beard = s?.beard ?? 10; style = ['cresta', 'rapado', 'rulos', 'largo'].includes(s?.style) ? s.style : 'fade'; caso = s?.caso == 3 ? 3 : 0; tm = clamp(+s?.tm || 9, 0, 23.9); hechas = s?.hechas | 0;
   trab = JOBS[s?.trab] ? s.trab : null; tit = s?.tit && typeof s.tit == 'object' ? s.tit : {}; pas = !!s?.pas; vuelos = s?.vuelos | 0; viaje = vuelo = partido = emp = mis = null; alt = vz = 0; vuela = false; barreras(0);
+  res = clamp(s?.res | 0, 0, 20); tinte = /^#[0-9a-f]{6}$/i.test(s?.tinte) ? s.tinte : '#2b1b14'; barbaE = ['candado', 'bigote'].includes(s?.barbaE) ? s.barbaE : 'completa'; album = {}; for (const d of MUNDO) if (s?.album?.[d.k]) album[d.k] = 1; apodo = limpio(s?.apodo); cargaAmigos(s?.amigos); rut = ejer = camFija = null; pose = ''; miga.length = 0;
   bike = drive = false; sail = 0; dive = null; proofs = []; people = []; pets = []; cars = []; cop = null; wanted = robbed = rain = 0; Object.assign(my, { x: 83, y: 76, a: -1.57, v: 0 }); idle(); camYaw = -1.57; camPitch = .22;
 }
 function idle() { on = false; n = 0; T = { x: beto.x, y: beto.y }; }
 function start(q = M[m % M.length]) { mis = q; on = true; n = 0; T = spot(); time = limite(q); bot = { x: T.x, y: T.y }; beep(520, .15); beep(780, .3, 'sine', .15); }
 /* Un punto alcanzable: sobre una esquina, en tierra firme y fuera de la casa */
-function spot(far = 4) { let o, k = 0; do { const c = (v, r) => clamp((v / 6 | 0) + (Math.random() * (2 * r + 1) | 0) - r, 9, 78); o = { x: 1.5 + 6 * c(p.x, far), y: 1.5 + 6 * c(p.y, far) }; } while (k++ < 200 && (Math.hypot(o.x - p.x, o.y - p.y) < 8 || cell(o.x, o.y) || nearHome(o.x, o.y))); return o; }
+function spot(far = 4) { let o, k = 0; do { const c = (v, r) => clamp((v / 6 | 0) + (Math.random() * (2 * r + 1) | 0) - r, 9, 78); o = { x: 1.5 + 6 * c(p.x, far), y: 1.5 + 6 * c(p.y, far) }; } while (k++ < 200 && (Math.hypot(o.x - p.x, o.y - p.y) < 8 || cell(o.x, o.y) || sea(o.x, o.y) || nearHome(o.x, o.y))); return o; }
 const SKIN = ['#f0c8a0', '#d9a07a', '#c68a5e', '#9a6440', '#6e4630'];
 function person() {
   let o, k = 0; const common = () => ({ k: pick([1, 1, .95, .68]), f: Math.random() < .5, s: pick(SKIN), pt: pick(['#2c3e66', '#3a3a44', '#6b5a44', '#7a2f3f']), c: pick(['#e8403a', '#3f7fd9', '#f2b134', '#7b4fb5', '#2e8b57', '#ff7fb0', '#f4eedc']), h: pick(['#15110f', '#4a2a18', '#8a4a22', '#d9b25f']) });
   if (p.y < 58 && p.x > 54) return { ...common(), x: Math.max(56, p.x + Math.random() * 26 - 13), y: 41 + Math.random() * 11, ax: 'x', d: pick([-.02, .02]), swim: pick(['#e8403a', '#3f7fd9', '#ff3fa4', '#f2b134']) };
-  do { const ax = pick(['x', 'y']), line = q => 6 * clamp((q / 6 | 0) + (Math.random() * 5 | 0) - 2, 9, 78) + pick([.3, 2.7]), al = q => Math.max(55, q + Math.random() * 28 - 14); o = ax == 'y' ? { x: line(p.x), y: al(p.y), ax } : { x: al(p.x), y: line(p.y), ax }; } while (k++ < 25 && (cell(o.x, o.y) || nearHome(o.x, o.y) || people.length > 20 && Math.hypot(o.x - p.x, o.y - p.y) < 8));
+  do { const ax = pick(['x', 'y']), line = q => 6 * clamp((q / 6 | 0) + (Math.random() * 5 | 0) - 2, 9, 78) + pick([.3, 2.7]), al = q => Math.max(55, q + Math.random() * 28 - 14); o = ax == 'y' ? { x: line(p.x), y: al(p.y), ax } : { x: al(p.x), y: line(p.y), ax }; } while (k++ < 25 && (cell(o.x, o.y) || sea(o.x, o.y) || nearHome(o.x, o.y) || people.length > 38 && Math.hypot(o.x - p.x, o.y - p.y) < 8));
   return Object.assign(o, common(), { d: pick([-.026, .026]) });
 }
-function stroll(o) { const q = o[o.ax] + o.d, X = o.ax == 'x' ? q : o.x, Y = o.ax == 'y' ? q : o.y; if (cell(X, Y) || nearHome(X, Y) && !nearHome(o.x, o.y)) o.d = -o.d; else o[o.ax] = q; return Math.hypot(o.x - p.x, o.y - p.y) > 20; }
+function stroll(o) { const q = o[o.ax] + o.d, X = o.ax == 'x' ? q : o.x, Y = o.ax == 'y' ? q : o.y; if (cell(X, Y) || !o.swim && sea(X, Y) || nearHome(X, Y) && !nearHome(o.x, o.y)) o.d = -o.d; else o[o.ax] = q; return Math.hypot(o.x - p.x, o.y - p.y) > 20; }
 function life() {
   people.forEach((o, i) => { if (stroll(o)) people[i] = person(); });
   if (!cop) return; const near = Math.hypot(cop.x - p.x, cop.y - p.y);
@@ -57,7 +58,7 @@ function life() {
 function police() { const x0 = snapRoad(p.x), y0 = snapRoad(p.y), x1 = x0 + (x0 < 240 ? 12 : -12); cop = { x: x1, y: y0, tx: x1, ty: y0 }; wanted = 1000; siren(); }
 const lane = (v, d, mm) => snapRoad(v) + (mm == 'x' ? .45 : -.45) * Math.sign(d);
 function car() { const mm = pick(['x', 'y']), k = mm == 'x' ? 'y' : 'x', o = { m: mm, d: pick([-.12, .12]), sp: .1, crash: 0, c: pick(['#d62828', '#2f66d0', '#f2b134', '#eeeeee', '#33363d', '#2e8b57', '#e2856a', '#8fc3dc']) }; o[k] = lane(Math.max(56, p[k] + Math.random() * 36 - 18), o.d, mm); o[mm] = Math.max(56, p[mm] + pick([-1, 1]) * (14 + Math.random() * 12)); o.va = mm == 'x' ? (o.d > 0 ? 0 : Math.PI) : (o.d > 0 ? 1.57 : -1.57); return o; }
-const noCars = (x, y) => cell(x, y) || nearHome(x, y) || plaza(x, y) || y < 54.4 || x < 54.4 || Math.abs(x - 97.5) < 1.2 && y < 87;
+const noCars = (x, y) => cell(x, y) || sea(x, y) || plazaM(x, y) || lejos(x, y) && !distrito(x / 6 | 0, y / 6 | 0) || nearHome(x, y) || plaza(x, y) || y < 54.4 || x < 54.4 || Math.abs(x - 97.5) < 1.2 && y < 87;
 function traffic() {
   if (cars.length < 14) { const o = car(); if (!noCars(o.x, o.y)) cars.push(o); }
   cars.forEach((o, i) => {
@@ -74,7 +75,7 @@ function traffic() {
   });
   while (pets.length < 12) { const q = person(); delete q.swim; q.pet = pick(['perro', 'perro', 'gato', 'conejo', 'pájaro']); q.c = pick(['#8a5a2b', '#33302e', '#e8e2d0', '#d9902f', '#8d8d8d']); pets.push(q); }
   pets = pets.filter(o => !stroll(o)); tm = (tm + .0025) % 24; if (rain > 0) rain--; else if (Math.random() < .0002) rain = 900;
-  if (robbed > 0) robbed--; else if (!drive && gang.some(o => dist(o, p) < 1.1) && alt < .6) { const q = Math.min(10, coins); robbed = 250; if (q) { coins -= q; toast(`Los pandilleros te sacaron $${q}. ¡Alejate!`, 'mal'); beep(140, .4, 'square'); } }
+  if (robbed > 0) robbed--; else if (!drive && gang.some(o => !o.preso && dist(o, p) < 1.1) && alt < .6) { const q = Math.min(10 + (coins * .1 | 0), 60, coins); robbed = 250; if (q && !patr) { const c = gang.find(o => !o.preso && dist(o, p) < 1.1); robo = { sum: q, t: 1500, c: { x: c.x, y: c.y } }; } if (q) { coins -= q; toast(`Los pandilleros te sacaron $${q}. ¡Llamá a la policía!`, 'mal'); beep(140, .4, 'square'); } }
 }
 const phase = () => tm >= 5 && tm < 8 ? 'Amanecer' : tm >= 8 && tm < 18 ? 'Día' : tm >= 18 && tm < 20.5 ? 'Atardecer' : 'Noche';
 
@@ -85,12 +86,12 @@ const AN = []; for (let i = 0; i < 8; i++) AN.push({ ani: 'surf', x: 64 + i * 6 
 const MAYOR = { x: 66.5, y: 76 }, HERO = { x: 68, y: 76 }, lg = [[70, 41], [100, 41]].map(([x, y]) => ({ x: x + .8, y: y + .3, swim: '#d62828' }));
 const DET = [[66, 48], [84, 46], [104, 50]].map(([x, y]) => ({ x, y, x0: x, d: .008, found: 0 }));
 const FUT = [{ x: 74, y: 50, n: 'Rulo Gambeta', c: '#f2b134', h: '#b5451b' }, { x: 76.5, y: 50.3, n: 'Nico Golazo', c: '#2e8b57', h: '#15110f' }], ball = { x: 75, y: 50 };
-const LINES = ['¡Qué calor hace hoy!', '¿Viste el crucero del puerto?', 'Mi gato se escapó otra vez.', 'La pizza de la esquina es la mejor.', 'Ojo con los pandilleros, vecino.', '¿Me prestás una moneda? Es broma.', 'El tren a la playa es rapidísimo.', '¡Qué facha, Tito!', 'Hay un auto rosa en tu garaje, ¿es tuyo?', 'En la fábrica pagan bien.'];
+const LINES = ['¡Qué calor hace hoy!', '¿Viste el crucero del puerto?', 'Mi gato se escapó otra vez.', 'La pizza de la esquina es la mejor.', 'Ojo con los pandilleros, vecino.', '¿Me prestás una moneda? Es broma.', 'El tren a la playa es rapidísimo.', '¡Qué facha!', 'Hay un auto rosa en tu garaje, ¿es tuyo?', 'En la fábrica pagan bien.'];
 const speak = (o, t, d = 110) => { say = t; sayT = d; sayO = o; talk(t); };
 function world() {
   AN.forEach(o => { o.x += o.v * (o.ani == 'shark' ? .7 : 1); const l = o.ani == 'caiman' ? [45, 53] : [58, 130]; if (o.ani != 'caiman' && o.y > 28 && Math.abs(o.x - 93.5) < 2.4) o.v = Math.sign(o.x - 93.5) * Math.abs(o.v); if (o.x < l[0] || o.x > l[1]) o.v = -o.v; });
   if (wait > 0) wait--; else { TR.forEach(o => o.y += .1 * tdir); const h = Math.min(...TR.map(o => o.y)), t = Math.max(...TR.map(o => o.y)); if (tdir < 0 && h <= 56 || tdir > 0 && t >= 84) { tdir = -tdir; wait = 200; if (dist(TR[1], p) < 25) beep(330, .6); } }
-  if (sayT > 0) sayT--; else { const near = o => dist(o, p) < 1.7, o = !drive && people.find(near), f = FUT.find(near); if (near(pepe)) speak(pepe, '¿Buceamos?'); else if (f) speak(f, f.n + ': ¿Jugamos un picadito?'); else if (o) speak(o, pick(LINES), 90); else if (say) { say = ''; sayO = null; } if (!say) sayT = 12; }
+  if (sayT > 0) sayT--; else { const near = o => dist(o, p) < 1.7, o = !drive && people.find(near), f = FUT.find(near); if (near(pepe)) speak(pepe, '¿Buceamos?'); else if (f) speak(f, f.n + ': ¿Jugamos un picadito?'); else if (o) speak(o, isla(p.x, p.y) ? pick(isla(p.x, p.y).hola) : Math.random() < .2 ? `¡Qué hacés, ${yo()}!` : pick(LINES), 90); else if (!drive && VECINOS.find(near)) { const w = VECINOS.find(near); speak(w, w.t, 90); } else if (Math.random() < .12 && siguen().find(near)) speak(siguen().find(near), pick([`¿A dónde vamos, ${yo()}?`, '¡Qué buen paseo!', '¿Comemos algo?', 'Te sigo.']), 80); else if (say) { say = ''; sayO = null; } if (!say) sayT = 12; }
   ball.x = 75.25 + Math.sin(tick * .07) * 1.1;
   DET.forEach(o => { if (o.found) o.found--; else { o.x += o.d; if (Math.abs(o.x - o.x0) > 3) o.d = -o.d; if (Math.random() < .004) { o.found = 120; if (dist(o, p) < 4) { speak(o, '¡Encontré ' + pick(['una moneda antigua', 'un reloj', 'un anillo', 'una llave oxidada', 'una tapita']) + '!'); beep(1200, .25); } } } });
   if (sail) { ship.x += .07 * sail; if (ship.x > 170) sail = -1; if (ship.x <= 100 && sail < 0) dock('Fin del paseo en crucero.'); else { p.x = ship.x; p.y = ship.y; } }
@@ -106,11 +107,11 @@ function talkMayor() {
   else { caso = 1; proofs = [[56.5, 79.5], [95.5, 73.5], [79.5, 55.5]].map(([x, y]) => ({ x, y })); toast('Alcalde Claude: «El Concejal Billetera desvía plata. Juntá 3 carpetas amarillas con Pepito Farol».'); }
 }
 const gain = q => { coins += q; beep(880, .1); beep(1320, .22, 'sine', .08); };
-function teleport(x, y, a = p.a) { alt = vz = 0; vuela = false; if (partido) partido = null; p = { x, y, a }; Object.assign(P0, { x, y, vx: x, vy: y, va: a }); camYaw = a; people = []; cars = []; pets = []; updateChunks(x, y, true); botones(); }
+function teleport(x, y, a = p.a) { if (!lejos(x, y) && viaje?.paso == 7 && !vuelo) { viaje = null; barreras(0); } miga.length = 0; sayT = 0; say = ''; pose = ''; camFija = null; alt = vz = 0; vuela = false; if (partido) partido = null; p = { x, y, a }; Object.assign(P0, { x, y, vx: x, vy: y, va: a }); camYaw = a; people = []; cars = []; pets = []; updateChunks(x, y, true); botones(); }
 
 /* Paso fijo de 40 ms, igual que el original */
 function step() {
-  tick++; if (vuelo) { tm = (tm + .0025) % 24; return; } world(); traffic(); futbol(); while (people.length < 30) people.push(person()); life();
+  tick++; if (vuelo) { tm = (tm + .0025) % 24; return; } world(); traffic(); futbol(); pasoSocial(); const tope = calidad == 'baja' ? 30 : 52; while (people.length < tope && !sala(p.x, p.y)) people.push(person()); life();
   if (tick % 125 == 0) { hair = Math.min(100, hair + 3); beard = Math.min(100, beard + 4); }
   if (tick % 250 == 0 && started) save(); if (!started) return; if (!on || cur().esp) { const G = guia(); T.x = G[1]; T.y = G[2]; return; } const q = cur();
   if (q.run) { const dx = bot.x - T.x, dy = bot.y - T.y, d = Math.hypot(dx, dy); if (d < .1) { T.x = bot.x; T.y = bot.y; for (let k = 0; k < 12; k++) { const ax = pick(['x', 'y']), o = pick([6, -6]), b = { ...bot }; b[ax] += o; const mid = { ...bot }; mid[ax] += o / 2; if (b[ax] > 55 && b[ax] < 476 && ![b, mid].some(c => cell(c.x, c.y) || nearHome(c.x, c.y))) { bot = b; break; } } } else { T.x += dx / d * .075; T.y += dy / d * .075; } }
@@ -134,7 +135,7 @@ function movePlayer(dt) {
     my.x = p.x; my.y = p.y; my.a = p.a; camYaw += angDiff(p.a, camYaw) * Math.min(1, dt * (dragging ? 0 : 3.2)); P0.va = p.a; P0.vx = p.x; P0.vy = p.y; P0.x = p.x; P0.y = p.y; return;
   }
   if (mag > .12 && !sail) {
-    const h = camYaw + Math.atan2(mv.x, -mv.y), v = mag * (vuela ? 5.6 : enAgua() ? 1.3 : bike ? 4.4 : 2.35 + Math.min(fz, 20) * .03); p.a += angDiff(h, p.a) * Math.min(1, dt * 12); walk(Math.cos(h) * v * dt, Math.sin(h) * v * dt);
+    const h = camYaw + Math.atan2(mv.x, -mv.y), v = mag * (vuela ? 5.6 : enAgua() ? 1.3 : bike ? 4.4 : 2.35 + Math.min(res, 20) * .035); p.a += angDiff(h, p.a) * Math.min(1, dt * 12); walk(Math.cos(h) * v * dt, Math.sin(h) * v * dt);
     if (!dragging) camYaw += mv.x * (.6 + .9 * Math.min(1, -mv.y + .6)) * dt * 1.5;
   }
   /* Salto, gravedad y vuelo */
@@ -143,7 +144,7 @@ function movePlayer(dt) {
 }
 
 const enSuelo = () => alt <= apoyo(p.x, p.y, alt) + .02;
-function saltar() { if (panelOpen || drive || sail || dive || vuelo || vuela || !enSuelo()) return; vz = 3.7 + Math.min(fz, 20) * .02; alt += .02; beep(420, .12, 'triangle'); beep(620, .12, 'triangle', .06); }
+function saltar() { if (panelOpen || drive || sail || dive || vuelo || vuela || !enSuelo()) return; vz = 3.7 + Math.min(fz, 20) * .06; alt += .02; beep(420, .12, 'triangle'); beep(620, .12, 'triangle', .06); }
 function alternarVuelo() { if (panelOpen || dive || vuelo) return; if (drive || sail) return toast('Primero bajate.'); if (partido) return toast('En el partido no vale volar.'); if (!vuela && bajoTecho()) return toast('Salí al aire libre para volar.'); vuela = !vuela; if (vuela) { bike = false; alt += .1; vz = 5; beep(500, .3, 'triangle'); beep(900, .4, 'triangle', .12); toast('¡Estás volando! Mantené ▲ para subir y ▼ para bajar.'); } botones(); }
 
 /* ===== FÚTBOL ===== */
@@ -160,9 +161,9 @@ function futbol() {
     if (tick % 25 == 0 && --P.t <= 0) return finPartido(); }
   if (boca && Math.abs(b.x - e.cx) > 8.25) { b.pausa = 45; const mio = b.x > e.cx; if (partido) partido[mio ? 'yo' : 'riv']++; toast(partido ? `${mio ? '¡GOOOL!' : 'Gol rival.'} ${partido.yo} a ${partido.riv}` : '¡Golazo!', mio || !partido ? 'bien' : 'mal'); if (mio || !partido) { fanfare(); talk('¡Gol!'); } }
 }
-function empezarPartido(e) { cerrar(); vuela = bike = false; alt = 0; botones(); const J = (eq, dx, dy, arq) => ({ eq, arq, x: e.cx + dx, y: e.cy + dy, x0: e.cx + dx, y0: e.cy + dy, h: pick(['#15110f', '#4a2a18', '#d9b25f']), s: pick(SKIN) }); partido = { e, t: 80, yo: 0, riv: 0, jug: [J(0, -7.5, 0, 1), J(0, -3, -2.5), J(0, -3, 2.5), J(1, 7.5, 0, 1), J(1, 3, -2), J(1, 3, 2)] }; Object.assign(e.b, { x: e.cx, y: e.cy, wx: 0, wy: 0, pausa: 0 }); p.x = P0.vx = e.cx - 1.5; p.y = P0.vy = e.cy; p.a = P0.va = camYaw = 0; people = []; toast('¡Arrancó! Atacás hacia el arco de adelante.'); beep(1800, .5); }
+function empezarPartido(e, am) { cerrar(); vuela = bike = false; alt = 0; botones(); const J = (eq, dx, dy, arq) => ({ eq, arq, x: e.cx + dx, y: e.cy + dy, x0: e.cx + dx, y0: e.cy + dy, h: pick(['#15110f', '#4a2a18', '#d9b25f']), s: pick(SKIN) }); partido = { e, t: 80, yo: 0, riv: 0, jug: [J(0, -7.5, 0, 1), J(0, -3, -2.5), J(0, -3, 2.5), J(1, 7.5, 0, 1), J(1, 3, -2), J(1, 3, 2)] }; if (am) partido.jug.slice(0, 3).forEach((o, i) => { const f = AMIGOS[i]; o.L = f.L; o.h = f.L.hair; o.s = f.L.skin; o.n = nom(f); }); Object.assign(e.b, { x: e.cx, y: e.cy, wx: 0, wy: 0, pausa: 0 }); p.x = P0.vx = e.cx - 1.5; p.y = P0.vy = e.cy; p.a = P0.va = camYaw = 0; people = []; toast('¡Arrancó! Atacás hacia el arco de adelante.'); beep(1800, .5); }
 function chutar() { const e = partido?.e || EST.find(e => enR(p.x, p.y, e.x0, e.y0, e.x1, e.y1)); if (!e || dist(e.b, p) > 1.1) return; const G = gol(e), a = Math.atan2(e.cy - e.b.y, G.der - e.b.x), h = Math.abs(angDiff(a, p.a)) < .6 ? a + (Math.random() - .5) * .28 : p.a; patear(e, h, .46); }
-function finPartido() { const { yo, riv, e } = partido; partido = null; const g0 = yo > riv, r = g0 ? 70 : yo == riv ? 25 : 10; gain(r); const x = g0 ? cumplir('gol') : ''; if (g0) fanfare(); abrir(g0 ? '¡Ganaste!' : yo == riv ? 'Empate' : 'Perdiste', `<p>Final: ${yo} a ${riv}. Cobraste $${r}. ${x}</p>`, [['Revancha', () => empezarPartido(e), '', 'gr'], ['Terminar', cerrar]]); }
+function finPartido() { const { yo, riv, e, jug } = partido; partido = null; const g0 = yo > riv, r = g0 ? 70 : yo == riv ? 25 : 10; gain(r); const x = g0 ? cumplir('gol') : ''; if (g0) fanfare(); abrir(g0 ? '¡Ganaste!' : yo == riv ? 'Empate' : 'Perdiste', `<p>Final: ${yo} a ${riv}. Cobraste $${r}. ${x}</p>`, [['Revancha', () => empezarPartido(e, jug[0].n), '', 'gr'], ['Terminar', cerrar]]); }
 
 /* ===== VUELOS ===== */
 const RUTA = [[22.6, 88, 0], [20, 84.500, 0], [14.500, 82, 0], [13, 86, 0], [13, 118, 0], [13, 134, 2.5], [16, 160, 7], [40, 176, 11], [84, 160, 13], [104, 120, 13], [98, 70, 13], [92, 36, 12], [84, 2, 13]];

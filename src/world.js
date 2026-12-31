@@ -44,7 +44,7 @@ for (const [a, b] of [[62, 74], [66, 74], [70, 74], [62, 78], [70, 80], [62, 82]
 for (let b = 1; b < N - 1; b++) for (let a = 1; a < 54; a++) g[b][a] = (a * 7 + b * 13) % 23 == 0 ? 5 : 0;
 for (let b = 1; b < 54; b++) for (let a = 44; a < N - 1; a++) g[b][a] = 0;
 const pier = (a, b) => a >= 92 && a < 95 && b > 28;
-const sea = (a, b) => a >= 54 && b < 40 && !pier(a, b);
+const sea = (a, b) => a >= 54 && b < 40 && !pier(a, b) || oceano(a, b);
 const swamp = (a, b) => a >= 44 && a < 54 && b >= 40 && b < 62;
 const cell = (a, b) => (g[b | 0] || [])[a | 0] ?? 1;
 

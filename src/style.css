@@ -72,3 +72,9 @@ h1 span{display:block}
 #pb button.sel{background:#ffd0c2}#pb button.sel span{text-decoration:line-through}
 .postal{width:100%;height:auto;border:3px solid var(--ink);border-radius:12px;margin-bottom:10px}
 #pb button.gr em{color:#fff}
+#nombres span{position:absolute;left:0;top:0;background:rgba(43,27,61,.8);color:#fff;border-radius:8px;padding:1px 8px;font-size:13px;white-space:nowrap}
+#panel:has(.abajo){background:none;place-items:end center;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+#hoja.abajo{padding:14px 16px}#hoja.abajo h2{font-size:24px;margin-bottom:4px}#hoja.abajo #pb{gap:9px;margin-top:10px}#hoja.abajo button{min-height:46px}
+input{width:100%;font:700 18px Nunito,system-ui,sans-serif;padding:11px 13px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+#globo3{touch-action:none;cursor:grab}
+@media(max-height:480px){#panel:has(.abajo){place-items:center end}#hoja.abajo{width:min(360px,46vw)}}

@@ -3,7 +3,7 @@ const lab=await ev(()=>{const o={};for(const s of __cc.SH.slice(-12).concat([__c
 ok('puertas accesibles',await ev(()=>__cc.SH.every(s=>!__cc.cell(6*s[0]+4.5,6*s[1]+2.4))));
 await ev(()=>{__cc.coins=100;const s=__cc.SH.find(q=>q[3]=='GIMNASIO');__cc.teleport(6*s[0]+4.5,6*s[1]+2.4,0);__cc.usar()});
 const hit=()=>p.evaluate(()=>new Promise(r=>{const f=()=>{const i=document.querySelector('.aguja i'),u=document.querySelector('.aguja u');const x=parseFloat(i.style.left),a=parseFloat(u.style.left);if(x>a&&x<a+parseFloat(u.style.width)){document.querySelector('#pb .gr').click();r(document.querySelector('#pt').textContent)}else setTimeout(f,5)};f()}));
-ok('gimnasio',(await hit())=='¡Bien ahí!'&&await ev(()=>__cc.state().fz==1));await p.keyboard.press('Escape');
+ok('gimnasio: se entra',await p.evaluate(()=>ev("sala(p.x,p.y)?.k=='gimnasio'")));
 await ev(()=>{const s=__cc.SH.find(q=>q[3]=='FÁBRICA DE BICIS');__cc.teleport(6*s[0]+4.5,6*s[1]+2.4,0);__cc.usar()});await hit();await hit();ok('fábrica',(await hit())=='¡Producto terminado!'&&await ev(()=>__cc.state().coins==125));await p.keyboard.press('Escape');
 await ev(()=>{const s=__cc.SH.find(q=>q[3]=='ESCUELA');__cc.teleport(6*s[0]+4.5,6*s[1]+2.4,0);__cc.usar()});const seq=[...await p.textContent('.memo')];await p.waitForFunction(()=>document.querySelector('#pt').textContent=='Tocá en orden');for(const c of seq)await p.click(`#pb button:has-text("${c}")`);ok('memoria',(await p.textContent('#pt'))=='¡Perfecto!');await p.keyboard.press('Escape');
 // caso del concejal
