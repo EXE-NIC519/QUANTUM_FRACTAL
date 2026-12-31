@@ -113,7 +113,7 @@ function drawActors(dt, first) {
   const px = P0.vx, py = P0.vy, dd = o => Math.hypot(o.x - camera.position.x, o.y - camera.position.z), R = 30;
   const who = (o, L) => { const d = dd(o); if (d > R) return; vis(o, dt); if (o.sp2 < .15 && Math.hypot(o.x - p.x, o.y - p.y) < 2.2) o.va += angDiff(Math.atan2(p.y - o.y, p.x - o.x), o.va) * Math.min(1, dt * 5); person3(o, L, groundY(o.vx, o.vy), d); };
   who(beto, { shirt: '#1b1b22', sleeve: '#1b1b22', pants: '#1b1b22', hair: '#111', suit: 1, moust: 1, hat: '#1b1b22', k: 1.08, pose: Math.hypot(beto.x - p.x, beto.y - p.y) < 6 && !on ? 'saludo' : '' });
-  for (const o of people) who(o, { shirt: o.c, hair: o.h, skin: o.s, pants: o.pt, k: o.k, long: o.f, swim: o.swim, navi: navi && !o.swim && o.f && o.k == 1 });
+  for (const o of people) who(o, { shirt: o.c, hair: o.h, skin: o.s, pants: o.pt, k: o.k, long: o.f, swim: o.swim, navi: navi && !o.swim && o.f && o.k == 1, ...(o.ray > 0 ? { ...CHAM, navi: 0 } : 0) });
   who(pepe, { swim: '#111827', skin: '#c68a5e', hair: '#888', beard: .6, k: 1.05, hat: '#ffd23f' });
   who(MAYOR, { shirt: '#d97757', sleeve: '#d97757', hair: '#444', suit: 1, k: 1.1 }); who(HERO, { shirt: '#0f8b8d', sleeve: '#0f8b8d', pants: '#ff8c1a', hair: '#ff8c1a', hat: '#ffd23f', k: 1.05 });
   for (const o of lg) who(o, { swim: o.swim, hair: '#d9b25f', skin: '#c68a5e' }); for (const o of FUT) who(o, { shirt: o.c, hair: o.h, pants: '#fff' });

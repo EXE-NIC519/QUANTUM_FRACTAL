@@ -44,6 +44,7 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/heroes.js`: Súper Cubos (poderes) y bandas nuevas
 - `src/cine.js`: ocho cortos animados propios, parodias originales
 - `src/urbe.js`: batidos, museo, electrodomésticos, shopping y demás locales
+- `src/invasion.js`: invasión extraterrestre, defensa con vecinos, aliados de Saturno, láseres y rayos de tormenta
 - `src/estaciones.js`: estaciones, nieve, Navidad, aves y mascotas adoptadas
 - `src/deportes.js`: Juegos Cubolímpicos, tiro, arco y Cubotris
 - `src/sociedad.js`: once oficios más

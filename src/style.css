@@ -23,7 +23,7 @@ svg{width:28px;height:28px;display:block;margin:auto}
 #mision{background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:7px 12px;font-size:14px;line-height:1.25}
 #mision b{display:block;font:400 18px/1.1 "Lilita One",Impact,sans-serif}
 #mision.prisa{background:#ffd0c2}
-#busca{background:#1d3f9c;color:#fff;border-radius:12px;padding:6px 12px;font-size:14px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}#ener{background:#17633f;color:#fff;border-radius:12px;padding:6px 12px;font-size:14px}#ener i{display:block;height:8px;border-radius:4px;background:#0b3320;margin-top:5px;overflow:hidden}#ener u{display:block;height:100%;background:#7dff5a}#poder{touch-action:none}#busca{background:#1d3f9c;color:#fff;border-radius:12px;padding:6px 12px;font-size:14px}
 #busca i{display:block;height:6px;border-radius:3px;background:#0c1d4d;margin-top:5px;overflow:hidden}#busca u{display:block;height:100%;background:#ff5a4d}
 #der{display:grid;gap:10px;justify-items:end}
 #mapa{padding:0;border-radius:50%;width:116px;height:116px;overflow:hidden;border-width:4px}
