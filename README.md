@@ -1,6 +1,6 @@
 # Ciudad Cubo 2003
 
-Juego 3D de mundo abierto. Sos Tito Ladrillo y hacés encargos para Don Muzzarella en un barrio de cubos.
+Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzarella, aprendés oficios y jugás con amigos en una ciudad de cubos.
 
 - **Jugar:** abrí `dist/index.html`. Es un solo archivo y funciona sin internet.
 - **Versión original de Nicolás:** `original/barrio-cubo.html`.
@@ -28,8 +28,18 @@ Juego 3D de mundo abierto. Sos Tito Ladrillo y hacés encargos para Don Muzzarel
 - `src/juegos.js` y `src/ajedrez.js`: juegos con amigos y vecinos, ciber y ajedrez
 - `src/lugares.js`: peluquería, gimnasio y globo terráqueo
 - `src/vida.js`: trámites del aeropuerto, carreras y empleos
+- `src/mundo3.js`: barrios nuevos, comidas, centro espacial y Luna
+- `src/personaje.js`: editor de personaje, valores y situaciones
+- `src/sitios.js`: estallido, restaurantes, cocina, La Bajada, monumentos, cohete y Luna
+- `src/oficios.js`: veterinaria, arquitectura y bomberos
+- `src/red.js`: juego en línea
 - `src/inicio.js`: arranque y bucle principal
+
+## Juego en línea
+- **Sala:** al abrir el juego desde su enlace de Claude. Entran quienes tienen cuenta e invitación.
+- **Conexión directa (WebRTC):** en el archivo suelto. Se intercambian dos códigos, por ejemplo por WhatsApp. Usa un servidor STUN público de Google para que los teléfonos se encuentren y no hay servidor de respaldo, así que en algunas redes no conecta.
+- No hay chat libre. Lo que llega de otros jugadores pasa por `estadoOk`.
 
 Para agregar una misión, sumá una línea a la lista `M` en `src/game.js`.
 
-Compilar: `npm install && npm run build`. Pruebas (requieren Playwright): `node test/reglas.cjs`, `partida`, `lugares`, `aeropuerto`, `vida`, `salas`, `social`, `vivir`, `fiesta` y `ajedrez`.
+Compilar: `npm install && npm run build`. Pruebas (requieren Playwright): `node test/reglas.cjs`, `partida`, `lugares`, `aeropuerto`, `vida`, `salas`, `social`, `vivir`, `fiesta`, `ajedrez`, `nuevo`, `nuevo2` y `linea`.

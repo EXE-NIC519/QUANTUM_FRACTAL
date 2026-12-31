@@ -1,0 +1,27 @@
+// Dos jugadores a la vez: conexión directa (WebRTC) y sala simulada con BroadcastChannel
+const { chromium } = require('playwright'), path = require('path');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), c = await b.newContext({ viewport: { width: 300, height: 560 } }); let bad = 0; const ok = (n, v) => { console.log(v ? 'OK' : 'FALLA', n); if (!v) { bad++; process.exitCode = 1; } };
+  await c.addInitScript(() => { localStorage.setItem('ciudad-cubo-2003-op', '{"snd":false,"mus":false,"calidad":"baja"}'); if (location.hash != '#sala') return;
+    const me = Math.random().toString(36).slice(2), sala = () => { const bc = new BroadcastChannel('x'), M = {}; let mia = {}, f; const av = () => f?.({ peers: [{ peer: me, isMe: true, sameTab: true, presence: mia }, ...Object.entries(M).map(([k, v]) => ({ peer: k, isMe: false, presence: v }))] }); bc.onmessage = e => { if (e.data.x) delete M[e.data.me]; else M[e.data.me] = e.data.p; av(); }; return { presence: async p => { mia = { ...mia, ...p }; bc.postMessage({ me, p: mia }); }, onPeers: fn => { f = fn; setTimeout(av); return () => f = 0; }, leave: () => bc.postMessage({ me, x: 1 }) }; };
+    self.claude = { use: async k => ({ join: async n => (self.__sala = n, sala()), ...sala() }) }; });
+  const abre = async (h, n) => { const p = await c.newPage(); p.on('pageerror', e => { console.log('ERR', n, e.stack); process.exitCode = 1; }); p.setDefaultTimeout(9000); await p.goto('file://' + path.resolve(__dirname, 'juego.html') + h); await p.waitForFunction(() => self.ev); p.E = s => p.evaluate(q => ev(q), s); await p.E(`jugar();cerrar();camFija=null;apodo='${n}';0`); return p; };
+  const fin = setTimeout(() => { console.log('TIEMPO'); process.exit(1); }, 56000);
+  for (const h of ['#dev', '#sala']) {
+    const A = await abre(h, 'Ana'), B = await abre(h, 'Beto'), W = (p, s) => p.waitForFunction(q => ev(q), s).then(() => 1, () => 0);
+    if (h == '#dev') {
+      await A.bringToFront(); await A.E('enLinea();0'); await A.click('text=Invitar a un amigo'); await A.waitForSelector('#cod'); const c1 = await A.inputValue('#cod'); ok('código corto', c1.includes('CUBO1') && c1.length < 1500); await A.click('text=Ya lo mandé');
+      await B.bringToFront(); await B.E('enLinea();0'); await B.click('text=Me invitaron'); await B.fill('#cod', 'hola'); await B.click('#pb >> text=Seguir'); ok('código malo avisa', (await B.textContent('#pc')).includes('no parece')); await B.fill('#cod', c1); await B.click('#pb >> text=Seguir'); await B.waitForSelector('#cod[readonly]'); const c2 = await B.inputValue('#cod'); await A.fill('#cod', c2); await A.click('#pb >> text=Conectar');
+    } else { await A.waitForFunction(() => ev('!!salaC')); await A.E('enLinea();0'); await A.click('text=Crear una sala'); const cod = await A.evaluate(() => ev('RED&&RED.codigo') || new Promise(r => setTimeout(() => r(ev('RED.codigo')), 500))); await B.E('enLinea();0'); await B.click('text=Entrar con un código'); await B.fill('#cs', cod); await B.click('#pb >> text=Entrar'); ok('sala por código', /^[A-Z]{4}$/.test(cod) && await B.evaluate(() => new Promise(r => setTimeout(() => r(self.__sala), 300))) == 'cubo-' + cod.toLowerCase()); }
+    const t = h == '#dev' ? 'directa: ' : 'sala: '; const hay = await W(A, 'RED&&RED.lista().length==1') && await W(B, 'RED&&RED.lista().length==1'); ok(t + 'se ven', hay); if (!hay) continue; await A.E('cerrar();0'); await B.E('cerrar();0');
+    await A.E("pj.g='m';pj.remera='#e11d74';teleport(70,85.5,0);0"); ok(t + 'llega la posición y la ropa', await W(B, "{const o=RED.lista()[0];o.n=='Ana'&&Math.abs(o.x-70)<.1&&o.L.fem&&o.L.shirt=='#e11d74'}"));
+    await A.E('frases();0'); await A.click('text=¡Seguime!'); ok(t + 'llega el saludo', await W(B, "FRASES[RED.lista()[0].f]=='¡Seguime!'"));
+    await B.E('conJugador(RED.lista()[0].id);0'); await B.click('text=Ir con Ana'); ok(t + 'ir con el amigo', await B.E('Math.hypot(p.x-70,p.y-85.5)<1')); 
+    await A.E("partidaRed('ttt',RED.lista()[0].id);0"); ok(t + 'invitación a jugar', await W(B, "panelOpen&&$('pt').textContent=='Ta-te-ti'")); await B.click('#pb >> text=Jugar'); for (const [q, k] of [[A, 0], [B, 3], [A, 1], [B, 4], [A, 2]]) { await q.bringToFront(); await q.click(`[aria-label="Casilla ${k + 1}"]:not([disabled])`); }
+    ok(t + 'gana Ana', await W(B, "$('pc').textContent.includes('Ganó Ana')") && (await A.textContent('#pc')).includes('Ganaste')); await A.E('gRed=null;cerrar();0'); await B.E('gRed=null;cerrar();0');
+    await A.E('proponer();0'); ok(t + 'invita a la carrera', await W(B, "$('pt').textContent=='¡Carrera!'")); await B.click('text=¡Corro!'); await A.E('for(let i=0;i<5;i++){p.x=T.x;p.y=T.y;alt=0;step()}0'); ok(t + 'carrera terminada', await A.E("!!metas&&!on") && await W(B, 'RED.lista()[0].m&&RED.lista()[0].m.t>=0'));
+    await A.E('cerrar();desconectar();0'); ok(t + 'aviso de salida', await W(B, '!RED||!RED.lista().length')); await A.close(); await B.close();
+  }
+  const p = await abre('#dev', 'Uno'); ok('datos falsos se limpian', await p.E(`{const e=estadoOk({v:5,n:'<img src=x>',x:1e99,y:'a',a:NaN,po:99,ve:-3,L:{shirt:'red;url(x)',k:900,style:'__proto__',be:[]},c:{i:'a',p:[[1,2]]},g:{i:{},a:'b',t:'ppt'}});!/[<>]/.test(e.n)&&e.x<=480&&e.y==0&&e.a==0&&e.po==''&&e.L.k==1.15&&e.L.shirt=='#3f6fd0'&&!e.L.style&&!e.c&&!e.g&&estadoOk(5)==null}`));
+  clearTimeout(fin); await b.close(); console.log(bad ? bad + ' fallas' : 'todo bien');
+})();

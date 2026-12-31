@@ -15,13 +15,13 @@ scene.add(hemi, sun, sun.target, lamp);
 
 /* --- Atlas: 32 azulejos de 128 px + 32 carteles de 256x64 --- */
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-const atlas = mk(1024, 1024), glowA = mk(1024, 1024), qa = atlas.getContext('2d'), qe = glowA.getContext('2d');
-qa.fillStyle = '#fff'; qa.fillRect(0, 0, 1024, 1024); qe.fillStyle = '#000'; qe.fillRect(0, 0, 1024, 1024);
+const AH = 1536, atlas = mk(1024, AH), glowA = mk(1024, AH), qa = atlas.getContext('2d'), qe = glowA.getContext('2d');
+qa.fillStyle = '#fff'; qa.fillRect(0, 0, 1024, AH); qe.fillStyle = '#000'; qe.fillRect(0, 0, 1024, AH);
 const TILE = {};
 let tileN = 0;
 function tile(name, paint, glow) {
   const i = tileN++, X = i % 8 * 128, Y = (i / 8 | 0) * 128;
-  TILE[name] = [(X + 3) / 1024, 1 - (Y + 125) / 1024, (X + 125) / 1024, 1 - (Y + 3) / 1024];
+  TILE[name] = [(X + 3) / 1024, 1 - (Y + 125) / AH, (X + 125) / 1024, 1 - (Y + 3) / AH];
   for (const [q, f] of [[qa, paint], [qe, glow]]) if (f) {
     q.save(); q.beginPath(); q.rect(X, Y, 128, 128); q.clip(); q.translate(X, Y);
     f(q, (c, a, b, w, h) => { q.fillStyle = c; q.fillRect(a, b, w, h); }); q.restore();
@@ -61,11 +61,11 @@ tile('casaVentana', (q, r) => { grime(q); zoc(r); r('#b5473f', 10, 14, 108, 6); 
 tile('casaCuadro', (q, r) => { grime(q); zoc(r); r('#c9a13b', 32, 22, 64, 48); r('#8ecbe8', 38, 28, 52, 22); r('#5f9e55', 38, 46, 52, 18); r('#e08a4a', 56, 38, 16, 14); r('#a8433a', 54, 34, 20, 5); });
 tile('madera', (q, r) => { for (let k = 0; k < 4; k++) { r(['#fff', '#e9dccb', '#f5ebdc', '#dccbb5'][k], 0, k * 32, 128, 32); r('#7a5a3c', 0, k * 32, 128, 2); r('#7a5a3c', (k * 53) % 128, k * 32, 2, 32); } });
 /* Carteles */
-const SIGN = {}, signs = [['PIZZA', '#b3261e', '#ffe9a8'], ['HELADOS', '#1c93ab', '#fff'], ['ESCUELA', '#1f5d3a', '#fff'], ['SÚPER CUBO', '#17633f', '#ffd23f'], ['HOSPITAL', '#fff', '#c81f2a'], ['AEROLÍNEA CUBO', '#1d4f8f', '#fff'], ['BARBERÍA', '#1c1c26', '#ffd23f'], ['FÁBRICA DE SILLAS', '#6e4a2a', '#ffe9c4'], ['FÁBRICA DE AUTOS', '#39424b', '#ffd23f'], ['FÁBRICA DE BICIS', '#2d6a45', '#fff'], ['MICROONDAS', '#5a3f50', '#ffd6ea'], ['GIMNASIO', '#8a2f55', '#fff'], ['TREN CENTRO', '#1f4fbf', '#fff'], ['TREN PLAYA', '#1f4fbf', '#fff'], ['KIOSCO', '#e11d74', '#fff'], ['ALMACÉN', '#c9781f', '#fff6e0'], ['FERRETERÍA', '#2b1b3d', '#ffd23f'], ['CIBER 2003', '#141a3a', '#5af0c8'], ['LIBRERÍA', '#365c9a', '#fff'], ['AEROPUERTO', '#1d4f8f', '#fff'], ['VENTA DE PASAJES', '#e11d74', '#fff'], ['CHECK-IN', '#1d4f8f', '#ffd23f'], ['SEGURIDAD', '#2b1b3d', '#fff'], ['MIGRACIONES', '#17633f', '#fff'], ['EMBARQUE', '#ffd23f', '#2b1b3d'], ['FREE SHOP', '#c9781f', '#fff'], ['UNIVERSIDAD', '#5a2430', '#ffe9c4'], ['EL LADRILLO', '#d8402a', '#fff3da'], ['LA MUZZA', '#2f66d0', '#ffd23f'], ['EMPLEO', '#0f6d6e', '#fff'], ['BANCO CUBO', '#0e3b2e', '#ffd23f'], ['CAJA', '#0e3b2e', '#fff'], ['CUENTAS', '#0e3b2e', '#fff'], ['TRÁMITES', '#0e3b2e', '#fff']];
+const SIGN = {}, signs = [['PIZZA', '#b3261e', '#ffe9a8'], ['HELADOS', '#1c93ab', '#fff'], ['ESCUELA', '#1f5d3a', '#fff'], ['SÚPER CUBO', '#17633f', '#ffd23f'], ['HOSPITAL', '#fff', '#c81f2a'], ['AEROLÍNEA CUBO', '#1d4f8f', '#fff'], ['BARBERÍA', '#1c1c26', '#ffd23f'], ['FÁBRICA DE SILLAS', '#6e4a2a', '#ffe9c4'], ['FÁBRICA DE AUTOS', '#39424b', '#ffd23f'], ['FÁBRICA DE BICIS', '#2d6a45', '#fff'], ['MICROONDAS', '#5a3f50', '#ffd6ea'], ['GIMNASIO', '#8a2f55', '#fff'], ['TREN CENTRO', '#1f4fbf', '#fff'], ['TREN PLAYA', '#1f4fbf', '#fff'], ['KIOSCO', '#e11d74', '#fff'], ['ALMACÉN', '#c9781f', '#fff6e0'], ['FERRETERÍA', '#2b1b3d', '#ffd23f'], ['CIBER 2003', '#141a3a', '#5af0c8'], ['LIBRERÍA', '#365c9a', '#fff'], ['AEROPUERTO', '#1d4f8f', '#fff'], ['VENTA DE PASAJES', '#e11d74', '#fff'], ['CHECK-IN', '#1d4f8f', '#ffd23f'], ['SEGURIDAD', '#2b1b3d', '#fff'], ['MIGRACIONES', '#17633f', '#fff'], ['EMBARQUE', '#ffd23f', '#2b1b3d'], ['FREE SHOP', '#c9781f', '#fff'], ['UNIVERSIDAD', '#5a2430', '#ffe9c4'], ['EL LADRILLO', '#d8402a', '#fff3da'], ['LA MUZZA', '#2f66d0', '#ffd23f'], ['EMPLEO', '#0f6d6e', '#fff'], ['BANCO CUBO', '#0e3b2e', '#ffd23f'], ['CAJA', '#0e3b2e', '#fff'], ['CUENTAS', '#0e3b2e', '#fff'], ['TRÁMITES', '#0e3b2e', '#fff'], ['VETERINARIA', '#1f7a6a', '#fff'], ['ARQUITECTURA', '#33363d', '#ffd23f'], ['BOMBEROS', '#b3261e', '#fff'], ['CENTRO VECINAL', '#2f66d0', '#ffd23f'], ['GASTRONOMÍA', '#1f7a6a', '#fff3da'], ['HAMBURGUESAS', '#ffc21a', '#b3261e'], ['VEGANO', '#2e7d32', '#fff'], ['ITALIANO', '#fff', '#1c7a48'], ['FRANCÉS', '#1f3f9c', '#fff'], ['PARRILLA', '#3a2418', '#ffd98a'], ['CENTRO ESPACIAL', '#10204a', '#fff'], ['ZONA DE RIESGO', '#ffd23f', '#1b1b22']];
 signs.forEach(([w, bg, fg], i) => {
   const X = i % 4 * 256, Z = 512 + (i / 4 | 0) * 48, Y = 0;
   for (const [q, b, f] of [[qa, bg, fg], [qe, '#141414', fg]]) { q.save(); q.translate(0, Z); q.scale(1, .75); q.fillStyle = b; q.fillRect(X, Y, 256, 64); q.strokeStyle = f; q.lineWidth = 3; q.strokeRect(X + 6, Y + 6, 244, 52); q.fillStyle = f; q.font = '38px "Lilita One",Impact,sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(w, X + 128, Y + 34, 226); q.restore(); }
-  SIGN[w] = [(X + 2) / 1024, 1 - (Z + 46) / 1024, (X + 254) / 1024, 1 - (Z + 2) / 1024];
+  SIGN[w] = [(X + 2) / 1024, 1 - (Z + 46) / AH, (X + 254) / 1024, 1 - (Z + 2) / AH];
 });
 const tex = (c, rep) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 const matCity = new THREE.MeshLambertMaterial({ map: tex(atlas), vertexColors: true, emissiveMap: tex(glowA), emissive: '#fff', emissiveIntensity: 0, side: THREE.DoubleSide });
@@ -119,19 +119,21 @@ const SPEC = {
   14: { f: 3, c: '#e9d8a6', g: 'ventana', w: 'ventana' }, 15: { f: 2, c: '#dfeee4', g: 'vidriera', aw: 'toldoV' }, 16: { f: 5, c: '#f2f5f7', g: 'vidriera', w: 'oficina' },
   17: { f: 6, c: '#9cc4ea', g: 'vidriera', w: 'oficina' }, 18: { f: 2, c: '#5a5a70', g: 'vidriera', aw: 'toldoR' },
   19: { f: 2, c: '#c79b72', ind: 1 }, 20: { f: 3, c: '#aab6c0', ind: 1 }, 21: { f: 2, c: '#9cc4a8', ind: 1 }, 22: { f: 2, c: '#c4a5b4', ind: 1 },
-  23: { f: 2, c: '#d06a94', g: 'vidriera' }, 25: { f: 2, c: '#3a4a9a', g: 'vidriera' }, 26: { f: 3, c: '#e9dcc0', g: 'vidriera', w: 'oficina' }, 24: { f: 3, c: '#bfe0dc', g: 'vidriera', w: 'oficina' }
+  23: { f: 2, c: '#d06a94', g: 'vidriera' }, 25: { f: 2, c: '#3a4a9a', g: 'vidriera' }, 26: { f: 3, c: '#e9dcc0', g: 'vidriera', w: 'oficina' }, 24: { f: 3, c: '#bfe0dc', g: 'vidriera', w: 'oficina' },
+  27: { f: 2, c: '#bfe8df', g: 'vidriera', aw: 'toldoC' }, 28: { f: 4, c: '#e8e4da', g: 'vidriera', w: 'oficina' }, 29: { f: 2, c: '#d8453a', g: 'persiana' }, 30: { f: 1, c: '#ffd98a', g: 'vidriera' }, 31: { f: 3, c: '#f4efe2', g: 'vidriera', aw: 'toldoV' },
+  32: { f: 1, c: '#e2662f', g: 'vidriera', aw: 'toldoR' }, 33: { f: 2, c: '#8cc47a', g: 'vidriera', aw: 'toldoV' }, 34: { f: 2, c: '#e9c99a', g: 'vidriera', aw: 'toldoV' }, 35: { f: 2, c: '#9fb4d8', g: 'vidriera', aw: 'toldoR' }, 36: { f: 1, c: '#a5532f', g: 'vidriera', aw: 'toldoC' }
 };
 /* Cartel de los comercios comunes: también decide a dónde se puede entrar */
 const rotulo = (i, j, t) => !SPEC[t]?.c && t != 10 && t != 11 && rnd(i, j, 4) < .4 ? signs[14 + (rnd(i, j, 5) * 5 | 0)][0] : null;
 function building(G, i, j, t, label, D) {
-  const x0 = 6 * i + 3, z0 = 6 * j + 3, x1 = x0 + 3, z1 = z0 + 3, R = k => rnd(i, j, k), sp = SPEC[t] || {}, tower = t == 10, house = t == 11;
-  const f = pisos(i, j, t), col = sp.c || (tower ? pickR(['#cdd5dc', '#e3dccb', '#b7c6d4'], R(2)) : pickR(D ? D.pal : PAL, R(2)));
+  const x0 = 6 * i + 3, z0 = 6 * j + 3, x1 = x0 + 3, z1 = z0 + 3, R = k => rnd(i, j, k), rz = riesgo(i, j) && !SPEC[t]?.c, sp = SPEC[t] || {}, tower = t == 10, house = t == 11;
+  const f = pisos(i, j, t), col = sp.c || (tower ? pickR(['#cdd5dc', '#e3dccb', '#b7c6d4'], R(2)) : pickR(D ? D.pal : rz ? ['#a89c8c', '#9b8f86', '#b5a58a', '#8f9a94'] : PAL, R(2)));
   const H = f * F + .04, brick = !tower && !sp.c && R(3) < .3, local = rotulo(i, j, t);
   const sign = label || local;
   for (let s = 0; s < 4; s++) {
     const at = [z1, z0, x1, x0][s], o = s < 2 ? x0 : z0, out = s == 0 || s == 2 ? 1 : -1;
     for (let k = 0; k < 3; k++) for (let n = 0; n < f; n++) {
-      const v = R(20 + s * 40 + k * 9 + n * 3), y = .04 + n * F; let T;
+      const v = rz && !n && R(20 + s * 40 + k * 9) < .7 ? R(21 + s * 40 + k * 9) * .3 : R(20 + s * 40 + k * 9 + n * 3), y = .04 + n * F; let T;
       if (!n) T = sp.g || local ? (k == 1 ? 'puertaVidrio' : sp.g || 'vidriera') : sp.ind ? (k == 1 ? 'persiana' : 'industrial') : k == 1 ? 'puerta' : v < .3 ? (v < .16 ? 'graf' + (v * 25 | 0) : 'firma' + ((v - .16) * 28 | 0)) : v < .42 ? 'persiana' : v < .7 ? 'postigo' : 'ventana';
       else if (n == 1 && sign) T = brick ? 'ladrillo' : 'pared';
       else if (tower || sp.w == 'oficina') T = v < .45 ? 'oficinaLuz' : 'oficina';
@@ -302,7 +304,7 @@ const skyM = new THREE.Mesh(new THREE.SphereGeometry(500, 32, 20), new THREE.Sha
   void main(){vec3 d=normalize(v);float y=max(d.y,0.);vec3 c=mix(bot,top,pow(clamp(y*1.7,0.,1.),.6));
   float s=max(dot(d,normalize(sun)),0.);c+=sunC*(pow(s,900.)*4.+pow(s,24.)*.22+pow(s,5.)*.1)*(1.-rain*.9);
   vec2 q=d.xz/(d.y+.12)*1.3;float st=step(.9965,h(floor(d.xz/(d.y+.3)*110.)));c+=st*night*(1.-rain)*smoothstep(.05,.3,y)*.9;
-  float n=ns(q+t*.012)*.55+ns(q*2.3-t*.01)*.28+ns(q*5.1)*.17;float cl=smoothstep(mix(.56,.28,rain),.8,n)*smoothstep(.02,.22,y);
+  float n=ns(q+t*.012)*.55+ns(q*2.3-t*.01)*.28+ns(q*5.1)*.17;float cl=smoothstep(mix(.56,.28,rain),.8,n)*smoothstep(.02,.22,y)*step(night,1.5);
   c=mix(c,mix(mix(vec3(1.),bot,.25),vec3(.42,.46,.52),rain)*mix(1.,.16,night),cl*.85);
   float a=atan(d.z,d.x);float m=.085+.034*sin(3.*a)+.024*sin(7.*a+1.)+.009*sin(23.*a)+.004*sin(61.*a);float m2=.045+.02*sin(5.*a+2.)+.008*sin(17.*a);
   float land=smoothstep(-.35,-.05,d.z+.15);if(d.y<m*land){vec3 mc=mix(vec3(.36,.44,.6),bot,.45)*mix(1.,.3,night);c=mc;}

@@ -15,7 +15,7 @@ let velo = 0;
 const COM = [['Manzanas', 2, '#d62828'], ['Bananas', 2, '#ffd23f'], ['Pan', 2, '#d9a45b'], ['Facturas', 4, '#c9782a'], ['Alfajores', 3, '#5a3320'], ['Galletitas', 3, '#e8a13a'], ['Yerba', 5, '#3f8f4a'], ['Fideos', 3, '#f2d16b'], ['Torta', 25, '#ff9cc2'], ['Velitas', 3, '#7ad0ff'], ['Leche', 3, '#f4f7fa'], ['Gaseosa', 4, '#5a2418'], ['Queso', 6, '#ffc93c'], ['Helado', 6, '#ffb3cf']].map(([n, $$, c], i) => ({ n, $$, c, i, x: i < 5 ? 9.6 + i * 1.8 : i < 10 ? 9.6 + (i - 5) * 1.8 : 9 + (i - 10) * 2.4, y: i < 5 ? 178.7 : i < 10 ? 182.7 : 176 }));
 const PCS = [9, 11, 13, 15, 17].flatMap((x, i) => [{ x, y: 162.5, u: i == 0 || i == 3 }, { x, y: 166.1, u: i == 1 || i == 4 }]);
 let carro = {}, moch = {}, turbo = 0, volverA = null;
-const ENTRA = { ciber: [12.5, 168.7, 'Sentate en una compu libre: $2.'], super: [19, 184.2, 'Agarrá lo que quieras de las góndolas y pagá en la caja.'], banco: [12.5, 199.2, 'Acercate a una ventanilla.'] };
+const ENTRA = { ciber: [12.5, 168.7, 'Sentate en una compu libre: $2.'], super: [19, 184.2, 'Agarrá lo que quieras de las góndolas y pagá en la caja.'], banco: [12.5, 199.2, 'Acercate a una ventanilla.'], resto: [39, 206.4, 'Pedí en el mostrador.'], cocina: [48, 191.4, 'Hablá con el chef para empezar la clase.'] };
 function entrarA(k) { if (cop) return toast('Con la policía atrás no te dejan entrar.', 'mal'); const q = [p.x, p.y], [x, y, t] = ENTRA[k]; bike = false; teleport(x, y, -1.57); volverA = q; toast(t); beep(300, .2, 'triangle'); }
 const total = () => Object.entries(carro).reduce((s, [i, q]) => s + COM[i].$$ * q, 0);
 const sumar = i => { carro[i] = (carro[i] | 0) + 1; beep(760, .08); toast(`${COM[i].n} al canasto. Van $${total()}.`); };
@@ -40,6 +40,7 @@ function accionTienda() {
   if (lj && e.t < 9 && e.s) return cop ? null : ['Entrar', () => local(e.s)];
 }
 function accionInterior(s) {
+  const nu = interiorNuevo(s); if (nu) return nu;
   const c = (x, y, r) => Math.hypot(x - p.x, y - p.y) < r, sale = ['Salir a la calle', () => { const q = volverA || [78.5, 72.5]; if (total()) toast('Dejaste el canasto en la puerta.'); carro = {}; teleport(q[0], q[1]); }];
   if (s.k == 'ciber') { if (c(17.4, 168.4, 1.2)) return ['Hablar', () => abrir('Ciber 2003', '<p>«Dos pesos la hora. Si se cuelga, reiniciá.»</p>', [['Alquilar una compu', compu, '$2', 'gr'], salir])]; return PCS.some(q => !q.u && c(q.x, q.y, 1)) ? ['Usar la compu', compu] : sale; }
   if (s.k == 'super') { if (total() && c(19, 182.4, 1.5)) return [`Pagar $${total()}`, () => caja()]; const q = COM.map(q => [Math.hypot(q.x - p.x, q.y - p.y), q]).sort((a, b) => a[0] - b[0])[0]; return q[0] < .95 ? [`${q[1].n} $${q[1].$$}`, () => sumar(q[1].i)] : sale; }
@@ -65,7 +66,7 @@ function cuentas(msg) {
 const VIAL = [['Una persona cruza por la senda peatonal. ¿Qué hacés?', 'Freno y le doy el paso', 'Toco bocina y paso', 'Acelero'], ['El semáforo está en amarillo.', 'Freno si puedo hacerlo con seguridad', 'Acelero siempre', 'Apago las luces'], ['¿Qué te ponés para andar en moto?', 'Casco abrochado', 'Una gorra', 'Nada'], ['Suena el celular mientras manejás.', 'No atiendo, o paro en un lugar seguro', 'Atiendo rápido', 'Mando un mensaje'], ['Viene una ambulancia con sirena.', 'Me corro y la dejo pasar', 'Le corro una carrera', 'Me quedo en el medio']];
 function tramites(msg) {
   const pag = c => coins < c ? (tramites('No te alcanza.'), false) : (coins -= c, true);
-  abrir('Trámites', `<p>${msg || '«Número 47… ¡Usted! ¿Qué trámite hace?»'}</p>${plata()}`, [['DNI, documento de identidad', () => { if (dni) return tramites('Ya lo tenés al día.'); if (!pag(5)) return; dni = true; save(); beep(2400, .06); abrir('Tu DNI', `<img class="postal" src="${selfie()}" alt="Foto de Tito">` + papel('DNI', [['Nombre', 'Tito Ladrillo'], ['Apodo', yo()], ['Domicilio', 'Plaza 1, Ciudad Cubo']]), [['¡Salí lindo!', () => tramites(), '', 'gr']]); }, dni ? 'listo' : '$5'],
+  abrir('Trámites', `<p>${msg || '«Número 47… ¡Usted! ¿Qué trámite hace?»'}</p>${plata()}`, [['DNI, documento de identidad', () => { if (dni) return tramites('Ya lo tenés al día.'); if (!pag(5)) return; dni = true; save(); beep(2400, .06); abrir('Tu DNI', `<img class="postal" src="${selfie()}" alt="Foto de Tito">` + papel('DNI', [['Nombre', nombre()], ['Apodo', yo()], ['Domicilio', 'Plaza 1, Ciudad Cubo']]), [['¡Salí lindo!', () => tramites(), '', 'gr']]); }, dni ? 'listo' : '$5'],
     ['Pasaporte', () => { if (pas) return tramites('Tu pasaporte está vigente.'); if (!dni) return tramites('Primero sacá el DNI.'); if (!pag(10)) return; pas = true; save(); tramites('¡Pasaporte listo! Ya podés viajar al exterior.'); }, pas ? 'listo' : '$10'],
     ['Registro de conducir', () => { if (reg) return tramites('Ya tenés registro.'); if (!dni) return tramites('Primero sacá el DNI.'); if (!pag(15)) return; const Q = mezcla(VIAL).slice(0, 3); const f = i => i == 3 ? (reg = true, save(), fanfare(), tramites('¡Aprobaste! Manejá con cuidado.')) : preg(`Examen vial ${i + 1} de 3`, Q[i][0], Q[i].slice(1), Q[i][1], () => f(i + 1), () => tramites(`Desaprobado. Lo correcto era: ${Q[i][1].toLowerCase()}.`)); f(0); }, reg ? 'listo' : '$15'], salir]);
 }

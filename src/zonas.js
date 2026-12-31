@@ -37,6 +37,7 @@ const tapado = (x, y, z) => { const t = techo(x, y); if (t && z >= t.h - .25) re
 
 /* Pista, plataforma, senderos y canchas: [textura, color] */
 function suelo(a, b) {
+  if (enLuna(a, b)) return ['pared', '#8f9298']; if (enR(a, b, 14, 41, 43, 61)) return ['pared', a < 32 && b > 41 ? '#9a9ca0' : '#b4b0a6'];
   if (b >= 158 && a < 54) { const s = sala(a, b); return s && ['pared', s.piso[(a + b) % 2]]; }
   if (enR(a, b, 10, 80, 16, 152)) return ['pared', '#4a4b52']; if (enR(a, b, 16, 84, 32, 104) || enR(a, b, 21, 104, 26, 146) || enR(a, b, 16, 141, 26, 146)) return ['pared', '#a5a39c'];
   if (enR(a, b, 32, 90, 52, 104)) return ['pared', (a + b) % 2 ? '#e6e2da' : '#d5d0c6']; if (enR(a, b, 52, 95, 54, 100) || enR(a, b, 50, 72, 54, 75)) return ['pared', '#8d8a85'];
