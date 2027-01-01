@@ -58,6 +58,8 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/dinos.js`: portal del tiempo y dinosaurios
 - `src/carta.js`: salones de comida, carta con mozo, reservas, cuenta y propina
 - `src/castillo.js`: castillo medieval con laguna, cocodrilos, dragón, duelos, justa, carrera y destreza (el terreno está en `cast5`, en `pampa.js`)
+- `src/singular.js`: simulación de la singularidad en el Árbol Neuronal
+- `voces/`: `frases.cjs` junta lo que dicen los personajes y `graba.py` lo graba. El resultado queda en `assets/voces.*` y `build.mjs` lo mete en el juego. Si cambiás un diálogo, hay que volver a grabarlo; si no, habla la voz de respaldo
 - `src/voz.js`: voz propia, hecha con cuentas, para celulares sin voz. Solo español
 - `src/idioma.js`: español, inglés, portugués, italiano, francés y alemán, voz o letras por personaje, lectura de menús y tamaño de letra. Para traducir más, sumá líneas a `DIC`
 - `src/estaciones.js`: estaciones, nieve, Navidad, aves y mascotas adoptadas
@@ -74,3 +76,8 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 Para agregar una misión, sumá una línea a la lista `M` en `src/game.js`.
 
 Compilar: `npm install && npm run build`. Pruebas (requieren Playwright): `node test/reglas.cjs`, `partida`, `lugares`, `aeropuerto`, `vida`, `salas`, `social`, `vivir`, `fiesta`, `ajedrez`, `nuevo`, `nuevo2`, `gamer`, `bloques` y `linea`.
+
+## Créditos de sonido
+
+- Voces: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), voz sintética, licencia Apache 2.0
+- Risas: `wahaha` de code4fukui (sound-cc0) y dos de OpenGameArt (del paquete game-sound-effects), CC0 1.0, dominio público

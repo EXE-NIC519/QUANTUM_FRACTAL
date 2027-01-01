@@ -14,10 +14,10 @@ if sys.argv[1]=='arma':
     bi=b''; ix=[]; seg=0
     for t,v in tarea():
         m=subprocess.run(['ffmpeg','-v','error','-i',arch(t,v)+'.wav','-ar','22050','-ac','1','-c:a','libmp3lame','-b:a','24k','-write_xing','0','-id3v2_version','0','-map_metadata','-1','-f','mp3','-'],stdout=subprocess.PIPE,check=True).stdout
-        m+=b'\0'*(-len(m)%3); bi+=m; ix.append([t,'f' if v=='f' else 'm',len(m)//3])
+        bi+=m; ix.append([t,'f' if v=='f' else 'm',len(m)])
     for n in ['risa0','risa1','risa2']:
-        m=open(K+n+'.mp3','rb').read(); m+=b'\0'*(-len(m)%3); bi+=m; ix.append([n,'r',len(m)//3])
-    open(AQ+'../assets/voces.bin','wb').write(bi); json.dump(ix,open(AQ+'../assets/voces.json','w'),ensure_ascii=False,separators=(',',':')); print(len(ix),'grabaciones',len(bi)//1024,'KB'); sys.exit()
+        m=open(K+n+'.mp3','rb').read(); bi+=m; ix.append([n,'r',len(m)])
+    os.makedirs(AQ+'../assets',exist_ok=True); open(AQ+'../assets/voces.bin','wb').write(bi); json.dump(ix,open(AQ+'../assets/voces.json','w'),ensure_ascii=False,separators=(',',':')); print(len(ix),'grabaciones',len(bi)//1024,'KB'); sys.exit()
 import onnxruntime as ort,soundfile as sf,espeakng_loader
 from phonemizer.backend.espeak.wrapper import EspeakWrapper
 from phonemizer.backend import EspeakBackend

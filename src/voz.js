@@ -56,7 +56,7 @@ addEventListener('pointerdown', () => { if (ac && ac.state != 'running') ac.resu
 /* ===== VOCES GRABADAS =====
    Frases fijas dichas por una voz sintética libre (Kokoro, licencia Apache 2.0) y tres risas de dominio público (CC0). Cómo se hacen: carpeta voces/.
    Cada grabación ocupa un tramo del texto base64 de #vocesA: se abre recién cuando hace falta. */
-const VOCES = /*VOCES*/[], bancoV = new Map(), claveV = t => llano(t).replace(/[^a-z0-9?]+/g, ' ').trim(); { let i = 0; for (const [t, g, n] of VOCES) { const k = g == 'r' ? t : claveV(t), o = bancoV.get(k) || {}; o[g] = [i, n * 4]; bancoV.set(k, o); i += n * 4; } }
+const VOCES = /*VOCES*/[], bancoV = new Map(), claveV = t => llano(t).replace(/[^a-z0-9?]+/g, ' ').trim(); { let i = 0; for (const [t, g, n] of VOCES) { const k = g == 'r' ? t : claveV(t), o = bancoV.get(k) || {}; const l = Math.ceil(n / 3) * 4; o[g] = [i, l]; bancoV.set(k, o); i += l; } }
 let textoB = null; const memoB = new Map();
 function audioB(d) {
   let q = memoB.get(d[0]); if (q) return q; textoB ??= $('vocesA')?.textContent || ''; q = new Promise(ok => { try { const t = atob(textoB.substr(d[0], d[1])), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); ac.decodeAudioData(u.buffer, ok, () => ok(null))?.catch?.(() => ok(null)); } catch (e) { ok(null); } });
