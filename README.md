@@ -41,6 +41,7 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/himno.js`: Himno Nacional con letra sincronizada. Música opcional en `assets/himno.mp3` (todavía falta): Banda de la Marina de EE. UU., dominio público (Wikimedia Commons, «Himno Nacional Argentino instrumental.ogg»)
 - `src/arbol.js`: Árbol Neuronal (AFNG), red simulada de 13 agentes con control humano
 - `src/rumores.js`: Red vecinal, los vecinos se pasan datos y hay que distinguir testigos de rumores
+- `src/crisis.js`: Defensa Civil, simulacros de inundación, terremoto, huracán, tornado, calor y frío
 - `src/graficos.js`: relieve, reflejos, lluvia en la calle, hojas y resplandor, en tres niveles
 - `src/gps.js`: brújula, recorridos a pie de calle e indicaciones con voz
 - `src/continente.js`: dibujo del continente y minimapa local
