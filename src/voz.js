@@ -49,6 +49,35 @@ let colaV = null; const hablaV = () => !!colaV;
 function callaV() { const c = colaV; colaV = null; try { if (c?.s) { c.s.onended = null; c.s.stop(); } } catch (e) { } }
 function hablaJ(t, tono = 1, vel = 1) {
   if (!ac) initSound(); if (!ac) return false; if (ac.state != 'running') ac.resume?.(); callaV(); const c = colaV = { L: String(t).slice(0, 420).match(/[^.?!]+[.?!]*/g) || [], s: null };
-  const sigue = () => { if (colaV != c) return; const f = c.L.shift(); if (!f || !snd) { colaV = null; return; } const X = ondaV(f, tono, vel); if (!X) return sigue(); const b = ac.createBuffer(1, X.length, FV), s = ac.createBufferSource(), g = ac.createGain(); b.copyToChannel(X, 0); s.buffer = b; g.gain.value = .75; s.connect(g).connect(ac.destination); s.onended = sigue; c.s = s; s.start(); }; sigue(); return true;
+  const sigue = () => { if (colaV != c) return; const f = c.L.shift(); if (!f || !snd) { colaV = null; return; } if (f == 'risa') return void suenaR(c, sigue); const X = ondaV(f, tono, vel); if (!X) return sigue(); const b = ac.createBuffer(1, X.length, FV), s = ac.createBufferSource(), g = ac.createGain(); b.copyToChannel(X, 0); s.buffer = b; g.gain.value = .75; s.connect(g).connect(ac.destination); s.onended = sigue; c.s = s; s.start(); }; sigue(); return true;
 }
 addEventListener('pointerdown', () => { if (ac && ac.state != 'running') ac.resume?.(); }, true);
+
+/* ===== VOCES GRABADAS =====
+   Frases fijas dichas por una voz sintética libre (Kokoro, licencia Apache 2.0) y tres risas de dominio público (CC0). Cómo se hacen: carpeta voces/.
+   Cada grabación ocupa un tramo del texto base64 de #vocesA: se abre recién cuando hace falta. */
+const VOCES = /*VOCES*/[], bancoV = new Map(), claveV = t => llano(t).replace(/[^a-z0-9?]+/g, ' ').trim(); { let i = 0; for (const [t, g, n] of VOCES) { const k = g == 'r' ? t : claveV(t), o = bancoV.get(k) || {}; o[g] = [i, n * 4]; bancoV.set(k, o); i += n * 4; } }
+let textoB = null; const memoB = new Map();
+function audioB(d) {
+  let q = memoB.get(d[0]); if (q) return q; textoB ??= $('vocesA')?.textContent || ''; q = new Promise(ok => { try { const t = atob(textoB.substr(d[0], d[1])), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); ac.decodeAudioData(u.buffer, ok, () => ok(null))?.catch?.(() => ok(null)); } catch (e) { ok(null); } });
+  if (memoB.size > 24) memoB.delete(memoB.keys().next().value); memoB.set(d[0], q); return q;
+}
+/* Qué oraciones del texto están grabadas. Con tono de mujer (1,1 o más) se prefiere esa voz */
+function frasesB(t, tono) {
+  const a = tono >= 1.1 ? 'f' : 'm', busca = s => { const o = bancoV.get(claveV(s)); return o && (o[a] || o.f || o.m); }, L = []; let todo = true;
+  for (const s of String(t).match(/[^.!?…]+[.!?…]*/g) || []) { if (!claveV(s)) continue; const d = busca(s); if (d) { L.push(d); continue; } const P1 = s.includes(':') ? s.split(':').map(busca).filter(Boolean) : []; L.push(...P1); todo = false; } return { L, todo: todo && L.length > 0 };
+}
+/* Más lento o más rápido sin cambiar el tono: se superponen pedacitos buscando dónde encajan mejor */
+function estiraB(X, v, fs) {
+  const N = fs * .03 | 0, H = N >> 1, B = N >> 2, n = Math.max(1, Math.floor((X.length / v - N) / H)), Y = new Float32Array((n + 1) * H + N), W = Float32Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(6.2832 * i / N)); let sig = 0;
+  for (let k = 0; k < n; k++) { const c = k * H * v | 0; let m = -1e9, e = c; if (k) for (let d = -B; d <= B; d += 4) { const a = c + d; if (a < 0 || a + N > X.length || sig + H > X.length) continue; let s = 0; for (let i = 0; i < H; i += 8) s += X[a + i] * X[sig + i]; if (s > m) { m = s; e = a; } } for (let i = 0; i < N && e + i < X.length; i++) Y[k * H + i] += X[e + i] * W[i]; sig = e + H; } return Y;
+}
+function suenaB(b, tasa, vol, fin) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = tasa; g.gain.value = vol; s.connect(g).connect(ac.destination); s.onended = fin; s.start(); return s; }
+function hablaB(L, tono = 1, vel = 1) {
+  if (!ac) initSound(); if (!ac) return false; if (ac.state != 'running') ac.resume?.(); callaV(); const c = colaV = { L: [...L], s: null }, tasa = clamp(1 + ((tono >= 1.1 ? tono - 1.27 : tono - .92) * .45), .93, 1.07);
+  const sigue = async () => { if (colaV != c) return; const d = c.L.shift(); if (!d || !snd) { colaV = null; return; } if (d == 'risa') { await suenaR(c, sigue); return; } let b = await audioB(d); if (colaV != c) return; if (!b) return sigue(); if (vel != 1) { const Y = estiraB(b.getChannelData(0), vel, b.sampleRate); b = ac.createBuffer(1, Y.length, b.sampleRate); b.copyToChannel(Y, 0); } c.s = suenaB(b, tasa, 1, sigue); }; sigue(); return true;
+}
+/* Risas: una sola o varias juntas, cada vez en otro orden y con otro tono */
+async function suenaR(c, fin) { const K1 = mezcla(['risa0', 'risa1', 'risa2']).slice(0, c.n || 2), R = await Promise.all(K1.map(k => audioB(bancoV.get(k).r))); if (colaV != c) return; let f = 0; const B = R.filter(Boolean); if (!B.length) return fin(); c.R = B.map((b, i) => { const s = suenaB(b, .94 + Math.random() * .14, .6, () => ++f == B.length && fin()); return s; }); c.s = { stop() { c.R.forEach(s => { s.onended = null; s.stop(); }); } }; }
+let nRisa = 0; const hayR = () => !!bancoV.get('risa0')?.r;
+function rie(n = 2) { if (!snd) return; nRisa++; if (!hayR() || !ac) return risa(); if (colaV) { colaV.n = n; colaV.L.push('risa'); return; } const ya = () => { if (!colaV && snd) { const c = colaV = { L: [], s: null, n }; suenaR(c, () => { if (colaV == c) colaV = null; }); } }; sisU ? setTimeout(ya, 1600) : ya(); }

@@ -3,7 +3,7 @@ const S=require('./lib.cjs'),ok=(n,c,x='')=>{console.log(c?'OK ':'FALLA',n,c?'':
 S({width:400,height:800},'baja',async p=>{const e=c=>p.evaluate(c=>ev(c),c);
 const T=()=>e("({t:document.querySelector('#hoja h2')?.textContent,b:[...document.querySelectorAll('#pb button')].map(b=>b.textContent),x:document.querySelector('#pc')?.textContent,o:panelOpen,ac:accion()?.[0],c:coins})");
 const btn=async s=>{const r=await p.evaluate(s=>{const b=[...document.querySelectorAll('#pb button')].find(b=>b.textContent.includes(s));if(b)b.click();return !!b},s);if(!r)ok('botón '+s,false,(await T()).b)};
-let r=await e("({v:document.getElementById('version').textContent})");ok('muestra la versión',/Versión 21/.test(r.v),r);
+let r=await e("({v:document.getElementById('version').textContent})");ok('muestra la versión',/Versión 22/.test(r.v),r);
 await e("tm=11;coins=900;teleport(85.5,90,0);vehiculos();0");r=await T();ok('elige vehículo',['Bicicleta','Moto','Cuatriciclo'].every(q=>r.b.some(b=>b.includes(q))),r.b);
 const corre=async k=>e(`(()=>{cerrar();teleport(91.5,70.5,1.57);bike='${k}';velo=0;camYaw=p.a;let m=0;for(let i=0;i<60;i++){mv.x=0;mv.y=-1;movePlayer(.03);m=Math.max(m,velo)}mv.y=0;const y=p.y;for(let i=0;i<60;i++)movePlayer(.03);return{m,fin:velo,d:Math.hypot(p.x-91.5,p.y-70.5)}})()`);
 const M=await corre('moto'),C=await corre('cuatri'),B=await corre('bici');ok('moto > cuatri > bici',M.m>C.m&&C.m>B.m&&M.d>4,[M,C,B]);ok('frena sola',M.fin<.3,M);

@@ -594,6 +594,13 @@ Voz|Voice|Voz|Voce|Voix|Stimme
 Automática|Automatic|Automática|Automatica|Automatique|Automatisch
 La del juego|The game's own|A do jogo|Quella del gioco|Celle du jeu|Die des Spiels
 La del celular|The phone's|A do celular|Quella del telefono|Celle du téléphone|Die des Handys
+Camino a la singularidad|Road to the singularity|Caminho para a singularidade|Verso la singolarità|Vers la singularité|Weg zur Singularität
+Empezar la simulación|Start the simulation|Começar a simulação|Inizia la simulazione|Lancer la simulation|Simulation starten
+Dejar que se mejore solo|Let it improve itself|Deixar que se melhore sozinho|Lascia che si migliori da solo|Le laisser s'améliorer seul|Sich selbst verbessern lassen
+Mejorar y comprobar|Improve and check|Melhorar e conferir|Migliora e controlla|Améliorer et vérifier|Verbessern und prüfen
+Apagar todo|Shut it all down|Desligar tudo|Spegni tutto|Tout éteindre|Alles abschalten
+Cómo aprendieron a hablar|How they learned to speak|Como aprenderam a falar|Come hanno imparato a parlare|Comment ils ont appris à parler|Wie sie sprechen lernten
+Singularidad simulada|Simulated singularity|Singularidade simulada|Singolarità simulata|Singularité simulée|Simulierte Singularität
 Castillo medieval|Medieval castle|Castelo medieval|Castello medievale|Château médiéval|Mittelalterliche Burg
 Ir en carruaje|Go by carriage|Ir de carruagem|Vai in carrozza|Y aller en carrosse|Mit der Kutsche fahren
 Armería|Armory|Arsenal|Armeria|Armurerie|Rüstkammer
@@ -648,14 +655,18 @@ let sisMal = 0, sisU = null, sisT = 0; const callaS = () => { clearTimeout(sisT)
 function usaSis(l) { if (ACCE.voz == 'juego' || sisMal && ACCE.voz != 'celu' || !self.speechSynthesis || !self.SpeechSynthesisUtterance) return false; let n = 0; try { n = speechSynthesis.getVoices().length; } catch (e) { } return !n || !!vozPara(l); }
 function dice(t, tono = 1, corta) {
   if (!snd || !t) return; const q = trad(t), esp = idi == 'es' || q == t, l = esp ? 'es-AR' : LENG[idi][1], txt = q.replace(/[«»“”„★☆🌱🌐]/gu, ''), propia = () => esp && ACCE.voz != 'celu' && hablaJ(txt, tono, ACCE.vel);
-  if (corta) callaS(); else if (sisU || hablaV()) return; if (!usaSis(l)) return propia();
+  if (corta) callaS(); else if (sisU || hablaV()) return; /* primero lo grabado, que es lo que mejor suena; si falta una parte, las letras la muestran */
+  if (esp && ACCE.voz != 'celu') { const b = frasesB(txt, tono); if ((b.todo || b.L.length && !ACCE.leer && ACCE.habla != 'voz') && hablaB(b.L, tono, ACCE.vel)) return; } if (!usaSis(l)) return propia();
   try {
     const v = vozPara(l), u = new SpeechSynthesisUtterance(txt), ocupada = corta && speechSynthesis.speaking; u.lang = v?.lang || l; if (v) u.voice = v; u.volume = 1; u.rate = ACCE.vel; u.pitch = tono; sisU = u; /* si no se guarda, algunos navegadores la cortan */
     const fin = () => { if (sisU == u) sisU = null; }, falla = () => { if (sisU != u) return; sisU = null; sisMal = 1; try { speechSynthesis.cancel(); } catch (e) { } propia(); }; u.onstart = () => { clearTimeout(sisT); sisT = setTimeout(fin, 3000 + txt.length * 130 / ACCE.vel); }; u.onend = fin; u.onerror = e => ['canceled', 'interrupted'].includes(e.error) ? fin() : falla(); clearTimeout(sisT); sisT = setTimeout(falla, 1500); ocupada ? setTimeout(() => sisU == u && speechSynthesis.speak(u), 90) : speechSynthesis.speak(u); /* Android pierde lo que se dice pegado a un corte */
   } catch (e) { sisU = null; sisMal = 1; propia(); }
 }
+/* Lo gracioso termina en risas, sin abusar */
+const GRACIA = /ronca armado|cosquillas|matar de risa|olvidé la puerta|robaron los huevos|peinado nuevo|cargó el celular|huele a tostada|media horita|falta la pileta|protector en la aleta|es una colchoneta|estamos estacionados|no es soplar/i; let graT = -999;
+const dice0 = dice; dice = function (t, tono, corta) { dice0(t, tono, corta); if (snd && GRACIA.test(t) && tick - graT > 150) { graT = tick; rie(1 + (Math.random() * 2 | 0)); } };
 /* Cada personaje tiene su tono, siempre el mismo */
-const tonoDe = o => { if (!o) return 1; const s = o.n || o.k || o.s || o.h || ''; let h = o.L?.long || o.fem || o.long ? 9 : 3; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 97; return (o.L?.long || o.fem || o.long ? 1.15 : .8) + h / 97 * .25; };
+const FEMV = /Reina|Dama|Herrera|Tita|Beba|Doña|Rosa|Chef|Salita|Farmac|Vivero|Recep|Vendedora|Zuri|Señora|Agente (Salud|Verde|Ambiente|Maestro|Consejo)|Migraciones|Aeropuerto|Check/, tonoDe = o => { if (!o) return 1; const s = o.n || o.k || o.s || o.h || '', fe = o.L?.long || o.L?.fem || o.fem || o.long || FEMV.test(s); let h = fe ? 9 : 3; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 97; return (fe ? 1.15 : .8) + h / 97 * .25; };
 talk = function (t) { if (ACCE.habla != 'letras') dice(t, tonoDe(sayO)); };
 /* Si no hay voz disponible, las letras aparecen igual: nadie se queda sin enterarse */
 const hayVoz = () => usaSis(LENG[idi][1]) && tieneVoz() || idi == 'es' && ACCE.voz != 'celu' && !!ac; soloVoz = () => ACCE.habla == 'voz' && snd && hayVoz();
