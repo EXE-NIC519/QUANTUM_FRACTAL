@@ -10,7 +10,7 @@ Object.assign(PISOS, { 27: 2, 28: 4, 29: 2, 30: 1, 31: 3, 32: 1, 33: 2, 34: 2, 3
 const riesgo = (i, j) => i >= 10 && i < 15 && j >= 21 && j < 25, enBajada = (x, y) => riesgo(x / 6 | 0, y / 6 | 0);
 deco('zonaRiesgo', 58.4, 126.4); deco('zonaRiesgo', 90.6, 126.4); deco('zonaRiesgo', 73.4, 126.4);
 /* Interiores: salón de comidas y cocina escuela */
-for (const s of [{ k: 'resto', r: [30, 196, 48, 208], h: 2.3, pared: '#f7ead0', zoc: '#7a3b2a', piso: ['#c98a58', '#bd7e4d'] }, { k: 'cocina', r: [43, 183, 53, 193], h: 2.3, pared: '#eef4f2', zoc: '#1f7a6a', piso: ['#f4f4f0', '#cfe3dc'] }]) { SALAS.push(s); const [x0, y0, x1, y1] = s.r; pinta(x0 - 2, y0 - 2, x1 + 2, y1 + 2, 0); pinta(x0, y0, x1, y1, 47); pinta(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0); TECHO.push({ r: s.r, h: s.h, t: 1 }); }
+for (const s of [{ k: 'resto', r: [30, 196, 48, 208], h: 2.3, pared: '#f7ead0', zoc: '#7a3b2a', piso: ['#c98a58', '#bd7e4d'] }, { k: 'cocina', r: [43, 183, 53, 193], h: 2.3, pared: '#eef4f2', zoc: '#1f7a6a', piso: ['#f4f4f0', '#cfe3dc'] }]) { SALAS.push(s); const [x0, y0, x1, y1] = s.r; pinta(x0 - 2, y0 - 2, x1 + 2, y1 + 2, 0); pinta(x0, y0, x1, y1, 47); pinta(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0); TECHO.push({ r: s.r, h: s.h, t: s.k == 'resto' ? 0 : 1 }); }
 pinta(34, 198, 44, 199, 48); deco('mostrador', 39, 198.5); pinta(45, 187, 51, 188, 48); deco('isla', 48, 187.5); deco('hornos', 48, 184.3);
 const MESAS = [33.5, 37.5, 41.5, 45.5].flatMap(x => [[x, 202.2], [x, 205]]); for (const [x, y] of MESAS) add('mesaR', x, y);
 /* Centro espacial, al oeste del pantano */

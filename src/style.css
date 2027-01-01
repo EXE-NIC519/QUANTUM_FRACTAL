@@ -104,3 +104,7 @@ input{width:100%;font:700 18px Nunito,system-ui,sans-serif;padding:11px 13px;bor
 #pb button.elige{background:#ffd23f}
 
 #barraB{position:absolute;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(max(22px,env(safe-area-inset-bottom,0px)) + 146px);display:grid;gap:8px}#barraB[hidden]{display:none}#barraB button{pointer-events:auto;min-height:46px;padding:4px 12px;font-size:15px;display:flex;align-items:center;gap:8px}#matB i{width:22px;height:22px;border:2px solid var(--ink);border-radius:5px}@media(max-height:480px){#barraB{grid-auto-flow:column;bottom:auto;top:46%}}
+
+.letraG #hoja{zoom:var(--zl)}.letraG #globo,.letraG #aviso,.letraG #mision,.letraG #accion,.letraG #hora{font-size:calc(16px*var(--zl))}
+#idiomaB{font-size:15px}
+.letraG #pb button:not(.gr){flex-wrap:wrap}

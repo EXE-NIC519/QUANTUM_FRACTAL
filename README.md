@@ -56,6 +56,8 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/equipo.js`: la misma invasión entre varios celulares conectados
 - `src/marte.js`: Marte, explorador, recursos y base
 - `src/dinos.js`: portal del tiempo y dinosaurios
+- `src/carta.js`: salones de comida, carta con mozo, reservas, cuenta y propina
+- `src/idioma.js`: español, inglés y portugués, voz o letras por personaje, lectura de menús y tamaño de letra. Para traducir más, sumá líneas a `DIC`
 - `src/estaciones.js`: estaciones, nieve, Navidad, aves y mascotas adoptadas
 - `src/deportes.js`: Juegos Cubolímpicos, tiro, arco y Cubotris
 - `src/sociedad.js`: once oficios más
