@@ -67,7 +67,7 @@ function lista(r) {
   abrir(r[0], '<p>TaxiCubo te lleva por $5.</p>', [...r[1].map(t => { const s = NEW.find(q => q[2] == t); return [s[5] || s[4], () => { if (coins < 5) return toast('No te alcanza para el taxi.'); coins -= 5; drive = bike = false; const f = front(s); teleport(f[0], f[1], 1.57); cerrar(); toast('Llegaste en TaxiCubo.'); }, '$5']; }), ['Volver', () => lista()]]);
 }
 /* Pausa y opciones */
-let calidad = 'auto', ahorro = false; const VERSION = 'Versión 19. Enero de 2027';
+let calidad = 'auto', ahorro = false; const VERSION = 'Versión 20. Enero de 2027';
 function pausa() {
   paused = true; abrir('Pausa', `<p>${VERSION}</p>`, [['Seguir jugando', cerrar, '', 'gr'], ['Jugar en línea', () => { paused = false; enLinea(); }], ['Idioma, voz y letra', () => idiomas()], ['Sonido y voces', () => { snd = !snd; prefs(); pausa(); }, snd ? 'Sí' : 'No'], ['Música', () => { mus = !mus; prefs(); pausa(); }, mus ? 'Sí' : 'No'], ['Gráficos', () => { if (ahorro) { ahorro = false; calidad = 'auto'; } else if (calidad == 'baja') ahorro = true; else calidad = calidad == 'auto' ? 'alta' : 'baja'; grafica(); prefs(); pausa(); }, ahorro ? 'Ultralivianos' : { auto: 'Automáticos', alta: 'Altos', baja: 'Livianos' }[calidad]],
   ['Empezar de cero', () => abrir('¿Empezar de cero?', '<p>Se borran la plata y las misiones guardadas.</p>', [['Sí, borrar todo', () => { reset(); save(); updateChunks(p.x, p.y, true); botones(); cerrar(); }], ['No, volver', pausa, '', 'gr']])]]);
