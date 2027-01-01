@@ -43,6 +43,7 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/rumores.js`: Red vecinal, los vecinos se pasan datos y hay que distinguir testigos de rumores
 - `src/crisis.js`: Defensa Civil, simulacros de inundación, terremoto, huracán, tornado, calor y frío
 - `src/brigada.js`: alerta temprana (tres mediciones, una puede fallar) y brigada solidaria, también en línea
+- `src/mundo7.js` y `src/gobierno.js`: vivero y farmacia por dentro, pantallas con agentes simulados y Consejo de la ciudad
 - `src/graficos.js`: relieve, reflejos, lluvia en la calle, hojas y resplandor, en tres niveles
 - `src/gps.js`: brújula, recorridos a pie de calle e indicaciones con voz
 - `src/continente.js`: dibujo del continente y minimapa local

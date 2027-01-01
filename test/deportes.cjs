@@ -19,7 +19,7 @@ require('./lib.cjs')({ width: 390, height: 780 }, 'baja', async p => {
   await E('cerrar();save();med={};reset(load());0'); ok('medallas guardadas', await E('med.cien>0'));
   ok('caños siempre con solución', await E('[...Array(60)].every(()=>{const q=redNueva();q.C=q.sol.map((v,i)=>v||q.C[i]);flujo(q);return q.ok})'));
   ok('todo empleo tiene edificio y oficio', await E("Object.entries(JOBS).filter(([k,j])=>!SH.some(s=>s[2]==j.t)).map(q=>q[0]).join()==''"));
-  ok('locales nuevos en su lugar', await E('[52,53,54,55,56,57,58,59].every(t=>{const s=SH.find(q=>q[2]==t);if(!s)return false;p.x=6*s[0]+4.5;p.y=6*s[1]+6.4;const a=accion();return a&&a[0]=="Entrar"&&!cell(p.x,p.y)})'));
+  ok('locales nuevos en su lugar', await E('[52,53,54,55,56,57,58,59].every(t=>{const s=SH.find(q=>q[2]==t);if(!s)return false;p.x=6*s[0]+4.5;p.y=6*s[1]+6.4;const a=accion();return a&&a[0]==(t==58?"Entrar al vivero":"Entrar")&&!cell(p.x,p.y)})'));
   await E('coins=0;on=false;0'); for (const k of ['electromecanico', 'panadero', 'agricultor', 'cientifico', 'enfermero', 'recolector', 'policia', 'electricista', 'plomero', 'cartero', 'colectivero']) { await E(`cerrar();TRAB.${k}(1);0`); const a = await p.isVisible('#pb'); if (!a) ok('oficio ' + k, false); } ok('todos los oficios abren', true);
   await E("cerrar();TRAB.electromecanico(1);0"); for (const t of ['Avisar y parar la máquina', 'Cortar la energía y poner candado y tarjeta', 'Verificar que no quede energía', 'Reparar y sacar las herramientas', 'Retirar el candado y probar', 'Registrar el trabajo']) await clk(t); ok('pasos en orden', (await T('#pt')).includes('Ajuste')); await E('cerrar();0');
   await E("trab='cartero';TRAB.cartero();0"); ok('reparto de cartas', await E('on&&mis.pago==70'));
