@@ -18,8 +18,16 @@ const md = (v, m1) => (v % m1 + m1) % m1, ruta5 = (a, b) => a < VX5 && b < VY5 &
 /* Puentes que unen la ciudad original con el continente */
 const puente = (a, b) => a >= 150 && a < 480 && b >= 147 && b < 153 || a >= 90 && a < 93 && b >= 210 && b < 480;
 const relieve = (a, b) => { const c = (v, m1) => v <= 0 ? 0 : v >= m1 ? 1 : v / m1; let e = vn(a / 190, b / 190, 1) * .65 + vn(a / 70, b / 70, 2) * .25 + vn(a / 25, b / 25, 3) * .1; e -= c(46 - Math.max(a - 480, b - 480), 46) * .6 + c(34 - Math.min(W5 - 15 - a, W5 - 15 - b, a, b), 34) * .8; const n = nodoDe(a, b); if (n) e += c(44 - Math.max(Math.abs(a - n.x), Math.abs(b - n.y)) + n.R * 6 + 4, 44) * .75; return e; };
+/* Castillo medieval: isla cuadrada, laguna alrededor, puente al norte y campo de torneos. Devuelve [tipo, celda] o null */
+const CAS = { x: 690, y: 270 }, ALTC = { 90: 4, 92: 6.4, 93: 7.4 };
+function cast5(a, b) {
+  const x = a - CAS.x, y = b - CAS.y, ax = Math.abs(x), ay = Math.abs(y); if (ax > 58 || ay > 58) return ax < 2 && b >= 153 && b < CAS.y ? [10, 0] : null; const q = Math.pow(x ** 4 + y ** 4, .25), m1 = Math.max(ax, ay), pue = ax < 2 && y < 0;
+  if (q >= 20 && q < 31) return pue ? [10, 0] : [0, 0]; if (q >= 31 && q < 33) return [pue ? 10 : 1, 0]; if (q < 20) { const X = x < 0 ? -x : x - 1, Y = y < 0 ? -y : y - 1; const m2 = Math.max(X, Y); if (m2 > 15) return [2, 0]; if (m2 > 13) return ax < 2 && y < 0 ? [10, 0] : [10, 90 + (X > 11 && Y > 11 ? 2 : 0)]; if (X > 11 && Y > 11) return [10, 92]; return x >= -4 && x <= 4 && y >= 6 && y < 13 ? [10, 93] : [Math.hypot(x, y + 3) < 5.6 ? 1 : 10, 0]; }
+  if (pue) return [10, 0]; if (x >= 9 && x < 51 && y >= -52 && y < -45) return [1, 0]; if (Math.abs(Math.hypot(x, y) - 41) < 1.5) return [1, 0]; return [2, m1 > 54 && !(y < 0 && x > 8 && x < 52) && r5(a, b, 12) < .12 ? 5 : 0];
+}
 /* Tipos: 0 mar, 1 playa, 2 campo, 3 ruta, 4 vía, 5 ciudad, 6 cultivo, 7 desierto, 8 nieve, 9 selva */
 function tipo5(a, b) {
+  const cs = cast5(a, b); if (cs) return cs[0];
   if (via5(a, b)) return 4; if (ruta5(a, b)) return 3; if (manz5(a / 6 | 0, b / 6 | 0)) return 5; const e = relieve(a, b); if (e < .36) return 0; if (e < .39) return 1;
   const m1 = (vn(a / 300, b / 300, 7) - .5) * .22, cl = v => v <= 5000 ? v / 5000 : 1 - (v - 5000) / 4000 * .95, l = cl(b) + m1, o = cl(a) + m1; /* pasando los 5000 el clima vuelve: nieve, llanura y otra vez selva y desierto */
   return l > .8 ? 8 : o < .28 ? l > .66 ? 8 : 7 : l < .27 ? 9 : r5(a / 12 | 0, b / 12 | 0, 5) < .24 ? 6 : 2;
@@ -39,7 +47,7 @@ function sec5(cx, cz) {
   const k = cx * 1000 + cz; let s = cache5.get(k); if (s) return s; if (cache5.size > 260) { let q = 0; for (const c of cache5.keys()) { if (q++ > 90) break; cache5.delete(c); } } s = { c: new Uint8Array(576), t: new Uint8Array(576) }; const X = cx * 24, Z = cz * 24;
   for (let b = 0; b < 24; b++) for (let a = 0; a < 24; a++) s.t[b * 24 + a] = tipo5(X + a, Z + b);
   for (let b = 0; b < 24; b++) for (let a = 0; a < 24; a++) {
-    const A = X + a, B = Z + b, t = s.t[b * 24 + a]; let v = 0; if (A < 1 || B < 1) v = 1;
+    const A = X + a, B = Z + b, t = s.t[b * 24 + a]; let v = 0; const cs = cast5(A, B); if (A < 1 || B < 1) v = 1; else if (cs) v = cs[1];
     else if (t == 5) { if (A % 6 > 2 && B % 6 > 2) { v = edif5(manz5(A / 6 | 0, B / 6 | 0), A / 6 | 0, B / 6 | 0); if (v == 5) v = (A + B) % 2 ? 5 : 0; } }
     else if (t == 2 || t > 5) { if (roca5(A, B)) v = 80; else { const h = r5(A, B, 12), f = vn(A / 40, B / 40, 13) > .62; v = h < (t == 9 ? .15 : t == 6 ? 0 : t == 7 ? .006 : t == 8 ? .035 : f ? .12 : .012) ? 5 : 0; } }
     s.c[b * 24 + a] = v;
@@ -50,4 +58,4 @@ const cel5 = (a, b) => a < 0 || b < 0 || a >= W5 || b >= W5 ? 1 : sec5(a / 24 | 
 const vial = (x, y) => { x |= 0; y |= 0; if (!enP(x, y)) return x >= 150 ? y >= 150 : true; const t = t5(x, y); return t == 3 || (t == 5 || t == 4 && !!manz5(x / 6 | 0, y / 6 | 0)) && !cel5(x, y); };
 /* Estaciones de tren: [x, y] del andén */
 const andenDe = n => n ? { x: 6 * (n.ci + 2) + 4.5, y: 6 * n.cj - 1.5 } : { x: 136.5, y: 148.5 };
-const COL5 = ['#2f93c4', '#ecd9a0', '#7ab85e', '#5b5b63', '#8a7a68', '#f4ead2', '#d9c04f', '#d8b27a', '#eef4f8', '#3f8a45'];
+const COL5 = ['#2f93c4', '#ecd9a0', '#7ab85e', '#5b5b63', '#8a7a68', '#f4ead2', '#d9c04f', '#d8b27a', '#eef4f8', '#3f8a45', '#a79c8d'];

@@ -13,7 +13,7 @@ function frame(now) {
 }
 const guardado = load(); reset(guardado); tm = 17.6; T = { x: beto.x, y: beto.y }; P0.vx = 60; grafica(); updateChunks(90, 67.5, true);
 { const real = { ...p }; p.x = 96; p.y = 67.5; for (let k = 0; k < 60; k++) step(); p = real; }
-function jugar(s) { reset(s); if (!s) save(); initSound(); ac?.resume?.(); updateChunks(p.x, p.y, true); started = true; $('titulo').hidden = true; $('hud').hidden = false; botones(); refresh(); if (!s) editor(() => { cerrar(); toast('Usá el joystick para acercarte a Don Muzzarella, el del traje negro. Desde el celular podés jugar en línea.'); }, 'Creá tu personaje'); else if (!s.pj) toast('Novedad: en Celular, Mi personaje, elegís cómo sos.'); }
+function jugar(s) { reset(s); if (!s) save(); initSound(); ac?.resume?.(); despiertaV(); updateChunks(p.x, p.y, true); started = true; $('titulo').hidden = true; $('hud').hidden = false; botones(); refresh(); if (!s) editor(() => { cerrar(); toast('Usá el joystick para acercarte a Don Muzzarella, el del traje negro. Desde el celular podés jugar en línea.'); }, 'Creá tu personaje'); else if (!s.pj) toast('Novedad: en Celular, Mi personaje, elegís cómo sos.'); }
 $('version').textContent = VERSION; if (guardado) { $('jugar').textContent = 'Continuar'; $('nueva').hidden = false; } ponIdioma(idi); $('jugar').onclick = () => jugar(load()); $('nueva').onclick = () => jugar();
 self.juegoListo = true;
 requestAnimationFrame(frame);

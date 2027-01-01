@@ -23,7 +23,7 @@ function rutaG(A, B) {
   if (isla(A.x, A.y) || a && b) P1 = sendaG(A, B); else if (a) { const s = sendaG(A, CR0); if (s) P1 = [...s, ...camino8(CR0, B)]; } else if (b) { const s = sendaG(CR0, B); if (s) P1 = [...camino8(A, CR0), ...s]; }
   P1 ||= isla(A.x, A.y) ? [[snapRoad(A.x), A.y], [snapRoad(A.x), snapRoad(B.y)], [B.x, snapRoad(B.y)]] : camino8(A, B); return limpiaG([[A.x, A.y], ...P1, [B.x, B.y]]);
 }
-function vozG(t) { if (!gpsVoz || !snd) return; try { speechSynthesis.cancel(); } catch (e) { } talk(t); }
+function vozG(t) { if (!gpsVoz || !snd) return; callaS(); talk(t); }
 const FUERA = { L: 'la Luna o Marte', X: 'un lugar cerrado' };
 function gpsIr(o) {
   const z = zonaG(p.x, p.y), zb = zonaG(o.x, o.y); if (z == 'X') return toast('Salí a la calle y volvé a pedir el recorrido.'); if (z != zb) return toast(`Por la calle no se llega a ${o.n}. Tomá un avión, el crucero o el cohete.`); if (z == 'L') return toast('En la Luna y en Marte todavía no hay calles. Guiate con la brújula.');

@@ -589,8 +589,33 @@ Poder|Power|Poder|Potere|Pouvoir|Kraft
 Cambiar cámara|Change camera|Mudar câmera|Cambia camera|Changer de caméra|Kamera wechseln
 Abrir mapa|Open map|Abrir mapa|Apri la mappa|Ouvrir la carte|Karte öffnen
 Brújula y GPS|Compass and GPS|Bússola e GPS|Bussola e GPS|Boussole et GPS|Kompass und GPS
-Joystick para moverte|Joystick to move|Joystick para andar|Joystick per muoverti|Joystick pour bouger|Joystick zum Bewegen`;
-const LENG = { es: ['Español', 'es-AR'], en: ['English', 'en-US'], pt: ['Português', 'pt-BR'], it: ['Italiano', 'it-IT'], fr: ['Français', 'fr-FR'], de: ['Deutsch', 'de-DE'] }, NUMI = /\d+(?:[.:,]\d+)*/g, ACCE = { letra: 0, habla: 'ambos', vel: 1, leer: false }; let dicc = null, patr9 = [], memoI = new Map();
+Joystick para moverte|Joystick to move|Joystick para andar|Joystick per muoverti|Joystick pour bouger|Joystick zum Bewegen
+Voz|Voice|Voz|Voce|Voix|Stimme
+Automática|Automatic|Automática|Automatica|Automatique|Automatisch
+La del juego|The game's own|A do jogo|Quella del gioco|Celle du jeu|Die des Spiels
+La del celular|The phone's|A do celular|Quella del telefono|Celle du téléphone|Die des Handys
+Castillo medieval|Medieval castle|Castelo medieval|Castello medievale|Château médiéval|Mittelalterliche Burg
+Ir en carruaje|Go by carriage|Ir de carruagem|Vai in carrozza|Y aller en carrosse|Mit der Kutsche fahren
+Armería|Armory|Arsenal|Armeria|Armurerie|Rüstkammer
+Entrar a la armería|Enter the armory|Entrar no arsenal|Entra nell'armeria|Entrer à l'armurerie|In die Rüstkammer gehen
+Duelo de caballeros|Knights' duel|Duelo de cavaleiros|Duello tra cavalieri|Duel de chevaliers|Ritterduell
+Justa a caballo|Jousting|Justa a cavalo|Giostra a cavallo|Joute à cheval|Lanzenstechen
+Carrera a caballo|Horse race|Corrida a cavalo|Corsa a cavallo|Course à cheval|Pferderennen
+Martillo de fuerza|Strength hammer|Martelo de força|Martello della forza|Marteau de force|Kraftprobe mit dem Hammer
+Lanzar hachas|Axe throwing|Lançar machados|Lancio delle asce|Lancer de haches|Axtwerfen
+Catapulta|Catapult|Catapulta|Catapulta|Catapulte|Katapult
+Enfrentar al dragón|Face the dragon|Enfrentar o dragão|Affronta il drago|Affronter le dragon|Dem Drachen stellen
+Volar en el dragón|Ride the dragon|Voar no dragão|Vola sul drago|Voler sur le dragon|Auf dem Drachen fliegen
+Montar a caballo|Ride the horse|Montar a cavalo|Monta a cavallo|Monter à cheval|Auf das Pferd steigen
+Cubrirse con el escudo|Raise the shield|Levantar o escudo|Alza lo scudo|Lever le bouclier|Schild heben
+¡Golpear!|Strike!|Golpear!|Colpisci!|Frapper !|Zuschlagen!
+¡Lanza!|Lance!|Lança!|Lancia!|Lance !|Lanze!
+Espada|Sword|Espada|Spada|Épée|Schwert
+Hacha|Axe|Machado|Ascia|Hache|Axt
+Martillo|Hammer|Martelo|Martello|Marteau|Hammer
+Hablar con la reina|Talk to the queen|Falar com a rainha|Parla con la regina|Parler à la reine|Mit der Königin reden
+Hablar con el dragón|Talk to the dragon|Falar com o dragão|Parla col drago|Parler au dragon|Mit dem Drachen reden`;
+const LENG = { es: ['Español', 'es-AR'], en: ['English', 'en-US'], pt: ['Português', 'pt-BR'], it: ['Italiano', 'it-IT'], fr: ['Français', 'fr-FR'], de: ['Deutsch', 'de-DE'] }, NUMI = /\d+(?:[.:,]\d+)*/g, ACCE = { letra: 0, habla: 'ambos', vel: 1, leer: false, voz: 'auto' }; let dicc = null, patr9 = [], memoI = new Map();
 function cargaDic() {
   dicc = new Map(); patr9 = []; memoI.clear(); const c = Object.keys(LENG).indexOf(idi); for (const l of DIC.split('\n')) { const q = l.split('|'); if (q.length != 6) continue; dicc.set(q[0], q[c]); if (q[0].includes('@')) patr9.push([new RegExp('^' + q[0].split('@').map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)') + '$'), q[c]]); }
 }
@@ -618,29 +643,41 @@ const ponLetra = () => { const z = [1, 1.18, 1.36][ACCE.letra], R = document.doc
 /* --- Voz --- */
 const tieneVoz = () => { try { return !!self.speechSynthesis && speechSynthesis.getVoices().length > 0; } catch (e) { return false; } };
 function vozPara(l) { try { const V = speechSynthesis.getVoices().map(v => [v, v.lang.replace('_', '-').toLowerCase()]), b = l.slice(0, 2); return (V.find(v => v[1] == l.toLowerCase()) || b == 'es' && V.find(v => /^es-(419|us|mx|uy|cl|co)/.test(v[1])) || V.find(v => v[1].startsWith(b)))?.[0]; } catch (e) { } }
-function dice(t, tono = 1, corta) { try { if (!snd || !self.speechSynthesis) return; if (corta) speechSynthesis.cancel(); else if (speechSynthesis.speaking) return; const q = trad(t), l = q == t ? 'es-AR' : LENG[idi][1], v = vozPara(l), u = new SpeechSynthesisUtterance(q.replace(/[«»“”★☆🌱🌐]/gu, '')); u.lang = v?.lang || l; if (v) u.voice = v; u.volume = .8; u.rate = ACCE.vel; u.pitch = tono; speechSynthesis.speak(u); } catch (e) { } }
+/* Primero la voz del celular. Si en un segundo y medio no arrancó, o no existe, habla la voz propia (voz.js), que solo sabe español */
+let sisMal = 0, sisU = null, sisT = 0; const callaS = () => { clearTimeout(sisT); sisU = null; try { self.speechSynthesis?.cancel(); } catch (e) { } callaV(); };
+function usaSis(l) { if (ACCE.voz == 'juego' || sisMal && ACCE.voz != 'celu' || !self.speechSynthesis || !self.SpeechSynthesisUtterance) return false; let n = 0; try { n = speechSynthesis.getVoices().length; } catch (e) { } return !n || !!vozPara(l); }
+function dice(t, tono = 1, corta) {
+  if (!snd || !t) return; const q = trad(t), esp = idi == 'es' || q == t, l = esp ? 'es-AR' : LENG[idi][1], txt = q.replace(/[«»“”„★☆🌱🌐]/gu, ''), propia = () => esp && ACCE.voz != 'celu' && hablaJ(txt, tono, ACCE.vel);
+  if (corta) callaS(); else if (sisU || hablaV()) return; if (!usaSis(l)) return propia();
+  try {
+    const v = vozPara(l), u = new SpeechSynthesisUtterance(txt), ocupada = corta && speechSynthesis.speaking; u.lang = v?.lang || l; if (v) u.voice = v; u.volume = 1; u.rate = ACCE.vel; u.pitch = tono; sisU = u; /* si no se guarda, algunos navegadores la cortan */
+    const fin = () => { if (sisU == u) sisU = null; }, falla = () => { if (sisU != u) return; sisU = null; sisMal = 1; try { speechSynthesis.cancel(); } catch (e) { } propia(); }; u.onstart = () => { clearTimeout(sisT); sisT = setTimeout(fin, 3000 + txt.length * 130 / ACCE.vel); }; u.onend = fin; u.onerror = e => ['canceled', 'interrupted'].includes(e.error) ? fin() : falla(); clearTimeout(sisT); sisT = setTimeout(falla, 1500); ocupada ? setTimeout(() => sisU == u && speechSynthesis.speak(u), 90) : speechSynthesis.speak(u); /* Android pierde lo que se dice pegado a un corte */
+  } catch (e) { sisU = null; sisMal = 1; propia(); }
+}
 /* Cada personaje tiene su tono, siempre el mismo */
 const tonoDe = o => { if (!o) return 1; const s = o.n || o.k || o.s || o.h || ''; let h = o.L?.long || o.fem || o.long ? 9 : 3; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 97; return (o.L?.long || o.fem || o.long ? 1.15 : .8) + h / 97 * .25; };
 talk = function (t) { if (ACCE.habla != 'letras') dice(t, tonoDe(sayO)); };
 /* Si no hay voz disponible, las letras aparecen igual: nadie se queda sin enterarse */
-soloVoz = () => ACCE.habla == 'voz' && snd && tieneVoz();
-const abrirI = abrir; abrir = function (...a) { abrirI(...a); tradDom($('hoja')); if (ACCE.leer && snd) { const B = [...$('pb').querySelectorAll('button')].map(b => b.getAttribute('aria-label') || b.textContent).filter(Boolean); dice([$('pt').textContent, $('pc').innerText.replace(/\n+/g, '. '), B.length ? trad('Opciones') + ': ' + B.slice(0, 8).join(', ') : ''].filter(Boolean).join('. ').slice(0, 420), 1, 1); } };
+const hayVoz = () => usaSis(LENG[idi][1]) && tieneVoz() || idi == 'es' && ACCE.voz != 'celu' && !!ac; soloVoz = () => ACCE.habla == 'voz' && snd && hayVoz();
+let dichoD = { t: '', k: 0 }; const abrirI = abrir; abrir = function (...a) { abrirI(...a); tradDom($('hoja')); if (!ACCE.leer && snd && started && ACCE.habla != 'letras') { const c = String(a[1] || ''), m = !/<b>«/.test(c) && c.replace(/<[^>]+>/g, ' ').match(/«[^»]{2,}»/); if (m && (m[0] != dichoD.t || tick - dichoD.k > 500)) { dichoD = { t: m[0], k: tick }; dice(m[0], tonoDe({ n: String(a[0]) }), 1); } } if (ACCE.leer && snd) { const B = [...$('pb').querySelectorAll('button')].map(b => b.getAttribute('aria-label') || b.textContent).filter(Boolean); dice([$('pt').textContent, $('pc').innerText.replace(/\n+/g, '. '), B.length ? trad('Opciones') + ': ' + B.slice(0, 8).join(', ') : ''].filter(Boolean).join('. ').slice(0, 420), 1, 1); } };
 const toastI = toast; toast = function (t, c) { toastI(trad(t), c); if (ACCE.leer && !panelOpen) dice(t, 1); };
 function guardaI() { try { localStorage.setItem(KEY + '-idi', JSON.stringify({ idi, ...ACCE })); } catch (e) { } }
 /* Los nombres van en su propio idioma, así cada uno encuentra el suyo */
 const eligeI = () => abrir('Idioma', '', [...Object.entries(LENG).map(([k, [n]]) => [n, () => { ponIdioma(k); guardaI(); idiomas(); }, idi == k ? '✓' : '', idi == k ? 'elige' : '']), ['Volver', () => idiomas()]]);
 function idiomas(m) {
-  const v = () => { guardaI(); idiomas(); }, hay = tieneVoz(), vz = hay && vozPara(LENG[idi][1]);
+  const v = () => { guardaI(); idiomas(); }, vz = idi == 'es' && ACCE.voz != 'celu' || usaSis(LENG[idi][1]) && tieneVoz();
   abrir('Idioma, voz y letra', `<p>${m || 'Elegí cómo querés jugar.'}</p>${!snd ? '<p><small>El sonido está apagado. Prendelo en Pausa, Sonido y voces.</small></p>' : !vz ? '<p><small>Este celular no tiene una voz para este idioma. Vas a ver las letras.</small></p>' : ''}${idi == 'es' ? '' : '<p><small>Se traduce lo principal: botones, carta, saludos y avisos. Las historias largas siguen en español.</small></p>'}`, [
     ['Idioma', () => eligeI(), LENG[idi][0], 'gr'],
-    ['Los personajes hablan', () => { ACCE.habla = { ambos: 'letras', letras: 'voz', voz: 'ambos' }[ACCE.habla]; try { speechSynthesis.cancel(); } catch (e) { } v(); }, { ambos: 'Con voz y letras', letras: 'Solo con letras', voz: 'Solo con voz' }[ACCE.habla]],
+    ['Los personajes hablan', () => { ACCE.habla = { ambos: 'letras', letras: 'voz', voz: 'ambos' }[ACCE.habla]; callaS(); v(); }, { ambos: 'Con voz y letras', letras: 'Solo con letras', voz: 'Solo con voz' }[ACCE.habla]],
     ['Velocidad de la voz', () => { ACCE.vel = { 1: .75, .75: 1.25, 1.25: 1 }[ACCE.vel]; v(); }, { 1: 'Normal', .75: 'Lenta', 1.25: 'Rápida' }[ACCE.vel]],
     ['Leer los menús en voz alta', () => { ACCE.leer = !ACCE.leer; v(); }, ACCE.leer ? 'Sí' : 'No'], ['Tamaño de la letra', () => { ACCE.letra = (ACCE.letra + 1) % 3; ponLetra(); v(); }, ['Normal', 'Grande', 'Muy grande'][ACCE.letra]],
-    ['Probar la voz', () => dice('¡Hola! Así suena mi voz en Ciudad Cubo.', 1, 1)], ['Listo', () => started ? pausa() : cerrar()]]);
+    ['Voz', () => { ACCE.voz = { auto: 'juego', juego: 'celu', celu: 'auto' }[ACCE.voz]; sisMal = 0; callaS(); v(); dice('¡Hola! Así suena mi voz en Ciudad Cubo.', 1, 1); }, { auto: 'Automática', juego: 'La del juego', celu: 'La del celular' }[ACCE.voz]], ['Probar la voz', () => dice('¡Hola! Así suena mi voz en Ciudad Cubo.', 1, 1)], ['Listo', () => started ? pausa() : cerrar()]]);
 }
 /* Preguntas a los agentes en inglés o portugués: se agregan las palabras en español que ellos buscan. Las urgencias van primero. */
 const CLAVI = [[/hits? me|beats? me|hurts? me|me bate|me machuca|apanho|mi picchia|mi colpisce|mi fa del male|me frappe|me tape|me fait du mal|schl[aä]gt mich|tut mir weh/, 'me pega'], [/kill myself|want to die|suicid|quero morrer|me matar|voglio morire|uccidermi|veux mourir|me tuer|will sterben|mich umbringen|selbstmord/, 'suicidio'], [/bull(y|ied)|harass|ass[eé]dio|bullismo|harc[eè]l|mobbing/, 'bullying'], [/touch(es|ed)? me|abuse|mi tocca|abus[oi]|me touche|fasst mich an|missbrauch/, 'abuso'], [/threaten|amea[cç]a|mi minaccia|me menace|bedroht mich/, 'me amenaza'], [/can'?t breathe|not breathing|n[aã]o respira|n[aã]o consigo respirar|non respir|non riesc\w* a respirare|respire (pas|plus)|peux pas respirer|atmet nicht|nicht atmen|keine luft/, 'no respira'], [/faint|passed out|unconscious|desmai|inconscient|svenut|[eé]vanoui|ohnm[aä]chtig|bewusstlos/, 'desmayo'], [/poison|swallow|envenen|engoli|velen|ingoiat|empoisonn|aval[eé]|vergift|verschluckt/, 'envenenado'], [/seizure|convuls|krampfanfall/, 'convulsion'], [/chest pain|dor no peito|dolore al petto|douleur (à|a) la poitrine|mal (à|a) la poitrine|brustschmerz/, 'dolor en el pecho'], [/lots? of blood|bleeding a lot|muito sangue|molto sangue|beaucoup de sang|viel blut/, 'mucha sangre'],
   [/fever|febbre|fi[eè]vre|fieber|febre/, 'fiebre'], [/wound|scratch|ferida|arranh/, 'raspon'], [/medicine|pill|rem[eé]dio|medicina|m[eé]dicament|medikament|tablette/, 'remedio'], [/wash|lavar/, 'lavo manos'], [/sleep|dormir/, 'dormir'], [/plant|piant|pflanz/, 'planta'], [/water|[aá]gua|regar/, 'regar agua'], [/govern|mayor|prefeito|sindaco|gouvern|maire|regier|b[uü]rgermeister/, 'gobierna'], [/job|work|emprego|trabalho|lavoro|travail|arbeit/, 'trabajo'], [/taxi|bus|train|trem|[oô]nibus/, 'taxi tren colectivo'], [/pharmac|apotheke|farm[aá]cia/, 'farmacia'], [/hospital|ospedale|h[oô]pital|krankenhaus/, 'hospital'], [/police|polizia|polizei|pol[ií]cia/, 'policia'], [/time|horas/, 'hora'], [/weather|clima|tempo/, 'clima'], [/recycl|recicl|ricicl|recycel|m[uü]ll|trash|lixo/, 'reciclar basura'], [/study|estudar|school|escola/, 'estudiar escuela'], [/fire|inc[eê]ndio|incendi|feuer/, 'incendio'], [/library|biblioteca/, 'biblioteca'], [/bank|banco/, 'banco']];
 const respondeA0 = respondeA; respondeA = function (k, txt) { const q = String(txt).toLowerCase(); return respondeA0(k, idi == 'es' ? txt : CLAVI.filter(c => c[0].test(q)).map(c => c[1]).join(' ') + ' ' + txt); };
-try { const o = JSON.parse(localStorage.getItem(KEY + '-idi')); if (o) { ACCE.letra = [0, 1, 2].includes(o.letra) ? o.letra : 0; ACCE.habla = ['ambos', 'letras', 'voz'].includes(o.habla) ? o.habla : 'ambos'; ACCE.vel = [.75, 1, 1.25].includes(o.vel) ? o.vel : 1; ACCE.leer = o.leer === true; if (o.idi != 'es') idi = o.idi; } } catch (e) { }
+try { const o = JSON.parse(localStorage.getItem(KEY + '-idi')); if (o) { ACCE.letra = [0, 1, 2].includes(o.letra) ? o.letra : 0; ACCE.habla = ['ambos', 'letras', 'voz'].includes(o.habla) ? o.habla : 'ambos'; ACCE.vel = [.75, 1, 1.25].includes(o.vel) ? o.vel : 1; ACCE.leer = o.leer === true; ACCE.voz = ['auto', 'juego', 'celu'].includes(o.voz) ? o.voz : 'auto'; if (o.idi != 'es') idi = o.idi; } } catch (e) { }
 try { self.speechSynthesis?.getVoices(); } catch (e) { } ponLetra();
+/* iPhone y algunos Android solo dejan hablar si la primera frase nace de un toque */
+function despiertaV() { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { } }

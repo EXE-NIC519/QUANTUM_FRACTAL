@@ -8,7 +8,7 @@ function himno() { abrir('Himno Nacional Argentino', '<p>Letra de Vicente López
 async function cantaH(desde) {
   if (inv || !libre8() || him) return inv ? toast('Primero echemos a los extraterrestres.') : undefined; if (musH && !snd) return toast('El sonido está apagado. Prendelo en Pausa, Sonido y voces.'); initSound(); if (!ac) return toast('Este navegador no puede reproducir el himno.'); cerrar(); toast('Preparando la ceremonia…');
   let b; try { await ac.resume(); if (musH) { const t = atob(musH), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); b = await ac.decodeAudioData(u.buffer); } } catch (e) { return toast('No se pudo abrir la grabación del himno.', 'mal'); } if (him || inv || viaj8 || vuelo || cohete || musH && !snd) return;
-  drive = bike = vuela = false; if (panelOpen) cerrar(); teleport(66.5, 76.2, -1.571); camYaw = -1.571; try { speechSynthesis.cancel(); } catch (e) { }
+  drive = bike = vuela = false; if (panelOpen) cerrar(); teleport(66.5, 76.2, -1.571); camYaw = -1.571; callaS();
   const s = ac.createBufferSource(), g1 = ac.createGain(); if (b) s.buffer = b; g1.gain.value = .85; s.connect(g1).connect(ac.destination); him = { s, g: g1, desde, t0: ac.currentTime + .1, mus, x: p.x, y: p.y }; s.start(him.t0, b ? desde : 0); mus = false; izada = 0; botones(); refresh();
 }
 function finH(todo) { if (!him) return; const h = him; him = null; try { h.g.gain.setTargetAtTime(0, ac.currentTime, .15); h.s.stop(ac.currentTime + .8); } catch (e) { } mus = h.mus; izada = 1; camFija = null; $('letra').hidden = true; botones(); if (todo) { toast('¡Viva la Patria!', 'bien'); if (!himOk) { himOk = true; suma('re', 2); save(); } } }

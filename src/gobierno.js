@@ -60,7 +60,7 @@ function agente(k, r) {
   const A = AGEN[k]; abrir(A.n, `<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><i style="flex:none;width:44px;height:44px;border-radius:12px;border:3px solid var(--ink);background:${A.c};display:grid;place-items:center;color:#fff;font-style:normal">◕◕</i><span>${r || `Hola, ${escH(yo())}. ¿En qué te ayudo?`}</span></div><label for="preg8" style="display:block;margin:6px 0">Escribí tu pregunta</label><input id="preg8" maxlength="120" autocomplete="off" placeholder="Por ejemplo: ${A.t[0][0]}"><p><small>Agente simulado. Puede equivocarse. Lo que escribís no sale de tu celular.</small></p>`, [['Preguntar', () => contesta(k, $('preg8').value), '', 'gr'], ...A.t.map(t => [t[0], () => { vozA(t[2]); agente(k, t[2]); }]), ['Hablar con otro agente', () => agentes()], ['Cerrar', cerrar]]);
   $('preg8').onkeydown = e => { e.stopPropagation(); if (e.key == 'Enter') { e.preventDefault(); contesta(k, e.target.value); } };
 }
-const vozA = t => { try { speechSynthesis.cancel(); } catch (e) { } talk(t); };
+const vozA = t => { callaS(); talk(t); };
 function contesta(k, txt) { const q = respondeA(k, txt); beep(q.no ? 300 : 880, .15); if (q.g) return abrir('Esto es importante', `<p>${q.r}</p>`, [['Entendido', cerrar, '', 'gr']]); vozA(q.r); if (q.ir) return abrir(AGEN.mov.n, `<p>${q.r}</p>`, [['Guiarme', () => { cerrar(); gpsIr({ n: q.ir[0], x: q.ir[1], y: q.ir[2] }); }, '', 'gr'], ['Volver', () => agente(k)]]); agente(q.de, `${q.de != k ? `<small>Te pasé con quien más sabe de esto.</small><br>` : ''}${txt.trim() ? `<b>«${escH(txt.trim())}»</b><br>` : ''}${q.r}`); }
 function agentes() { abrir('Agentes de la ciudad', '<p><b>Ciudad Cubo, gobernada por sus vecinos con ayuda de las IA.</b></p><p>¿Con quién querés hablar?</p>', [...Object.entries(AGEN).map(([k, a]) => [a.n, () => agente(k), { sal: 'salud', pla: 'plantas', mov: 'viajes', amb: 'ambiente', seg: 'seguridad', edu: 'estudio', tra: 'trabajo', gob: 'gobierno' }[k]]), ['¿Cómo se gobierna?', reglasG, '', 'gr'], ['Cerrar', cerrar]]); }
 /* --- Consejo --- */
@@ -81,7 +81,7 @@ const interiorNuevo1 = interiorNuevo; interiorNuevo = function (s) {
   return interiorNuevo1(s);
 };
 const accionNueva12 = accionNueva; accionNueva = function () {
-  const libre = !him && !inv && !cri && !on && !drive && !sail && !viaj8 && !vuelo && !cohete && !bike && alt < .8; if (libre) { const a = (alr || brg || red8.c || fut.on) && accionNueva12(); if (a) return a; /* primero, la misión en curso */ const t = TOTS.find(t => Math.hypot(t[0] - p.x, t[1] - p.y) < 1.3); if (t) return ['Pantalla inteligente', () => agente(t[2])]; }
+  const libre = !him && !inv && !cri && !on && !drive && !sail && !viaj8 && !vuelo && !cohete && !bike && alt < .8; if (libre) { const a = (alr || brg || red8.c || fut.on || din) && accionNueva12(); if (a) return a; /* primero, la misión en curso */ const t = TOTS.find(t => Math.hypot(t[0] - p.x, t[1] - p.y) < 1.3); if (t) return ['Pantalla inteligente', () => agente(t[2])]; }
   if (libre && !cop && !lejos(p.x, p.y) && !sala(p.x, p.y)) { const e = edificio(); if (e?.s && e.t == 58 && !accionLaboral(58)) return ['Entrar al vivero', () => entrarA('vivero')]; } return accionNueva12();
 };
 const pasoNuevo11 = pasoNuevo; pasoNuevo = function () {
