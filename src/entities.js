@@ -2,19 +2,24 @@
 const CAP = 5200, matI = () => new THREE.MeshLambertMaterial();
 const INST = {};
 for (const [k, geo, mat, n] of [
-  ['box', new THREE.RoundedBoxGeometry(1, 1, 1, 1, .1), matI(), CAP], ['ball', new THREE.IcosahedronGeometry(.5, 2), matI(), 900],
+  ['box', new THREE.RoundedBoxGeometry(1, 1, 1, 1, .1), matI(), CAP], ['caja', new THREE.BoxGeometry(1, 1, 1), null, CAP], ['ball', new THREE.IcosahedronGeometry(.5, 2), matI(), 900],
   ['cyl', new THREE.CylinderGeometry(.5, .5, 1, 14), matI(), 700], ['luz', new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial(), 900]]) {
-  const m = new THREE.InstancedMesh(geo, mat, n); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.setColorAt(0, new THREE.Color()); m.frustumCulled = false; m.count = 0; m.castShadow = k != 'luz'; m.receiveShadow = k != 'luz'; scene.add(m); INST[k] = { m, n: 0, max: n };
+  const m = new THREE.InstancedMesh(geo, mat || INST.box.m.material, n); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.setColorAt(0, new THREE.Color()); m.frustumCulled = false; m.count = 0; m.castShadow = k != 'luz'; m.receiveShadow = k != 'luz'; scene.add(m); INST[k] = { m, n: 0, max: n };
 }
 const base = new THREE.Matrix4(), mA = new THREE.Matrix4(), mB = new THREE.Matrix4(), eu = new THREE.Euler(), qt = new THREE.Quaternion(), vp = new THREE.Vector3(), vs = new THREE.Vector3(), cT = new THREE.Color();
 const at = (x, y, z, a, s = 1, rz = 0, rx = 0) => base.compose(vp.set(x, y, z), qt.setFromEuler(eu.set(rx, -a, rz, 'YZX')), vs.set(s, s, s));
 /* pieza: posición local, tamaño, color, rotación (z = balanceo adelante/atrás) y desplazamiento desde la bisagra */
 function P(k, x, y, z, sx, sy, sz, c, rz = 0, hinge = 0, rx = 0, ry = 0) {
-  const I = INST[k]; if (I.n >= I.max) return;
+  let I = INST[k]; if (I.n >= I.max) return;
   mA.compose(vp.set(x, y, z), qt.setFromEuler(eu.set(rx, ry, rz)), vs.set(1, 1, 1)); if (hinge) mA.multiply(mB.makeTranslation(0, hinge, 0)); mA.multiply(mB.makeScale(sx, sy, sz)); mA.premultiply(base);
+  /* Lo que no entra en la pantalla no se dibuja y lo que se ve chiquito va con cajas simples: de 108 triángulos a 12 */
+  if (!mira.ok) { mira.ok = 1; camera.getWorldDirection(mira.d); const t = Math.tan(camera.fov * .00873) * Math.hypot(1, camera.aspect); mira.c = 1 / Math.hypot(1, t); mira.s = t * mira.c; mira.k = calidad == 'baja' ? .07 : .03; }
+  const e = mA.elements, q = camera.position, X = e[12] - q.x, Y = e[13] - q.y, Z = e[14] - q.z, d2 = X * X + Y * Y + Z * Z, t2 = Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]), f = X * mira.d.x + Y * mira.d.y + Z * mira.d.z;
+  if (Math.sqrt(Math.max(0, d2 - f * f)) * mira.c - f * mira.s > Math.sqrt(t2) * .87 + .4 && (!sombras || d2 > 196)) return;
+  if (k == 'box' && t2 < d2 * mira.k * mira.k) I = INST.caja;
   I.m.setMatrixAt(I.n, mA); I.m.setColorAt(I.n++, cT.set(c));
 }
-const flush = () => { for (const k in INST) { const I = INST[k]; I.m.count = I.n; I.n = 0; I.m.instanceMatrix.needsUpdate = true; I.m.instanceColor.needsUpdate = true; } };
+const mira = { d: new THREE.Vector3(), ok: 0 }, flush = () => { mira.ok = 0; for (const k in INST) { const I = INST[k]; I.m.count = I.n; I.n = 0; I.m.instanceMatrix.needsUpdate = true; I.m.instanceColor.needsUpdate = true; } };
 
 /* Posición suavizada: la lógica corre a 25 Hz y el dibujo a la velocidad de la pantalla */
 function vis(o, dt) {

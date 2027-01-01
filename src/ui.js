@@ -66,15 +66,15 @@ function lista(r) {
   abrir(r[0], '<p>TaxiCubo te lleva por $5.</p>', [...r[1].map(t => { const s = NEW.find(q => q[2] == t); return [s[5] || s[4], () => { if (coins < 5) return toast('No te alcanza para el taxi.'); coins -= 5; drive = bike = false; const f = front(s); teleport(f[0], f[1], 1.57); cerrar(); toast('Llegaste en TaxiCubo.'); }, '$5']; }), ['Volver', () => lista()]]);
 }
 /* Pausa y opciones */
-let calidad = 'auto'; const VERSION = 'Versión 16. Enero de 2027';
+let calidad = 'auto', ahorro = false; const VERSION = 'Versión 17. Enero de 2027';
 function pausa() {
-  paused = true; abrir('Pausa', `<p>${VERSION}</p>`, [['Seguir jugando', cerrar, '', 'gr'], ['Jugar en línea', () => { paused = false; enLinea(); }], ['Sonido y voces', () => { snd = !snd; prefs(); pausa(); }, snd ? 'Sí' : 'No'], ['Música', () => { mus = !mus; prefs(); pausa(); }, mus ? 'Sí' : 'No'], ['Gráficos', () => { calidad = { auto: 'alta', alta: 'baja', baja: 'auto' }[calidad]; grafica(); prefs(); pausa(); }, { auto: 'Automáticos', alta: 'Altos', baja: 'Livianos' }[calidad]],
+  paused = true; abrir('Pausa', `<p>${VERSION}</p>`, [['Seguir jugando', cerrar, '', 'gr'], ['Jugar en línea', () => { paused = false; enLinea(); }], ['Sonido y voces', () => { snd = !snd; prefs(); pausa(); }, snd ? 'Sí' : 'No'], ['Música', () => { mus = !mus; prefs(); pausa(); }, mus ? 'Sí' : 'No'], ['Gráficos', () => { if (ahorro) { ahorro = false; calidad = 'auto'; } else if (calidad == 'baja') ahorro = true; else calidad = calidad == 'auto' ? 'alta' : 'baja'; grafica(); prefs(); pausa(); }, ahorro ? 'Ultralivianos' : { auto: 'Automáticos', alta: 'Altos', baja: 'Livianos' }[calidad]],
   ['Empezar de cero', () => abrir('¿Empezar de cero?', '<p>Se borran la plata y las misiones guardadas.</p>', [['Sí, borrar todo', () => { reset(); save(); updateChunks(p.x, p.y, true); botones(); cerrar(); }], ['No, volver', pausa, '', 'gr']])]]);
 }
-const prefs = () => { try { localStorage.setItem(KEY + '-op', JSON.stringify({ snd, mus, calidad })); } catch (e) { } };
-try { const o = JSON.parse(localStorage.getItem(KEY + '-op')); if (o) { snd = o.snd !== false; mus = o.mus !== false; if (['alta', 'baja'].includes(o.calidad)) calidad = o.calidad; } } catch (e) { }
+const prefs = () => { try { localStorage.setItem(KEY + '-op', JSON.stringify({ snd, mus, calidad, ahorro })); } catch (e) { } };
+try { const o = JSON.parse(localStorage.getItem(KEY + '-op')); if (o) { snd = o.snd !== false; mus = o.mus !== false; if (['alta', 'baja'].includes(o.calidad)) calidad = o.calidad; ahorro = calidad == 'baja' && o.ahorro === true; } } catch (e) { }
 let ratio = 2, sombras = true;
-function grafica(q = calidad) { ratio = q == 'baja' ? 1 : 2; sombras = q != 'baja'; viewR = q == 'baja' ? 2 : 3; aplicar(); }
+function grafica(q = calidad) { ratio = ahorro ? .75 : q == 'baja' ? 1 : 2; sombras = q != 'baja'; viewR = q == 'baja' ? 2 : 3; aplicar(); }
 function aplicar() { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, ratio)); sun.castShadow = sombras; size(); }
 function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 72 : 60; camera.updateProjectionMatrix(); const c = $('buceo'), d = Math.min(2, devicePixelRatio || 1); c.width = w * d; c.height = h * d; }
 addEventListener('resize', size);

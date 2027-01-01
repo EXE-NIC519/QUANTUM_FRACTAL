@@ -17,7 +17,7 @@ require('./lib.cjs')({ width: 390, height: 780 }, 'baja', async p => {
   ok('el láser no toca a las personas', await E("{arma='pistola';teleport(85.5,90,0);for(let i=0;i<60;i++)step();const n=people.length;for(let i=0;i<200;i++){enfr=0;camYaw=i*.1;disparo();pasoLaz()}arma='';people.length==n}"));
   /* Rayos */
   ok('sin lluvia no hay rayos', await E("{rain=0;rayo=null;for(let i=0;i<600;i++)pasoRayos();!rayo}")); ok('con lluvia caen', await E("{rain=9999;let n=0;for(let i=0;i<3000;i++){pasoRayos();if(rayo?.t==1)n++}n>=8&&n<=30}"));
-  ok('el rayo alcanza a una persona y se recupera', await E("{const o=people.find(o=>!o.swim);o.ray=0;rayo={x:o.x,y:o.y,z:0,t:27,s:1};pasoRayos();const a=o.ray>0&&o.d==0;rain=0;for(let i=0;i<200;i++)pasoRayos();a&&!o.ray&&o.d!=0}"));
+  ok('el rayo alcanza a una persona y se recupera', await E("{const o=people.find(o=>!o.swim);o.ray=0;o.d=1;rayo={x:o.x,y:o.y,z:0,t:27,s:1};pasoRayos();const a=o.ray>0&&o.d==0;rain=0;for(let i=0;i<200;i++)pasoRayos();a&&!o.ray&&o.d==1}"));
   ok('te alcanza si te quedás', await E("{rayo={x:p.x,y:p.y,z:0,t:27,s:1};pasoRayos();chamu>0&&aspecto().skin==CHAM.skin}")); ok('se esquiva corriendo', await E("{chamu=0;rayo={x:p.x+1.6,y:p.y,z:0,t:27,s:1};pasoRayos();!chamu}")); ok('el auto protege', await E("{chamu=0;drive=true;rayo={x:p.x,y:p.y,z:0,t:27,s:1};pasoRayos();drive=false;!chamu}")); ok('adentro no caen', await E("{rain=9999;rayo=null;teleport(78,78,0);proxR=1;for(let i=0;i<600;i++)pasoRayos();rain=0;!rayo}"));
   console.log(mal ? mal + ' fallas' : 'todo bien'); if (mal) process.exitCode = 1;
 });
