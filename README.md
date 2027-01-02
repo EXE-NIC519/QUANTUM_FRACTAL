@@ -36,6 +36,10 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/gamer.js`: Pío Furia, Cubo Dash, Zona Final y Pupo (versiones propias, sin material de los originales)
 - `src/pio.js`: los 120 niveles de Pío Furia en 12 mundos. Salvo los 5 primeros, cada uno se arma a partir de una semilla elegida por prueba; `node test/pio.cjs` comprueba que no se caigan solos y que se puedan ganar
 - `src/locales.js`: interior propio de la pizzería y la heladería, almacén de Doña Tota, preparar pedidos, dar el vuelto y marcas en las puertas
+- `src/mundo9.js`: terrenos de la versión 24 (granja, central de fusión, salas interiores)
+- `src/ciencia.js`: doce experimentos con cuentas reales y la central de fusión (en la vida real todavía no alimenta ciudades)
+- `src/granja.js`, `src/tiendas.js`, `src/robots.js`: animales y cultivos; celulares y ropa; robots en las veredas y show de drones
+- `src/aventura.js`: experiencia, desafíos, cubos dorados, Cubo Veloz, Cubos que se suman y el robot impostor
 - `src/bloques.js`: construir y romper en 3D
 - `src/chistes.js`: comediantes, chistes y álbum de memes
 - `src/mundo5.js`: Villa Olímpica, terrenos nuevos y locales de oficios
