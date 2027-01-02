@@ -16,7 +16,7 @@ const salir = ['Salir', cerrar];
 
 /* Don Muzzarella */
 function encargo(tel, q = M[m % M.length]) { const l = limite(q); abrir(q.n, `<p>Don Muzzarella: «${q.d}»</p><div class="datos"><span>Premio $${premio()}</span><span>${l ? l + ' segundos' + (q.q > 1 ? ' por entrega' : '') : 'Sin límite de tiempo'}</span><span>Nivel ${nivel()}</span></div>`, [['Aceptar', () => { cerrar(); start(q); if (q.esp) toast('Seguí la luz de color. En el mapa podés pedir un taxi.'); }, '', 'gr'], ['Elegir otro encargo', () => abrir('Encargos del Don', '', [...M.map(o => [o.n, () => encargo(tel, o)]), ['Volver', () => encargo(tel, q)]])], ['Ahora no', cerrar]]); if (!tel) talk(q.d); }
-function panelWin(q, r) { abrir('¡Misión cumplida!', `<p>${q.n}: cobraste $${r}. Llevás ${hechas} ${hechas == 1 ? 'encargo hecho' : 'encargos hechos'}.</p>`, [['Otro encargo', () => encargo(1), '', 'gr'], ['Pasear por la ciudad', cerrar]]); }
+function panelWin(q, r, x = '') { abrir('¡Misión cumplida!', `<p>${q.n}: cobraste $${r}.${x ? ` <b>${x}</b>.` : ''} Llevás ${hechas} ${hechas == 1 ? 'encargo hecho' : 'encargos hechos'}.</p>`, [['Otro encargo', () => encargo(1), '', 'gr'], ['Pasear por la ciudad', cerrar]]); }
 
 /* Locales de comida */
 const FOOD = { 7: [['Muzza', '#fff3d0'], ['Fugazza', '#d9a0c0'], ['Napolitana', '#d8402a']], 8: [['Frutilla', '#f27ba5'], ['Menta', '#8fd9a8'], ['Chocolate', '#7a4a28']] };
@@ -67,7 +67,7 @@ function lista(r) {
   abrir(r[0], '<p>TaxiCubo te lleva por $5.</p>', [...r[1].map(t => { const s = NEW.find(q => q[2] == t); return [s[5] || s[4], () => { if (coins < 5) return toast('No te alcanza para el taxi.'); coins -= 5; drive = bike = false; const f = front(s); teleport(f[0], f[1], 1.57); cerrar(); toast('Llegaste en TaxiCubo.'); }, '$5']; }), ['Volver', () => lista()]]);
 }
 /* Pausa y opciones */
-let calidad = 'auto', ahorro = false; const VERSION = 'Versión 24. Enero de 2027';
+let calidad = 'auto', ahorro = false; const VERSION = 'Versión 25. Enero de 2027';
 function pausa() {
   paused = true; abrir('Pausa', `<p>${VERSION}</p>`, [['Seguir jugando', cerrar, '', 'gr'], ['Jugar en línea', () => { paused = false; enLinea(); }], ['Idioma, voz y letra', () => idiomas()], ['Sonido y voces', () => { snd = !snd; prefs(); pausa(); }, snd ? 'Sí' : 'No'], ['Música', () => { mus = !mus; prefs(); pausa(); }, mus ? 'Sí' : 'No'], ['Gráficos', () => { if (ahorro) { ahorro = false; calidad = 'auto'; } else if (calidad == 'baja') ahorro = true; else calidad = calidad == 'auto' ? 'alta' : 'baja'; grafica(); prefs(); pausa(); }, ahorro ? 'Ultralivianos' : { auto: 'Automáticos', alta: 'Altos', baja: 'Livianos' }[calidad]],
   ['Empezar de cero', () => abrir('¿Empezar de cero?', '<p>Se borran la plata y las misiones guardadas.</p>', [['Sí, borrar todo', () => { reset(); save(); updateChunks(p.x, p.y, true); botones(); cerrar(); }], ['No, volver', pausa, '', 'gr']])]]);
@@ -105,6 +105,7 @@ let bici = () => { if (panelOpen || drive || sail || dive || vuelo) return; bike
 /* HUD */
 const mini = $('mini').getContext('2d'), v3 = new THREE.Vector3();
 function refresh() {
+  hudN();
   set($('plata').querySelector('b'), String(coins)); set($('hora'), `${rain ? 'Lluvia' : phase()} ${hhmm()}`); const q = cur(), M1 = $('mision'), d = Math.hypot(T.x - p.x, T.y - p.y) * 3 | 0, gu = (!on || q.esp) && guia();
   if (viaj8 || crz) { const o = viaj8 || crz; set(M1.children[0], viaj8 ? o.nom : 'Crucero a ' + o.n); set(M1.children[1], `Faltan ${km8(o.L - o.s)} km.`); } else if (vuelo) { set(M1.children[0], vuelo.aros ? `Piloto · ${vuelo.aros.length} aros` : vuelo.tipo == 'llegada' ? 'Aterrizando' : 'Vuelo ' + (viaje?.dest.v || 'CB 2003')); set(M1.children[1], `Altura ${vuelo.z * 90 | 0} m · ${vuelo.v * 42 | 0} km/h`); } else if (voley) { set(M1.children[0], `Vóley: ${voley.yo} a ${voley.riv}`); set(M1.children[1], !voley.b || voley.b.quieta ? 'Prepará el saque.' : voley.b.lado ? 'La pelota va para el otro lado.' : voley.b.mio ? '¡Es tuya! Corré al círculo rosa.' : `La recibe ${voley.jug[0].n}.`); } else if (partido) { set(M1.children[0], `Vos ${partido.yo} - ${partido.riv} Rival`); set(M1.children[1], `Quedan ${partido.t} s. Tu equipo es el rosa.`); } else if (gu && gu[0]) { set(M1.children[0], gu[3] ? gu[3] : on ? q.n : viaje ? 'Viaje a ' + (viaje.dest?.n || 'otro país') : rut ? 'Gimnasio' : emp ? 'Buscando trabajo' : 'Juntada'); set(M1.children[1], `${gu[0]}. A ${d} m al ${hacia(p, T)}`); } else if (on) { set(M1.children[0], `${q.n} ${q.q > 1 ? `${n}/${q.q}` : ''}${q.t ? ` · ${time} s` : ''}`); set(M1.children[1], `${q.d} A ${d} m al ${hacia(p, T)}`); } else { set(M1.children[0], 'Buscá a Don Muzzarella'); set(M1.children[1], d > 40 ? `En tu casa, a ${d} m al ${hacia(p, T)}. También atiende por celular.` : 'Es el del traje negro, en tu casa.'); }
   M1.className = on && q.t && time < 10 ? 'prisa' : ''; $('busca').hidden = !cop; $('busca').querySelector('u').style.width = wanted / 10 + '%'; act = accion(); const A = $('accion'); A.hidden = !act; if (act) set(A, act[0]);
