@@ -23,7 +23,7 @@ const cur = () => on && mis || M[m % M.length], enAgua = () => sea(p.x, p.y) && 
 const LUG = { empleo: [88.5, 80.4], estudio: [42, 71.6], gol: [40.5, 114.2] };
 function guia() { if (enLuna(p.x, p.y)) return guiaLuna(); if (inc) return ['Apagá las llamas', inc.x, inc.y, 'Incendio']; if (rut && sala(p.x, p.y)) { const q = maq(rut.L[rut.i]); return ['Rutina: ' + q.n.toLowerCase(), q.x, q.y]; } const e = on && cur().esp; if (viaje && (!on || e == 'vuelo')) { if (viaje.paso < 7) return AIR[viaje.paso]; const d = viaje.dest; return album[d.k] && viaje.foto ? ['Volvé al aeropuerto cuando quieras', ...aeropM(d)] : ['Sacate una foto en ' + d.mon, d.cx - 3.9, d.cy]; } if (junta && !on && !emp) return ['Te esperan en: ' + junta.n.toLowerCase(), junta.x, junta.y]; if (emp && (!on || e == 'empleo')) return ['Presentate a la entrevista', ...front(NEW.find(s => s[2] == JOBS[emp].t))]; if (e) return e == 'vuelo' ? AIR[0] : [cur().n, ...LUG[e]]; return ['', beto.x, beto.y]; }
 function cumplir(esp) { if (on && cur().esp == esp) { const q = cur(), r = premio(), x = finMis(q); gain(r); m++; hechas++; idle(); save(); fanfare(); return `Misión del Don cumplida: «${q.n}», +$${r}${x ? ', ' + x : ''}.`; } save(); return ''; }
-const nivel = () => 1 + (m / M.length | 0), premio = () => 100 + (nivel() - 1) * 25, limite = q => q.t ? Math.max(q.t * .6, q.t * (1 - (nivel() - 1) * .08)) | 0 : 0;
+const nivel = () => nivA(), premio = () => Math.min(300, 100 + (nivel() - 1) * 12), limite = q => q.t ? Math.round(q.t * (1 - dif25() * .35)) : 0;
 const KEY = 'ciudad-cubo-2003';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ m, coins, fz, hair, beard, style, caso: caso == 3 ? 3 : 0, tm, hechas, v: 2, trab, tit, pas, vuelos, res, tinte, barbaE, album, apodo, amigos: guardaAmigos(), ...guardaVivir(), pj, val, medalla, dil: dilHechos, rec, barr, entr, lunas, ...guardaGamer(), ...guarda7(), ...guarda8() })); } catch (e) { } };
 const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && !s.v) s.m = (s.m / 7 | 0) * M.length + s.m % 7; return s; } catch (e) { return null; } };
@@ -64,7 +64,7 @@ const campo8 = () => enP(p.x, p.y) && !ciudadEn(p.x, p.y) || puente(p.x, p.y);
 function traffic() {
   /* Calles cortadas durante una invasión o con dinosaurios sueltos */
   if ((inv || din) && !lejos(p.x, p.y)) cars = [];
-  else if (cars.length < 14) { const o = car(); if (!noCars(o.x, o.y)) cars.push(o); }
+  else if (cars.length < topeA()) { const o = car(); if (!noCars(o.x, o.y)) cars.push(o); }
   cars.forEach((o, i) => {
     const again = () => { const c = car(); if (!noCars(c.x, c.y)) cars[i] = c; else { cars.splice(i, 1); } };
     if (Math.hypot(o.x - p.x, o.y - p.y) > 30) return again(); if (o.crash) { if (!--o.crash) again(); return; }
@@ -78,7 +78,7 @@ function traffic() {
     const X = o.m == 'x' ? q : o.x, Y = o.m == 'y' ? q : o.y; if (noCars(X + (o.m == 'x' ? s * .6 : 0), Y + (o.m == 'y' ? s * .6 : 0))) { if (dist(o, p) > 12) again(); else { o.d = -o.d; o[k] = lane(o[k], o.d, o.m); } } else o[o.m] = q;
   });
   while (pets.length < (campo8() ? 0 : 12)) { const q = person(); delete q.swim; q.pet = pick(['perro', 'perro', 'gato', 'conejo', 'pájaro']); q.c = pick(['#8a5a2b', '#33302e', '#e8e2d0', '#d9902f', '#8d8d8d']); pets.push(q); }
-  pets = pets.filter(o => !stroll(o)); tm = (tm + .0025) % 24; if (rain > 0) rain--; else if (Math.random() < .0002) rain = 900;
+  pets = pets.filter(o => !stroll(o)); tm = (tm + .0025 * (tm > 8 && tm < 18 ? 1 + dif25() * .8 : 1)) % 24; if (rain > 0) rain--; else if (Math.random() < .0002 * (1 + dif25() * 2.5)) rain = 900;
   if (robbed > 0) robbed--; else if (!drive && gang.some(o => !o.preso && dist(o, p) < 1.1) && alt < .6) { const q = Math.min(10 + (coins * .1 | 0), 60, coins); robbed = 250; if (q && !patr) { const c = gang.find(o => !o.preso && dist(o, p) < 1.1); robo = { sum: q, t: 1500, c: { x: c.x, y: c.y } }; } if (q) { coins -= q; toast(`${gang.find(o => !o.preso && dist(o, p) < 1.1)?.b || 'Los pandilleros'} te sacaron $${q}. ¡Llamá a la policía!`, 'mal'); beep(140, .4, 'square'); } }
 }
 const phase = () => tm >= 5 && tm < 8 ? 'Amanecer' : tm >= 8 && tm < 18 ? 'Día' : tm >= 18 && tm < 20.5 ? 'Atardecer' : 'Noche';
@@ -120,7 +120,7 @@ function step() {
   if (tick % 250 == 0 && started) save(); if (!started) return; if (!on || cur().esp) { const G = guia(); T.x = G[1]; T.y = G[2]; return; } const q = cur();
   if (q.run) { const dx = bot.x - T.x, dy = bot.y - T.y, d = Math.hypot(dx, dy); if (d < .1) { T.x = bot.x; T.y = bot.y; for (let k = 0; k < 12; k++) { const ax = pick(['x', 'y']), o = pick([6, -6]), b = { ...bot }; b[ax] += o; const mid = { ...bot }; mid[ax] += o / 2; if (b[ax] > 55 && b[ax] < 476 && ![b, mid].some(c => cell(c.x, c.y) || nearHome(c.x, c.y))) { bot = b; break; } } } else { T.x += dx / d * .075; T.y += dy / d * .075; } }
   if (q.t && tick % 25 == 0) { time--; if (time < 10) beep(660, .08, 'square'); if (time <= 0) { toast('Se te acabó el tiempo. Pedile otra oportunidad al Don.', 'mal'); idle(); return; } }
-  if (dist(T, p) < 1 && alt < 1.6) { if (++n >= q.q) { if (q.fin) { idle(); return q.fin(); } if (q.pago) { gain(q.pago); idle(); fanfare(); return abrir('Turno terminado', `<p>Repartiste todo. Cobraste $${q.pago}.</p>`, [['Seguir', cerrar, '', 'gr']]); } const r = premio(), x = finMis(q); gain(r); m++; hechas++; idle(); save(); fanfare(); panelWin(q, r, x); } else { beep(780, .12); beep(1040, .2, 'sine', .1); T = q.pts ? { x: q.pts[n][0], y: q.pts[n][1] } : spot(q.obj == 'aro' ? 2 : 4); bot = { x: T.x, y: T.y }; time = Math.max(time, 0) && q.obj == 'aro' ? Math.min(time + 12, 40) : limite(q); } }
+  if (dist(T, p) < 1 && alt < 1.6) { if (++n >= q.q) { if (q.fin) { idle(); return q.fin(); } if (q.pago) { gain(q.pago); idle(); fanfare(); return abrir('Turno terminado', `<p>Repartiste todo. Cobraste $${q.pago}.</p>`, [['Seguir', cerrar, '', 'gr']]); } const r = premio(), x = finMis(q); gain(r); m++; hechas++; idle(); save(); fanfare(); panelWin(q, r, x); } else { beep(780, .12); beep(1040, .2, 'sine', .1); T = q.pts ? { x: q.pts[n][0], y: q.pts[n][1] } : { ...(sigPed(q) || spot(q.obj == 'aro' ? 2 : 4)) }; bot = { x: T.x, y: T.y }; time = Math.max(time, 0) && q.obj == 'aro' ? Math.min(time + 12, 40) : tpoP(q); } }
 }
 /* Movimiento continuo del jugador */
 const mv = { x: 0, y: 0 };                         // joystick o teclado, -1..1
