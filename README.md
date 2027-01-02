@@ -57,7 +57,7 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/continente.js`: dibujo del continente y minimapa local
 - `src/mundo6.js`: locales de ciudad grande, terminal de trenes y casa por fuera
 - `src/viajes.js`: tren, CuboViaje (auto a pedido), crucero, embarcaciones, mapa grande y tránsito con conductores
-- `src/heroes.js`: Súper Cubos (poderes) y bandas nuevas
+- `src/heroes.js`: Héroes del barrio (Turbina, Don Puchero, Carayá y Ponchazo) y bandas nuevas
 - `src/cine.js`: ocho cortos animados propios, parodias originales
 - `src/urbe.js`: batidos, museo, electrodomésticos, shopping y demás locales
 - `src/invasion.js`: invasión extraterrestre, defensa con vecinos, aliados de Saturno, láseres y rayos de tormenta

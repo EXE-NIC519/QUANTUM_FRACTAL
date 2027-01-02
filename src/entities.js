@@ -33,7 +33,7 @@ const groundY = (x, y) => { if (sea(x, y)) return -.3; if (enP(x, y) && !ciudadE
 
 function person3(o, L, y, d) {
   /* L: {shirt, pants, hair, skin, k, long, style, hairLen, beard, hat, swim, chain, badge, tool, pose} */
-  if (L.casco) L = { ...L, style: 'rapado', hairLen: 0, long: L.swim ? L.long : 0 };
+  if (L.casco || L.olla || L.mono || L.boina) L = { ...L, style: 'rapado', hairLen: 0, long: L.swim ? L.long : 0 };
   const S = .7 * (L.k || 1), sp = o.sp2 || 0, w = Math.min(1, sp / 1.6), sw = Math.sin(o.ph || 0) * .75 * w, bob = Math.abs(Math.cos(o.ph || 0)) * .025 * w, skin = L.skin || '#d9a07a', pants = L.pants || '#2c3e66', shoe = L.shoe || '#1d1d24', F1 = L.f || 0, sent = L.pose == 'sentado', run = L.pose == 'cinta', vu = L.pose == 'vuela', vv = vu ? Math.min(1, sp / 5) : 0, sit = L.pose == 'bici', ped = L.quieto ? 0 : .45, swims = L.pose == 'nada' || L.pose == 'vuela';
   at(o.vx ?? o.x, y + bob, o.vy ?? o.y, L.a ?? o.va, S, vu ? -.12 - vv * 1.22 : swims ? -1.15 : sit ? -.12 : L.pose == 'abdominal' ? 1.45 - F1 * .75 : 0);
   const legC = L.swim ? skin : pants, lA = sit ? .9 + Math.sin(o.ph * 1.2) * ped : sent || L.pose == 'abdominal' ? (sent ? 1.45 : .9) : run ? Math.sin(performance.now() * .012) * .8 : L.pose == 'baile' ? Math.max(0, Math.sin(F1)) * .7 : vu ? -.12 : swims ? Math.sin(tick * .5) * .4 : sw, lB = sit ? .9 - Math.sin(o.ph * 1.2) * ped : sent || L.pose == 'abdominal' ? lA : run ? -lA : L.pose == 'baile' ? Math.max(0, -Math.sin(F1)) * .7 : vu ? .3 - vv * .35 : swims ? -lA : -sw;
@@ -46,7 +46,7 @@ function person3(o, L, y, d) {
   P('box', 0, .81, 0, .09, .1, .1, skin); if (L.vestido || L.pollera) { const c = L.vestido ? L.shirt : L.falda || '#46527a'; P('box', 0, .46, 0, .24, .12, .36, c); P('box', 0, .36, 0, .29, .12, .41, c); }
   if (L.jet) { P('box', -.17, .64, 0, .16, .4, .3, '#dfe6ec'); P('box', .1, .66, 0, .04, .1, .16, '#2f66d0'); } if (L.mochila) { P('box', -.15, .62, 0, .13, .3, .26, '#e11d74'); P('box', -.22, .57, 0, .04, .14, .18, '#a3134f'); } if (L.franja) { P('box', 0, .56, 0, .19, .04, .33, L.franja); for (const z of [-.08, .08]) P('box', 0, .2, z, .138, .035, .138, L.franja); } if (L.muscu) for (const z of [-.13, .13]) P('box', 0, .775, z, .185, .04, .07, skin);
   P('box', .01, .95, 0, .24, .25, .25, skin); if (L.navi) { P('box', -.01, 1.12, 0, .31, .08, .32, '#fff'); P('box', -.03, 1.22, 0, .24, .16, .24, '#d62828'); P('box', -.09, 1.33, 0, .16, .12, .15, '#d62828', .5); P('ball', -.19, 1.35, 0, .1, .1, .1, '#fff'); }
-  ropa24(L, skin); const H = L.hair || '#2b1b14', e = L.hairLen ?? .3;
+  ropa24(L, skin); if (L.vent || L.olla || L.mono || L.poncho) trajeH(L); const H = L.hair || '#2b1b14', e = L.hairLen ?? .3;
   if (L.pose == 'pesas') { const Y = .76 - Math.cos(br) * .38, X1 = Math.sin(br) * .38; P('box', X1, Y, 0, .05, .05, 1, '#cfd6dc'); for (const z of [-.48, -.38, .38, .48]) P('cyl', X1, Y, z, .28, .07, .28, '#e11d74', 0, 0, 1.571); }
   if (PELO[L.style]) PELO[L.style](H);
   else if (L.style == 'rulos') for (let k = 0; k < 11; k++) { const a = k * 2.4, q = k / 11; P('ball', -.02 + Math.cos(a) * .11 * (1.2 - q * .5), 1.06 + q * .07 + e * .04, Math.sin(a) * .12, .13, .13, .13, H); P('ball', -.1, .95 + (k % 3) * .05, -.12 + k * .024, .1, .1, .1, H); }
@@ -64,7 +64,7 @@ function person3(o, L, y, d) {
     if (L.suit) { P('box', .088, .67, 0, .012, .22, .1, '#fff'); P('box', .094, .65, 0, .012, .2, .035, '#c01f2f'); }
     if (L.badge && !L.chain) P('box', .092, .69, -.08, .012, .06, .05, '#ffd23f');
   }
-  if (L.pose == 'vuela' || L.capa) { const f = Math.sin(tick * .5) * .1; P('box', -.13, .8, 0, .03, .3, .32, '#e11d74', -.12 - f, -.15); P('box', -.17, .54, 0, .03, .34, .4, '#c41463', -.25 - f * 2, -.13); }
+  if ((L.pose == 'vuela' || L.capa) && !L.vent && !L.poncho && !L.mono) { const f = Math.sin(tick * .5) * .1; P('box', -.13, .8, 0, .03, .3, .32, '#e11d74', -.12 - f, -.15); P('box', -.17, .54, 0, .03, .34, .4, '#c41463', -.25 - f * 2, -.13); }
   if (L.moust) P('box', .137, .91, 0, .02, .03, .13, H);
 }
 function bike3(o, y) {
@@ -113,7 +113,7 @@ function train3(o, i) {
 
 /* --- Dibujo de todo lo que se mueve --- */
 const beamM = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 9, 20, 1, true).translate(0, 4.5, 0), new THREE.MeshBasicMaterial({ transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false, alphaMap: (() => { const c = mk(4, 64), q = c.getContext('2d'), k = q.createLinearGradient(0, 0, 0, 64); k.addColorStop(0, '#000'); k.addColorStop(1, '#fff'); q.fillStyle = k; q.fillRect(0, 0, 4, 64); return new THREE.CanvasTexture(c); })() })); scene.add(beamM);
-const titoLook = () => { const L = aspecto(); return { ...L, navi: navi && gorroN && !L.casco && bike != 'moto' && bike != 'cuatri' && !uniT, falda: pj.pantalon, hair: tinte == 'arco' ? `hsl(${tick * 3 % 360},85%,55%)` : tinte, gorro: junta?.fiesta && Math.hypot(junta.x - P0.vx, junta.y - P0.vy) < 5, casco: L.casco || bike == 'moto' || bike == 'cuatri', quieto: bike != 'bici' }; };
+const titoLook = () => { const L = aspecto(); return { ...L, navi: navi && gorroN && !L.casco && !L.olla && !L.boina && !L.mono && bike != 'moto' && bike != 'cuatri' && !uniT, falda: pj.pantalon, hair: tinte == 'arco' ? `hsl(${tick * 3 % 360},85%,55%)` : tinte, gorro: junta?.fiesta && Math.hypot(junta.x - P0.vx, junta.y - P0.vy) < 5, casco: L.casco || bike == 'moto' || bike == 'cuatri', quieto: bike != 'bici' }; };
 function drawActors(dt, first) {
   const px = P0.vx, py = P0.vy, dd = o => Math.hypot(o.x - camera.position.x, o.y - camera.position.z), R = 30;
   const who = (o, L) => { const d = dd(o); if (d > R) return; vis(o, dt); if (o.sp2 < .15 && Math.hypot(o.x - p.x, o.y - p.y) < 2.2) o.va += angDiff(Math.atan2(p.y - o.y, p.x - o.x), o.va) * Math.min(1, dt * 5); person3(o, L, groundY(o.vx, o.vy), d); };

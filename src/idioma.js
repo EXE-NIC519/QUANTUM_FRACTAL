@@ -1,7 +1,9 @@
 /* ===== IDIOMA, VOZ Y LETRA =====
    Idiomas: español, inglés, portugués, italiano, francés y alemán. Se traduce lo que está en DIC; lo demás queda en español. En español no cuesta nada.
    Formato de DIC: español|inglés|portugués|italiano|francés|alemán. # es un número y @ un texto cualquiera, que también se traduce si se puede. */
-const DIC = `Ver cómo se ilumina la ciudad|Watch the city light up|Ver a cidade se iluminar|Guarda la città illuminarsi|Voir la ville s'illuminer|Die Stadt leuchten sehen
+const DIC = `Héroes del barrio|Neighborhood heroes|Heróis do bairro|Eroi del quartiere|Héros du quartier|Helden des Viertels
+Lunita y el colectivo encantado|Lunita and the enchanted bus|Lunita e o ônibus encantado|Lunita e l'autobus incantato|Lunita et le bus enchanté|Lunita und der verzauberte Bus
+Ver cómo se ilumina la ciudad|Watch the city light up|Ver a cidade se iluminar|Guarda la città illuminarsi|Voir la ville s'illuminer|Die Stadt leuchten sehen
 Lanzar|Launch|Lançar|Lancia|Lancer|Starten
 Diseñá tu cohete|Design your rocket|Projete seu foguete|Progetta il tuo razzo|Conçois ta fusée|Entwirf deine Rakete
 Es un perro|It's a dog|É um cachorro|È un cane|C'est un chien|Ein Hund
