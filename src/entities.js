@@ -46,7 +46,7 @@ function person3(o, L, y, d) {
   P('box', 0, .81, 0, .09, .1, .1, skin); if (L.vestido || L.pollera) { const c = L.vestido ? L.shirt : L.falda || '#46527a'; P('box', 0, .46, 0, .24, .12, .36, c); P('box', 0, .36, 0, .29, .12, .41, c); }
   if (L.jet) { P('box', -.17, .64, 0, .16, .4, .3, '#dfe6ec'); P('box', .1, .66, 0, .04, .1, .16, '#2f66d0'); } if (L.mochila) { P('box', -.15, .62, 0, .13, .3, .26, '#e11d74'); P('box', -.22, .57, 0, .04, .14, .18, '#a3134f'); } if (L.franja) { P('box', 0, .56, 0, .19, .04, .33, L.franja); for (const z of [-.08, .08]) P('box', 0, .2, z, .138, .035, .138, L.franja); } if (L.muscu) for (const z of [-.13, .13]) P('box', 0, .775, z, .185, .04, .07, skin);
   P('box', .01, .95, 0, .24, .25, .25, skin); if (L.navi) { P('box', -.01, 1.12, 0, .31, .08, .32, '#fff'); P('box', -.03, 1.22, 0, .24, .16, .24, '#d62828'); P('box', -.09, 1.33, 0, .16, .12, .15, '#d62828', .5); P('ball', -.19, 1.35, 0, .1, .1, .1, '#fff'); }
-  const H = L.hair || '#2b1b14', e = L.hairLen ?? .3;
+  ropa24(L, skin); const H = L.hair || '#2b1b14', e = L.hairLen ?? .3;
   if (L.pose == 'pesas') { const Y = .76 - Math.cos(br) * .38, X1 = Math.sin(br) * .38; P('box', X1, Y, 0, .05, .05, 1, '#cfd6dc'); for (const z of [-.48, -.38, .38, .48]) P('cyl', X1, Y, z, .28, .07, .28, '#e11d74', 0, 0, 1.571); }
   if (PELO[L.style]) PELO[L.style](H);
   else if (L.style == 'rulos') for (let k = 0; k < 11; k++) { const a = k * 2.4, q = k / 11; P('ball', -.02 + Math.cos(a) * .11 * (1.2 - q * .5), 1.06 + q * .07 + e * .04, Math.sin(a) * .12, .13, .13, .13, H); P('ball', -.1, .95 + (k % 3) * .05, -.12 + k * .024, .1, .1, .1, H); }

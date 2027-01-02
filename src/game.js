@@ -58,7 +58,7 @@ function life() {
 function police() { const x0 = snapRoad(p.x), y0 = snapRoad(p.y), x1 = x0 + (x0 < 240 ? 12 : -12); cop = { x: x1, y: y0, tx: x1, ty: y0 }; wanted = 1000; siren(); }
 const lane = (v, d, mm) => snapRoad(v) + (mm == 'x' ? .45 : -.45) * Math.sign(d);
 function car() { const mm = pick(['x', 'y']), k = mm == 'x' ? 'y' : 'x', o = { m: mm, tp: pick(TIPV), d: pick([-.12, .12]), sp: .1, crash: 0, c: pick(['#d62828', '#2f66d0', '#f2b134', '#eeeeee', '#33363d', '#2e8b57', '#e2856a', '#8fc3dc']) }; o[k] = lane(Math.max(56, p[k] + Math.random() * 36 - 18), o.d, mm); o[mm] = Math.max(56, p[mm] + pick([-1, 1]) * (14 + Math.random() * 12)); o.va = mm == 'x' ? (o.d > 0 ? 0 : Math.PI) : (o.d > 0 ? 1.57 : -1.57); return o; }
-const noCars = (x, y) => cell(x, y) || sea(x, y) || plazaM(x, y) || (enP(x, y) || puente(x, y) ? !vial(x, y) : lejos(x, y) && !distrito(x / 6 | 0, y / 6 | 0)) || nearHome(x, y) || plaza(x, y) || y < 54.4 || x < 54.4 || Math.abs(x - 97.5) < 1.2 && y < 87;
+const noCars = (x, y) => cell(x, y) || enZ24(x, y) || sea(x, y) || plazaM(x, y) || (enP(x, y) || puente(x, y) ? !vial(x, y) : lejos(x, y) && !distrito(x / 6 | 0, y / 6 | 0)) || nearHome(x, y) || plaza(x, y) || y < 54.4 || x < 54.4 || Math.abs(x - 97.5) < 1.2 && y < 87;
 const largoV = o => o.tp == 'colectivo' || o.tp == 'camion' ? .6 : 0;
 const campo8 = () => enP(p.x, p.y) && !ciudadEn(p.x, p.y) || puente(p.x, p.y);
 function traffic() {
@@ -110,7 +110,7 @@ function talkMayor() {
   else if (caso == 3) toast('Alcalde Claude: «Gracias por ayudar, Tito».');
   else { caso = 1; proofs = [[56.5, 79.5], [95.5, 73.5], [79.5, 55.5]].map(([x, y]) => ({ x, y })); toast('Alcalde Claude: «El Concejal Billetera desvía plata. Juntá 3 carpetas amarillas con Pepito Farol».'); }
 }
-const gain = q => { coins += q; beep(880, .1); beep(1320, .22, 'sine', .08); };
+const gain = q => { ev24('plata', q); coins += q; beep(880, .1); beep(1320, .22, 'sine', .08); };
 function teleport(x, y, a = p.a) { if (!lejos(x, y) && viaje?.paso == 7 && !vuelo) { viaje = null; barreras(0); } miga.length = 0; sayT = 0; say = ''; pose = ''; camFija = null; if (cohete) finCohete(); alt = vz = 0; vuela = false; voley = null; velo = 0; if (partido) partido = null; if (enBote()) bike = false; verC = null; p = { x, y, a }; Object.assign(P0, { x, y, vx: x, vy: y, va: a }); camYaw = a; people = []; cars = []; pets = []; updateChunks(x, y, true); botones(); }
 
 /* Paso fijo de 40 ms, igual que el original */

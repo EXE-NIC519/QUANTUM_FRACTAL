@@ -1,6 +1,8 @@
 /* ===== ZONAS NUEVAS: aeropuerto, universidad y estadios (al oeste de la ciudad) =====
    Celdas: 40 pared de terminal, 41 mostrador, 42 universidad, 43 tribuna, 44 barrera, 45 torre de control */
 const enR = (a, b, x0, y0, x1, y1) => a >= x0 && a < x1 && b >= y0 && b < y1;
+/* Manzanas ocupadas por la granja, la central de fusión y las salas interiores (versión 24) */
+const Z24 = [[108, 162, 138, 186], [108, 186, 126, 198], [54, 180, 84, 204]], enZ24 = (a, b) => b >= 162 && b < 204 && a >= 54 && a < 138 && Z24.some(r => enR(a, b, ...r));
 const pinta = (x0, y0, x1, y1, v) => { for (let b = y0; b < y1; b++) for (let a = x0; a < x1; a++) g[b][a] = v; };
 const EST = [{ n: 'EL LADRILLO', x0: 28, y0: 112, c: '#d8402a', c2: '#fff3da' }, { n: 'LA MUZZA', x0: 28, y0: 136, c: '#2f66d0', c2: '#ffd23f' }].map(e => ({ ...e, x1: e.x0 + 24, y1: e.y0 + 18, cx: e.x0 + 12, cy: e.y0 + 9, b: { x: e.x0 + 12, y: e.y0 + 9, wx: 0, wy: 0 } }));
 pinta(4, 63, 28, 156, 0); pinta(27, 63, 54, 156, 0);
@@ -42,7 +44,8 @@ function suelo(a, b) {
   if (enVilla(a, b)) return ['pared', b >= 70 && b < 75 && a >= 6 && a < 29 ? b % 2 ? '#c4553a' : '#b54a32' : (a + b) % 2 ? '#d9cfb8' : '#cfc4aa']; if (enR(a, b, 45, 9, 53, 35)) return ['pared', (a + b) % 2 ? '#74bd52' : '#6cb24a']; if (enR(a, b, 14, 356, 26, 368)) return ['pared', (a + b) % 2 ? '#a3a6ac' : '#999ca3'];
   if (enGamer(a, b)) return enTB(a, b) ? ['pared', (a + b) % 2 ? '#74bd52' : '#6cb24a'] : b > 25 ? ['pared', (a + b) % 2 ? '#dcd3ee' : '#cdc1e6'] : undefined;
   if (enMarte(a, b)) return ['pared', enR(a, b, 14, 434, 26, 446) ? (a + b) % 2 ? '#c98a62' : '#c08058' : ['#b5603a', '#ad5934', '#bb6840'][(a * 7 + b * 3) % 3]]; if (enLuna(a, b)) return ['pared', '#8f9298']; if (enR(a, b, 14, 41, 43, 61)) return ['pared', a < 32 && b > 41 ? '#9a9ca0' : '#b4b0a6'];
-  if (b >= 158 && a < 54 || enR(a, b, 8, 143, 22, 153)) { const s = sala(a, b); return s && ['pared', s.piso[(a + b) % 2]]; }
+  if (b >= 158 && a < 54) { const s = sala(a, b); return s && ['pared', s.piso[(a + b) % 2]]; }
+  if (enZ24(a, b)) { const s = sala(a, b); if (s) return ['pared', s.piso[(a + b) % 2]]; if (enR(a, b, ...Z24[1])) return ['pared', (a + b) % 2 ? '#b9bec6' : '#aeb4bd']; if (!enR(a, b, ...Z24[0])) return ['pared', pasto((a + b) % 2 ? '#69a850' : '#6aa84f')]; const u = a - Z24[0][0], v = b - Z24[0][1]; return ['pared', u > 13 && u < 16 || v > 11 && v < 13 || v > 5 && v < 8 && u < 16 ? (a + b) % 2 ? '#c9a777' : '#c2a06f' : u > 15 && v > 12 && v < 18 ? '#8a6038' : pasto((a + b) % 2 ? '#69a850' : '#6aa84f')]; }
   if (enR(a, b, 10, 80, 16, 152)) return ['pared', '#4a4b52']; if (enR(a, b, 16, 84, 32, 104) || enR(a, b, 21, 104, 26, 146) || enR(a, b, 16, 141, 26, 146)) return ['pared', '#a5a39c'];
   if (enR(a, b, 32, 90, 52, 104)) return ['pared', (a + b) % 2 ? '#e6e2da' : '#d5d0c6']; if (enR(a, b, 52, 95, 54, 100) || enR(a, b, 50, 72, 54, 75)) return ['pared', '#8d8a85'];
   if (enR(a, b, 36, 66, 48, 70) || enR(a, b, 40, 70, 44, 81) || enR(a, b, 34, 72, 50, 75)) return ['pared', '#d8c7a8'];

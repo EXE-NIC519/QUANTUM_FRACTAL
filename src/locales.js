@@ -1,21 +1,21 @@
 /* ===== VERSIÓN 23: pizzería, heladería y almacén con su propio interior =====
    La pizzería y la heladería usan el salón de comidas, pero se visten distinto al entrar. El almacén tiene su sala. */
-Object.assign(ENTRA, { almacen: [15, 151, 'Doña Tota atiende en el mostrador. Mirá las estanterías.'] });
+Object.assign(ENTRA, { almacen: [63, 190, 'Doña Tota atiende en el mostrador. Mirá las estanterías.'] });
 Object.assign(PROP, {
   almac(G, x, z) {
     G.box(x - 4, 0, z - .5, x + 4, .46, z + .5, '#8a5a2e', TILE.madera); G.box(x - 4.05, .46, z - .54, x + 4.05, .52, z + .54, '#e9dcc0');
-    for (let n = 0; n < 4; n++) { G.box(x - 4.6, .42 + n * .4, 144.02, x + 5.8, .46 + n * .4, 144.34, '#7a4a28'); for (let k = 0; k < 24; k++) { const h = .15 + (k * 5 + n * 3) % 4 * .04; G.cbox(x - 4.4 + k * .43, .46 + n * .4, 144.18, .26, h, .2, ['#d62828', '#ffd23f', '#2e7d32', '#3f7fd9', '#f4f4ee', '#e8892a', '#8a4a22'][(k * 3 + n * 5) % 7]); } }
+    for (let n = 0; n < 4; n++) { G.box(x - 4.6, .42 + n * .4, 183.02, x + 5.8, .46 + n * .4, 183.34, '#7a4a28'); for (let k = 0; k < 24; k++) { const h = .15 + (k * 5 + n * 3) % 4 * .04; G.cbox(x - 4.4 + k * .43, .46 + n * .4, 183.18, .26, h, .2, ['#d62828', '#ffd23f', '#2e7d32', '#3f7fd9', '#f4f4ee', '#e8892a', '#8a4a22'][(k * 3 + n * 5) % 7]); } }
     /* Balanza, caja registradora, campana con facturas y frascos de caramelos */
     G.cbox(x - 2.2, .52, z, .4, .12, .34, '#d9d4c4'); G.cbox(x - 2.2, .64, z - .1, .06, .3, .06, '#8b949c'); G.cbox(x - 2.2, .9, z - .1, .34, .24, .06, '#ffffff'); G.cbox(x - 2.2, .66, z + .06, .36, .03, .26, '#b8c4cc'); G.cbox(x + 2.6, .52, z, .46, .28, .36, '#33363d'); G.cbox(x + 2.6, .8, z - .1, .3, .14, .08, '#9fe0b0');
     G.cbox(x - .7, .52, z + .15, .8, .04, .4, '#ffffff'); for (let k = 0; k < 4; k++) G.mesh(ico, x - .98 + k * .19, .6, z + .15, .1, .06, .09, '#c9782a'); for (let k = 0; k < 4; k++) { G.cbox(x + .5 + k * .34, .52, z + .2, .22, .28, .22, ['#ff8fb5', '#ffd23f', '#7ad0ff', '#8fd97a'][k]); G.cbox(x + .5 + k * .34, .8, z + .2, .24, .04, .24, '#a8433a'); }
     /* Heladera de fiambres, bolsas de papa, cajones de verdura y estantería de la izquierda */
-    G.box(20, 0, 146, 20.98, .5, 150, '#e8ecef'); G.box(20, .5, 146, 20.98, .56, 150, '#74acdf'); for (let k = 0; k < 6; k++) G.cbox(20.45, .56, 146.4 + k * .64, .5, .18, .4, ['#c8445a', '#ffe08a', '#e88a9a', '#fff3c4', '#a8323a', '#ffd06a'][k]); G.box(20.6, 1.1, 146, 20.98, 1.16, 150, '#cfe3ee');
-    G.box(9.02, 0, 144.02, 9.9, 1.9, 144.9, '#dfe6ee'); G.wall(2, 9.91, 144.1, 144.85, .1, 1.8, TILE.liso, '#9fd0ea'); for (let k = 0; k < 3; k++) { const Z = 147 + k * 1.1; G.box(9.05, 0, Z - .45, 9.95, .3, Z + .45, '#c98a4a', TILE.madera); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) G.mesh(ico, 9.25 + a * .25, .36, Z - .26 + b * .26, .14, .13, .14, ['#d8402a', '#ff9f1a', '#6ab04a'][k]); }
-    for (let k = 0; k < 2; k++) { G.cbox(9.5, 0, 150.5 + k * .8, .5, .6, .5, '#d8c090'); G.cbox(9.5, .6, 150.5 + k * .8, .3, .1, .3, '#b89a60'); } for (let k = 0; k < 5; k++) { G.cbox(x - 3 + k * 1.1, 1.72, 145.5, .02, .3, .02, '#6b4528'); G.cbox(x - 3 + k * 1.1, 1.3, 145.5, .15, .44, .15, k % 2 ? '#a8323a' : '#c86a3a'); }
+    G.box(68, 0, 185, 68.98, .5, 189, '#e8ecef'); G.box(68, .5, 185, 68.98, .56, 189, '#74acdf'); for (let k = 0; k < 6; k++) G.cbox(68.45, .56, 185.4 + k * .64, .5, .18, .4, ['#c8445a', '#ffe08a', '#e88a9a', '#fff3c4', '#a8323a', '#ffd06a'][k]); G.box(68.6, 1.1, 185, 68.98, 1.16, 189, '#cfe3ee');
+    G.box(57.02, 0, 183.02, 57.9, 1.9, 183.9, '#dfe6ee'); G.wall(2, 57.91, 183.1, 183.85, .1, 1.8, TILE.liso, '#9fd0ea'); for (let k = 0; k < 3; k++) { const Z = 186 + k * 1.1; G.box(57.05, 0, Z - .45, 57.95, .3, Z + .45, '#c98a4a', TILE.madera); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) G.mesh(ico, 57.25 + a * .25, .36, Z - .26 + b * .26, .14, .13, .14, ['#d8402a', '#ff9f1a', '#6ab04a'][k]); }
+    for (let k = 0; k < 2; k++) { G.cbox(57.5, 0, 189.5 + k * .8, .5, .6, .5, '#d8c090'); G.cbox(57.5, .6, 189.5 + k * .8, .3, .1, .3, '#b89a60'); } for (let k = 0; k < 5; k++) { G.cbox(x - 3 + k * 1.1, 1.72, 184.5, .02, .3, .02, '#6b4528'); G.cbox(x - 3 + k * 1.1, 1.3, 184.5, .15, .44, .15, k % 2 ? '#a8323a' : '#c86a3a'); }
   }
 });
 /* --- Almacén --- */
-const TOTA = { n: 'Doña Tota', x: 15, y: 145.3, a: 1.57 }, CHAT = ['¡Hola, tesoro! ¿Qué andás necesitando?', 'El pan salió del horno recién.', '¿Te corto cien gramos de queso?', 'Llevate una bolsa de tela, así cuidamos el barrio.', 'Saludos a tu familia, ¿eh?', 'Acá nos conocemos todos desde hace años.'];
+const TOTA = { n: 'Doña Tota', x: 63, y: 184.3, a: 1.57 }, CHAT = ['¡Hola, tesoro! ¿Qué andás necesitando?', 'El pan salió del horno recién.', '¿Te corto cien gramos de queso?', 'Llevate una bolsa de tela, así cuidamos el barrio.', 'Saludos a tu familia, ¿eh?', 'Acá nos conocemos todos desde hace años.'];
 const entraAlm = () => entrarA('almacen');
 function almacen(m) {
   abrir('Almacén de Doña Tota', `<p>${m || '«¡Hola, tesoro! ¿Qué andás necesitando?»'} Tenés $${coins}.</p>`, [...[2, 12, 10, 6, 7, 5, 4, 3, 11].map(i => { const c = COM[i]; return [c.n, () => { if (coins < c.$$) return almacen('«No te alcanza, pero si atendés un rato te ganás unos pesos.»'); coins -= c.$$; moch[i] = (moch[i] | 0) + 1; beep(760, .1); beep(980, .1, 'sine', .08); save(); almacen(`Va a tu mochila: ${c.n.toLowerCase()}.`); }, '$' + c.$$]; }), ['Atender el mostrador', () => vuelto(), 'hasta $50', 'gr'], ['Abrir la mochila', () => mochila()], ['Seguir mirando', cerrar]]);
@@ -42,7 +42,7 @@ const SAL23 = { 7: ['¡Bienvenido a la pizzería! Sentí ese olorcito a horno.',
 function saluda23(t) { setTimeout(() => { if (sala(p.x, p.y)?.k == 'resto' && resto == t && sayT <= 0) speak(MOZO, pick(SAL23[t]), 90); }, 900); }
 /* --- Botones claros y puertas marcadas --- */
 const interior23 = interiorNuevo; interiorNuevo = function (s) {
-  const c = (x, y, r) => Math.hypot(x - p.x, y - p.y) < r; if (s.k == 'almacen') return c(15, 147.6, 1.3) || c(13, 147.6, 1.2) || c(17, 147.6, 1.2) ? ['Comprar', () => almacen()] : ['Salir a la calle', () => { const q = volverA || [78.5, 72.5]; teleport(q[0], q[1], -1.57); }];
+  const c = (x, y, r) => Math.hypot(x - p.x, y - p.y) < r; if (s.k == 'almacen') return c(63, 186.6, 1.3) || c(61, 186.6, 1.2) || c(65, 186.6, 1.2) ? ['Comprar', () => almacen()] : ['Salir a la calle', () => { const q = volverA || [78.5, 72.5]; teleport(q[0], q[1], -1.57); }];
   if (s.k == 'resto' && ARM[resto] && !serv && c(45.9, 199.4, 1.3)) return [ARM[resto].b, () => arma23(resto)]; return interior23(s);
 };
 const ENT23 = { 7: 'Entrar a la pizzería', 8: 'Entrar a la heladería' }, accion23 = accion; accion = function () { const a = accion23(); if (!a || a[0] != 'Entrar') return a; const e = edificio(); return e && ENT23[e.t] ? [ENT23[e.t], a[1]] : a; };

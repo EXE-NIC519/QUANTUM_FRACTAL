@@ -10,7 +10,7 @@ function estaciones() {
 }
 /* --- Nieve sobre todo lo que mira para arriba --- */
 const nieveU = { value: 0 }, nieveMat = (m, f) => { m.onBeforeCompile = s => { s.uniforms.nieve = nieveU; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vNw;varying vec3 vPw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvNw=normal;vPw=position;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float nieve;varying vec3 vNw;varying vec3 vPw;float hn(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}').replace('#include <color_fragment>', `#include <color_fragment>
-  if(nieve>.001){float s=nieve*smoothstep(.3,.8,vNw.y)*(1.-(1.-step(vPw.x,150.)*step(vPw.z,210.))*(1.-max(step(480.,vPw.x),step(480.,vPw.z))))*(1.-step(vPw.z,480.)*step(vPw.x,54.)*step(156.,vPw.z));
+  if(nieve>.001){float s=nieve*smoothstep(.3,.8,vNw.y)*(1.-(1.-step(vPw.x,150.)*step(vPw.z,210.))*(1.-max(step(480.,vPw.x),step(480.,vPw.z))))*(1.-step(vPw.z,480.)*step(vPw.x,54.)*step(156.,vPw.z))*(1.-step(54.,vPw.x)*step(vPw.x,84.)*step(180.,vPw.z)*step(vPw.z,204.)*step(vPw.y,2.2));
   if(vPw.y<1.25&&vPw.x>74.&&vPw.z>74.&&vPw.z<82.&&(vPw.x<82.||vPw.x<85.&&vPw.z<79.))s=0.;if(vPw.y<2.55&&vPw.x>32.&&vPw.x<52.&&vPw.z>90.&&vPw.z<104.)s=0.;
   if(vPw.y<.2&&vPw.x>54.&&vPw.z<54.)s*=.55;s*=${f}*(.82+.18*hn(floor(vPw.xz*3.)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.96,1.),clamp(s,0.,1.));}`); }; m.needsUpdate = true; };
 nieveMat(matCity, '1.'); nieveMat(matRoad, '.6');

@@ -1,7 +1,45 @@
 /* ===== IDIOMA, VOZ Y LETRA =====
    Idiomas: español, inglés, portugués, italiano, francés y alemán. Se traduce lo que está en DIC; lo demás queda en español. En español no cuesta nada.
    Formato de DIC: español|inglés|portugués|italiano|francés|alemán. # es un número y @ un texto cualquiera, que también se traduce si se puede. */
-const DIC = `Entrar a la pizzería|Enter the pizzeria|Entrar na pizzaria|Entra in pizzeria|Entrer dans la pizzeria|In die Pizzeria gehen
+const DIC = `Nivel y desafíos|Level and challenges|Nível e desafios|Livello e sfide|Niveau et défis|Level und Aufgaben
+Ciencia y Tecnología|Science and Technology|Ciência e Tecnologia|Scienza e tecnologia|Sciences et technologie|Wissenschaft und Technik
+Lugares nuevos|New places|Lugares novos|Posti nuovi|Nouveaux lieux|Neue Orte
+Central de fusión|Fusion power plant|Usina de fusão|Centrale a fusione|Centrale à fusion|Fusionskraftwerk
+Granja|Farm|Fazenda|Fattoria|Ferme|Bauernhof
+La granja|The farm|A fazenda|La fattoria|La ferme|Der Bauernhof
+Tienda de celulares|Phone shop|Loja de celulares|Negozio di cellulari|Boutique de téléphones|Handyladen
+Ropa deportiva|Sportswear|Roupa esportiva|Abbigliamento sportivo|Vêtements de sport|Sportkleidung
+Ropa elegante|Formal wear|Roupa elegante|Abiti eleganti|Vêtements élégants|Festkleidung
+Show de drones|Drone show|Show de drones|Spettacolo di droni|Spectacle de drones|Drohnenshow
+Cubo Veloz|Fast Cube|Cubo Veloz|Cubo Veloce|Cube Rapide|Flitzewürfel
+Cubos que se suman|Cubes that add up|Cubos que se somam|Cubi che si sommano|Cubes qui s'additionnent|Würfel addieren
+El robot impostor|The impostor robot|O robô impostor|Il robot impostore|Le robot imposteur|Der Hochstapler-Roboter
+Buscar cubos dorados|Find golden cubes|Procurar cubos dourados|Cerca i cubi dorati|Chercher les cubes dorés|Goldene Würfel suchen
+Cubos dorados|Golden cubes|Cubos dourados|Cubi dorati|Cubes dorés|Goldene Würfel
+Sembrar|Plant|Plantar|Semina|Semer|Säen
+Vender todo|Sell everything|Vender tudo|Vendi tutto|Tout vendre|Alles verkaufen
+Hablar con Don Braulio|Talk to Don Braulio|Falar com Don Braulio|Parla con Don Braulio|Parler à Don Braulio|Mit Don Braulio reden
+Hablar con @|Talk to @|Falar com @|Parla con @|Parler à @|Mit @ reden
+Vaca|Cow|Vaca|Mucca|Vache|Kuh
+Oveja|Sheep|Ovelha|Pecora|Mouton|Schaf
+Gallina|Hen|Galinha|Gallina|Poule|Huhn
+Chancho|Pig|Porco|Maiale|Cochon|Schwein
+Cabra|Goat|Cabra|Capra|Chèvre|Ziege
+Acariciar|Pet|Fazer carinho|Accarezza|Caresser|Streicheln
+Ordeñar|Milk|Ordenhar|Mungi|Traire|Melken
+Juntar los huevos|Collect the eggs|Juntar os ovos|Raccogli le uova|Ramasser les œufs|Eier einsammeln
+Encender el reactor|Start the reactor|Ligar o reator|Accendi il reattore|Allumer le réacteur|Reaktor starten
+¿Cómo funciona?|How does it work?|Como funciona?|Come funziona?|Comment ça marche ?|Wie funktioniert das?
+Comprobar|Check|Verificar|Controlla|Vérifier|Prüfen
+Otro experimento|Another experiment|Outro experimento|Un altro esperimento|Une autre expérience|Noch ein Experiment
+¡Experimento logrado!|Experiment complete!|Experimento concluído!|Esperimento riuscito!|Expérience réussie !|Experiment geschafft!
+Contame un chiste|Tell me a joke|Me conta uma piada|Raccontami una barzelletta|Raconte-moi une blague|Erzähl mir einen Witz
+¿Sabés bailar?|Can you dance?|Você sabe dançar?|Sai ballare?|Tu sais danser ?|Kannst du tanzen?
+Con el GPS|With the GPS|Com o GPS|Con il GPS|Avec le GPS|Mit dem GPS
+En taxi|By taxi|De táxi|In taxi|En taxi|Mit dem Taxi
+Otro caso|Another case|Outro caso|Un altro caso|Une autre enquête|Neuer Fall
+Entrar a Ciencia y Tecnología|Enter Science and Technology|Entrar em Ciência e Tecnologia|Entra in Scienza e tecnologia|Entrer aux Sciences et technologie|Wissenschaft und Technik betreten
+Entrar a la pizzería|Enter the pizzeria|Entrar na pizzaria|Entra in pizzeria|Entrer dans la pizzeria|In die Pizzeria gehen
 Entrar a la heladería|Enter the ice cream shop|Entrar na sorveteria|Entra in gelateria|Entrer chez le glacier|In die Eisdiele gehen
 Entrar al almacén|Enter the corner store|Entrar na mercearia|Entra nella bottega|Entrer dans l'épicerie|In den Laden gehen
 Almacén de Doña Tota|Doña Tota's store|Mercearia da Doña Tota|Bottega di Doña Tota|Épicerie de Doña Tota|Laden von Doña Tota
