@@ -1,7 +1,7 @@
 /* Bucle principal */
 let last = 0, acc = 0, hudT = 0, slow = 0, frames = 0, fps0 = 0;
 function frame(now) {
-  requestAnimationFrame(frame); if (ahorro && now - last < 30) return; /* ultraliviano: 30 cuadros por segundo para no calentar el celular */ const dt = Math.min(.1, (now - last) / 1000 || .016), t = now / 1000; last = now;
+  requestAnimationFrame(frame); if (ahorro && now - last < 30) return; /* ultraliviano: 30 cuadros por segundo para no calentar el celular */ const dt = Math.min(.1, (now - last) / 1000 || .016), t = now / 1000; last = now; if (nav) return naveF(dt, now);
   if (!panelOpen && !dive) { acc += dt; while (acc >= .04) { step(); acc -= .04; } if (started) movePlayer(dt); } else acc = 0;
   hudT += dt; if (started && hudT > .1) { hudT = 0; refresh(); audioTick(); pasoRed(); barraB(); } if (dive) { buceo(dt, t); return; }
   const first = camara(dt, t), dentro = started && !vuelo && !!bajoTecho(); updateChunks(camera.position.x, camera.position.z); daylight(tm, rain > 0, panelOpen ? .001 : dt, started ? p.x : camera.position.x + 6, started ? p.y : camera.position.z, dentro);

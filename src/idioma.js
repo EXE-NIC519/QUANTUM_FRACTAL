@@ -1,7 +1,30 @@
 /* ===== IDIOMA, VOZ Y LETRA =====
    Idiomas: español, inglés, portugués, italiano, francés y alemán. Se traduce lo que está en DIC; lo demás queda en español. En español no cuesta nada.
    Formato de DIC: español|inglés|portugués|italiano|francés|alemán. # es un número y @ un texto cualquiera, que también se traduce si se puede. */
-const DIC = `Héroes del barrio|Neighborhood heroes|Heróis do bairro|Eroi del quartiere|Héros du quartier|Helden des Viertels
+const DIC = `Destino|Destination|Destino|Destinazione|Destination|Ziel
+Frenar|Slow down|Frear|Frena|Freiner|Bremsen
+Acelerar|Speed up|Acelerar|Accelera|Accélérer|Gas geben
+Elegí un destino|Choose a destination|Escolha um destino|Scegli una destinazione|Choisis une destination|Wähle ein Ziel
+Volver al puente|Back to the bridge|Voltar à ponte|Torna al ponte|Retour à la passerelle|Zurück zur Brücke
+Bajar a la ciudad|Go down to the city|Descer à cidade|Scendi in città|Descendre en ville|Zur Stadt hinunter
+Pilotear la nave|Fly the ship|Pilotar a nave|Pilota la nave|Piloter le vaisseau|Schiff steuern
+Subir a la nave|Board the ship|Subir na nave|Sali sulla nave|Monter à bord|An Bord gehen
+Aceptar la misión|Accept the mission|Aceitar a missão|Accetta la missione|Accepter la mission|Mission annehmen
+Nave nodriza|Mothership|Nave-mãe|Nave madre|Vaisseau-mère|Mutterschiff
+El heladero y la paloma|The ice cream man and the pigeon|O sorveteiro e a pomba|Il gelataio e il piccione|Le glacier et le pigeon|Der Eismann und die Taube
+El calamar cartero|The mailman squid|A lula carteira|Il calamaro postino|Le calamar facteur|Der Tintenfisch-Postbote
+El pueblo sin lunes|The town without Mondays|A cidade sem segunda-feira|Il paese senza lunedì|Le village sans lundi|Das Dorf ohne Montag
+El ombú que caminaba|The walking ombú tree|O umbuzeiro que andava|L'ombú che camminava|L'ombú qui marchait|Der wandernde Ombú
+Mate en la Luna|Mate on the Moon|Mate na Lua|Mate sulla Luna|Un maté sur la Lune|Mate auf dem Mond
+Escarcha quiere ir a la playa|Frosty wants to go to the beach|Geadinha quer ir à praia|Brina vuole andare al mare|Givre veut aller à la plage|Reif will an den Strand
+El barquito de papel|The little paper boat|O barquinho de papel|La barchetta di carta|Le petit bateau en papier|Das Papierschiffchen
+Probar el disparo|Test the shot|Testar o disparo|Prova lo sparo|Tester le tir|Schuss testen
+Descansar|Rest|Descansar|Riposo|Repos|Ausruhen
+Chispazo|Zap|Choquinho|Scossa|Décharge|Stromschlag
+Dron guardián|Guardian drone|Drone guardião|Drone guardiano|Drone gardien|Wächterdrohne
+Buscar en YouTube|Search YouTube|Buscar no YouTube|Cerca su YouTube|Chercher sur YouTube|Auf YouTube suchen
+Ver videos en YouTube|Watch videos on YouTube|Ver vídeos no YouTube|Guarda video su YouTube|Voir des vidéos sur YouTube|Videos auf YouTube ansehen
+Héroes del barrio|Neighborhood heroes|Heróis do bairro|Eroi del quartiere|Héros du quartier|Helden des Viertels
 Lunita y el colectivo encantado|Lunita and the enchanted bus|Lunita e o ônibus encantado|Lunita e l'autobus incantato|Lunita et le bus enchanté|Lunita und der verzauberte Bus
 Ver cómo se ilumina la ciudad|Watch the city light up|Ver a cidade se iluminar|Guarda la città illuminarsi|Voir la ville s'illuminer|Die Stadt leuchten sehen
 Lanzar|Launch|Lançar|Lancia|Lancer|Starten

@@ -12,3 +12,6 @@ const EST24 = [...Array(14)].map((_, i) => i < 12 ? { i, x: 59 + i % 6 * 4, y: i
 const [GX, GY] = Z24[0]; pinta(GX + 2, GY + 2, GX + 7, GY + 6, 46); pinta(GX + 8, GY + 3, GX + 9, GY + 4, 46); deco('granero', GX + 4.5, GY + 4); deco('silo', GX + 8.5, GY + 3.5); deco('tractor', GX + 10.6, GY + 4.4); deco('molino', GX + 14, GY + 1.6); deco('campo24', GX, GY);
 /* Central de fusión */
 const FUS = { x: Z24[1][0] + 9, y: Z24[1][1] + 6 }; pinta(FUS.x - 4, FUS.y - 3, FUS.x + 4, FUS.y + 3, 46); pinta(FUS.x - 7, FUS.y - 3, FUS.x - 5, FUS.y - 1, 46); pinta(FUS.x - 7, FUS.y + 1, FUS.x - 5, FUS.y + 3, 46); deco('fusion24', FUS.x, FUS.y);
+/* Puente de mando de la nave nodriza (versión 28) */
+{ const s = { k: 'puente', r: [43, 175, 53, 182], h: 2.6, pared: '#2b3358', zoc: '#5af0c8', piso: ['#3a4268', '#333a5c'] }; SALAS.push(s); const [x0, y0, x1, y1] = s.r; pinta(x0, y0, x1, y1, 47); pinta(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0); TECHO.push({ r: s.r, h: s.h }); }
+const CONN = [['Motores', 45.5, 178.5, '#ff8c1a'], ['Escudo', 50.5, 178.5, '#5ad0ff'], ['Timón', 48, 176.9, '#e11d74']]; pinta(44, 178, 46, 179, 48); pinta(50, 178, 52, 179, 48); pinta(47, 176, 49, 177, 48); deco('puenteN', 48, 178);

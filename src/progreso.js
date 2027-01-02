@@ -2,7 +2,7 @@
    La experiencia se guarda en «ave» y el resto en «pro». Las partidas de antes conservan todo lo que ya usaban. */
 let pro = { libre: 0, z: 0, b: {}, log: {}, c: {}, v: {} };
 /* --- 1. Niveles: qué se abre en cada uno --- */
-const DESB = { 2: [['moto', 'Moto'], ['mecanico', 'Oficio: Operario']], 3: [['cuatri', 'Cuatriciclo'], ['maestro', 'Oficio: Maestro'], ['dron', 'Dron compañero']], 4: [['lancha', 'Lancha'], ['medico', 'Oficio: Médico']], 5: [['ingeniero', 'Oficio: Ingeniero'], ['yate', 'Yate']], 6: [['piloto', 'Oficio: Piloto'], ['estela', 'Estela de luz']], 7: [['tabla', 'Aerotabla']], 10: [['aura', 'Aura dorada']] };
+const DESB = { 2: [['moto', 'Moto'], ['mecanico', 'Oficio: Operario']], 3: [['cuatri', 'Cuatriciclo'], ['maestro', 'Oficio: Maestro'], ['dron', 'Dron guardián']], 4: [['lancha', 'Lancha'], ['medico', 'Oficio: Médico']], 5: [['ingeniero', 'Oficio: Ingeniero'], ['yate', 'Yate']], 6: [['piloto', 'Oficio: Piloto'], ['estela', 'Estela de luz']], 7: [['tabla', 'Aerotabla']], 10: [['aura', 'Aura dorada']] };
 const nivD = k => +Object.keys(DESB).find(n => DESB[n].some(q => q[0] == k)) || 1, falta = k => nivA() < nivD(k) && !(pro.libre && k != 'tabla');
 const avisaF = k => { beep(200, .2); toast(`Se abre en el nivel ${nivD(k)}. Vas por el ${nivA()}. Las misiones son lo que más experiencia da.`); };
 VEH.tabla = { n: 'Aerotabla', v: 8.8 }; ALTV.tabla = .34; VEHS.push('tabla');

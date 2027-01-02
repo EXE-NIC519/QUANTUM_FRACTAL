@@ -4,7 +4,7 @@ let ave = { xp: 0, d: 0, L: [], h: [], r: 0, u: 0, cub: {}, run: 0, fc: 0 };
 /* [clave, texto, cantidad] */
 const DES24 = [['exp', 'Completá un experimento', 1], ['cosecha', 'Cosechá una parcela de la granja', 1], ['animal', 'Atendé a 3 animales de la granja', 3], ['robot', 'Charlá 2 veces con robots', 2], ['cubo', 'Encontrá un cubo dorado', 1], ['corre', 'Hacé 300 puntos en Cubo Veloz', 1], ['junta', 'Armá un cubo de 128 en Cubos que se suman', 1], ['impo', 'Descubrí al robot impostor', 1], ['plata', 'Ganá $40', 40], ['pasos', 'Caminá 250 metros', 250], ['drones', 'Lanzá un show de drones', 1], ['fusion', 'Encendé el plasma de la central', 1], ['mision', 'Terminá 2 misiones del Don', 2], ['tres', 'Sacá 3 estrellas en una misión', 1]];
 const nivA = (x = ave.xp) => Math.floor((Math.sqrt(1 + x / 12.5) + 1) / 2), xpDe = n => 50 * n * (n - 1), TITA = ['Visitante', 'Vecino del barrio', 'Explorador', 'Aventurero', 'Inventor', 'Campeón', 'Leyenda', 'Mito de Ciudad Cubo'], titA = () => TITA[Math.min(TITA.length - 1, (nivA() - 1) / 2 | 0)];
-const PREA = { 3: 'un dron que te acompaña', 6: 'estela de luz al correr', 10: 'aura dorada' };
+const PREA = { 3: 'un dron que te cuida', 6: 'estela de luz al correr', 10: 'aura dorada' };
 function xp24(n) { const a = nivA(); ave.xp = Math.min(1e6, ave.xp + n); const b = nivA(); if (b > a) { coins += b * 10; setTimeout(() => subeN(b), 700); } }
 /* Desafío del día: sale de la fecha del celular, así que es el mismo para todos y cambia a medianoche. Además, dos mini retos */
 const hoy24 = (d = new Date()) => d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(), numD = k => Math.round(Date.UTC(k / 1e4 | 0, (k / 100 | 0) % 100 - 1, k % 100) / 864e5), PREM = 100;

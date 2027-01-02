@@ -39,6 +39,8 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/mundo9.js`: terrenos de la versión 24 (granja, central de fusión, salas interiores)
 - `src/ciencia.js`: doce experimentos con cuentas reales y la central de fusión (en la vida real todavía no alimenta ciudades)
 - `src/lab26.js`: red neuronal que aprende con ejemplos del jugador, diseño de cohetes por etapas y ola de luz de la central
+- `src/nave.js`: misión de la nave nodriza y vuelo 3D por el sistema solar
+- `src/guardian.js`: dron que te cuida y videos en la compu del ciber
 - `src/granja.js`, `src/tiendas.js`, `src/robots.js`: animales y cultivos; celulares y ropa; robots en las veredas y show de drones
 - `src/aventura.js`: experiencia, desafíos, cubos dorados, Cubo Veloz, Cubos que se suman y el robot impostor
 - `src/progreso.js`: niveles y desbloqueos, tres estrellas por misión, dificultad gradual, zonas con jefe, logros y vitrina (`node test/progreso.cjs`)
