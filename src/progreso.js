@@ -9,7 +9,9 @@ VEH.tabla = { n: 'Aerotabla', v: 8.8 }; ALTV.tabla = .34; VEHS.push('tabla');
 DIBV.tabla = (o, y) => { const s = performance.now() * .001, h = y + .2 + Math.sin(s * 4) * .03; at(o.vx, h, o.vy, o.va, 1, Math.sin(s * 3) * .03); P('box', 0, 0, 0, 1.15, .07, .36, '#2b1b3d'); P('box', .6, .05, 0, .2, .06, .3, '#e11d74', .5); P('box', 0, .045, 0, .9, .02, .2, '#ffd23f'); for (const x of [-.4, .4]) P('luz', x, -.07, 0, .26, .06, .26, '#7df0ff'); P('luz', -.64, 0, 0, .1, .05, .24, '#ff8fe0'); };
 /* Festejo: cartel con papelitos. No frena el juego ni tapa los botones */
 let festT = 0;
+/* Si hay una ventana abierta, espera a que se cierre para no taparla */
 function festejo(t, L = []) {
+  if (panelOpen) return void setTimeout(() => festejo(t, L), 400);
   const f = $('fiesta'), papel1 = reduce ? '' : [...Array(26)].map((_, i) => `<i style="left:${i * 37 % 100}%;background:${['#e11d74', '#ffd23f', '#2fb3c8', '#54b56b', '#ff8c1a'][i % 5]};animation-delay:${i % 7 * .09}s"></i>`).join('');
   f.innerHTML = '<h2></h2>' + L.map(() => '<p></p>').join('') + papel1; set(f.querySelector('h2'), t); [...f.querySelectorAll('p')].forEach((e, i) => set(e, L[i])); f.hidden = false; clearTimeout(festT); festT = setTimeout(() => f.hidden = true, 2600 + L.length * 600); [523, 659, 784, 1046, 1318].forEach((h, k) => beep(h, .16, 'triangle', k * .09, .07));
 }
@@ -23,7 +25,20 @@ function verNiv() {
   const n = nivA(); abrir('Tu camino', `<p>Estás en el nivel <b>${n}</b>. Te faltan <b>${Math.ceil(xpDe(n + 1) - ave.xp)}</b> puntos de experiencia (XP) para el ${n + 1}.</p>${Object.entries(DESB).map(([k, L]) => `<p class="des">${n >= k ? '✓' : '○'} <b>Nivel ${k}:</b> ${L.map(q => q[1]).join(', ')}</p>`).join('')}`, [['Nivel y desafíos', () => avent(), '', 'gr'], ['Cerrar', cerrar]]);
 }
 /* Cada misión terminada pasa por acá, antes de pagar */
-function finMis(q) { const i = M.indexOf(q); if (i < 0) return ''; const xp = 60; xp24(xp); return `+${xp} XP`; }
+function finMis(q) {
+  const i = M.indexOf(q); if (i < 0) return ''; const s = Math.round(mi25.t / 25), L = [1, s <= META[i] ? 1 : 0, mi25.mal ? 0 : 1], n = L[0] + L[1] + L[2], a = pro.b[i], xp = 40 + n * 20; pro.b[i] = { e: Math.max(n, a?.e | 0), s: a ? Math.min(s, a.s) : s }; xp24(xp);
+  ult25 = { i, s, L, n, rec: a && s < a.s, mal: mi25.mal }; return `+${xp} XP`;
+}
+/* --- 2. Tres estrellas: terminarla, hacerlo en menos del tiempo indicado, y sin chocar ni ser buscado --- */
+const META = [80, 30, 65, 45, 55, 60, 95, 300, 120, 120, 200]; let mi25 = { t: 0, mal: '' }, ult25 = null;
+const estR = n => '★'.repeat(n) + '☆'.repeat(3 - n), nEst = () => Object.values(pro.b).reduce((a, o) => a + o.e, 0), choque25 = () => { if (on) mi25.mal ||= 'chocaste'; }, tpoM = s => s < 60 ? s + ' s' : `${s / 60 | 0} min ${s % 60} s`;
+const start25 = start; start = function (...a) { start25(...a); mi25 = { t: 0, mal: cop ? 'te buscaba la policía' : '' }; };
+function pasoMis() { if (!on || M.indexOf(mis) < 0) return; mi25.t++; if (cop) mi25.mal ||= 'te buscó la policía'; }
+const resul25 = () => { const u = ult25; if (!u) return ''; return `<div class="estre" role="img" aria-label="${u.n} de 3 estrellas">${[1, 2, 3].map(k => `<b class="${k <= u.n ? 'si' : ''}">★</b>`).join('')}</div><p class="des">✓ Misión terminada</p><p class="des">${u.L[1] ? '✓' : '○'} ${tpoM(u.s)}, el tiempo indicado es ${tpoM(META[u.i])}${u.rec ? '. ¡Tu mejor tiempo!' : ''}</p><p class="des">${u.L[2] ? '✓ Sin choques ni policía' : `○ Esta vez ${u.mal}`}</p>`; };
+function menuMis() {
+  abrir('Mis misiones', `<p>Juntaste <b>${nEst()}</b> de ${M.length * 3} estrellas.</p>`, [...M.map((q, i) => [q.n, () => fichaM(i), pro.b[i] ? estR(pro.b[i].e) : '☆☆☆']), ['Cerrar', cerrar]]);
+}
+function fichaM(i) { const q = M[i], b = pro.b[i]; abrir(q.n, `<p>${q.d}</p><p class="des">★ Terminarla</p><p class="des">★ En menos de ${tpoM(META[i])}</p><p class="des">★ Sin chocar ni ser buscado por la policía</p>${b ? `<p><b>Tu mejor resultado: ${estR(b.e)} en ${tpoM(b.s)}</b></p>` : '<p>Todavía no la hiciste.</p>'}`, [['Jugarla', () => on ? toast('Terminá primero lo que estás haciendo.') : encargo(1, q), '', 'gr'], ['Volver', () => menuMis()]]); }
 const guarda22 = () => ({ pro });
-function carga22(s) { const o = v => v && typeof v == 'object' ? v : {}, q = o(s?.pro); pro = { libre: s && !s.pro || q.libre ? 1 : 0, z: 0, b: {}, log: {}, c: {} }; xpV = ''; }
+function carga22(s) { const o = v => v && typeof v == 'object' ? v : {}, q = o(s?.pro); pro = { libre: s && !s.pro || q.libre ? 1 : 0, z: 0, b: {}, log: {}, c: {} }; xpV = ''; ult25 = null; M.forEach((_, i) => { const r = o(o(q.b)[i]), e = clamp(r.e | 0, 0, 3); if (e) pro.b[i] = { e, s: clamp(r.s | 0, 0, 9999) }; }); }
 $('niv').onclick = () => avent();

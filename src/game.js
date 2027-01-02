@@ -135,12 +135,12 @@ function movePlayer(dt) {
   if (drive) {
     const gas = -mv.y; my.v += (gas > .1 ? 4.6 * gas : gas < -.1 ? (my.v > 0 ? 9 : 3) * gas : 0) * dt; my.v -= my.v * (.5 + (Math.abs(gas) < .1 ? .7 : 0)) * dt; my.v = clamp(my.v, -2, 7.6);
     p.a += mv.x * Math.min(1, Math.abs(my.v) / 2) * Math.sign(my.v) * 2.1 * dt; const ox = p.x, oy = p.y, k = my.v * dt; walk(Math.cos(p.a) * k, Math.sin(p.a) * k);
-    if (Math.hypot(p.x - ox, p.y - oy) < Math.abs(k) * .5) { if (Math.abs(my.v) > 2) { beep(80, .2, 'sawtooth'); shake = .25; } my.v *= -.25; }
+    if (Math.hypot(p.x - ox, p.y - oy) < Math.abs(k) * .5) { if (Math.abs(my.v) > 2) { beep(80, .2, 'sawtooth'); shake = .25; choque25(); } my.v *= -.25; }
     my.x = p.x; my.y = p.y; my.a = p.a; camYaw += angDiff(p.a, camYaw) * Math.min(1, dt * (dragging ? 0 : 3.2)); P0.va = p.a; P0.vx = p.x; P0.vy = p.y; P0.x = p.x; P0.y = p.y; return;
   }
-  if (bike) velo += clamp((mag > .12 ? VEH[bike].v : 0) - velo, -14 * dt, (bike == 'bici' ? 12 : 5) * dt); if (bike && bike != 'bici' && mag <= .12 && velo > .3) for (let k = 0; k < 2; k++) walk(Math.cos(p.a) * velo * dt / 2, Math.sin(p.a) * velo * dt / 2);
+  const ox8 = p.x, oy8 = p.y; if (bike) velo += clamp((mag > .12 ? VEH[bike].v : 0) - velo, -14 * dt, (bike == 'bici' ? 12 : 5) * dt); if (bike && bike != 'bici' && mag <= .12 && velo > .3) for (let k = 0; k < 2; k++) walk(Math.cos(p.a) * velo * dt / 2, Math.sin(p.a) * velo * dt / 2);
   if (mag > .12 && !sail) {
-    const h = camYaw + Math.atan2(mv.x, -mv.y), v = mag * (vuela ? velV : enAgua() ? 1.3 : bike ? velo : 2.35 + Math.min(res, 20) * .035 + (turbo ? .6 : 0)); p.a += angDiff(h, p.a) * Math.min(1, dt * 12); for (let k = 0; k < 2; k++) walk(Math.cos(h) * v * dt / 2, Math.sin(h) * v * dt / 2);
+    const h = camYaw + Math.atan2(mv.x, -mv.y), v = mag * (vuela ? velV : enAgua() ? 1.3 : bike ? velo : 2.35 + Math.min(res, 20) * .035 + (turbo ? .6 : 0)); p.a += angDiff(h, p.a) * Math.min(1, dt * 12); for (let k = 0; k < 2; k++) walk(Math.cos(h) * v * dt / 2, Math.sin(h) * v * dt / 2); if (bike && velo > 4 && Math.hypot(p.x - ox8, p.y - oy8) < v * dt * .15) { velo *= .3; beep(90, .15, 'sawtooth'); choque25(); }
     if (!dragging) camYaw += mv.x * (.6 + .9 * Math.min(1, -mv.y + .6)) * dt * 1.5;
   }
   /* Salto, gravedad y vuelo */
