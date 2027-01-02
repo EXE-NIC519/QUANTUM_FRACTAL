@@ -423,7 +423,7 @@ Ojo con los pandilleros, vecino.|Watch out for the gang, neighbor.|Cuidado com a
 El tren a la playa es rapidísimo.|The train to the beach is super fast.|O trem para a praia é rapidíssimo.|Il treno per la spiaggia è velocissimo.|Le train pour la plage est super rapide.|Der Zug zum Strand ist superschnell.
 ¡Qué facha!|Looking good!|Que estilo!|Che stile!|Quel style !|Schick, schick!
 Hay un auto rosa en tu garaje, ¿es tuyo?|There's a pink car in your garage, is it yours?|Tem um carro rosa na sua garagem, é seu?|C'è un'auto rosa nel tuo garage, è tua?|Il y a une voiture rose dans ton garage, c'est la tienne ?|In deiner Garage steht ein rosa Auto, ist das deins?
-En la fábrica pagan bien.|The factory pays well.|Na fábrica pagam bem.|In fabbrica pagano bene.|À l'usine, on paie bien.|In der Fabrik zahlen sie gut.
+En la fábrica ajusté tantas tuercas que anoche le apreté la nariz al gato.|I tightened so many bolts at the factory that last night I tightened the cat's nose.|Apertei tantos parafusos na fábrica que ontem à noite apertei o nariz do gato.|In fabbrica ho stretto così tanti bulloni che ieri sera ho stretto il naso al gatto.|À l'usine, j'ai serré tant d'écrous qu'hier soir j'ai serré le nez du chat.|In der Fabrik habe ich so viele Schrauben angezogen, dass ich gestern die Nase der Katze angezogen habe.
 ¡Qué hacés, @!|Hey there, @!|E aí, @!|Come va, @!|Ça va, @ !|Na, @!
 ¿A dónde vamos, @?|Where are we going, @?|Aonde vamos, @?|Dove andiamo, @?|Où allons-nous, @ ?|Wohin gehen wir, @?
 ¡Qué buen paseo!|What a nice walk!|Que passeio bom!|Che bella passeggiata!|Quelle belle balade !|Was für ein schöner Spaziergang!

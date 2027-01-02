@@ -90,7 +90,7 @@ const AN = []; for (let i = 0; i < 8; i++) AN.push({ ani: 'surf', x: 64 + i * 6 
 const MAYOR = { x: 66.5, y: 76 }, HERO = { x: 68, y: 76 }, lg = [[70, 41], [100, 41]].map(([x, y]) => ({ x: x + .8, y: y + .3, swim: '#d62828' }));
 const DET = [[66, 48], [84, 46], [104, 50]].map(([x, y]) => ({ x, y, x0: x, d: .008, found: 0 }));
 const FUT = [{ x: 74, y: 50, n: 'Rulo Gambeta', c: '#f2b134', h: '#b5451b' }, { x: 76.5, y: 50.3, n: 'Nico Golazo', c: '#2e8b57', h: '#15110f' }], ball = { x: 75, y: 50 };
-const LINES = ['¡Qué calor hace hoy!', '¿Viste el crucero del puerto?', 'Mi gato se escapó otra vez.', 'La pizza de la esquina es la mejor.', 'Ojo con los pandilleros, vecino.', '¿Me prestás una moneda? Es broma.', 'El tren a la playa es rapidísimo.', '¡Qué facha!', 'Hay un auto rosa en tu garaje, ¿es tuyo?', 'En la fábrica pagan bien.'];
+const LINES = ['¡Qué calor hace hoy!', '¿Viste el crucero del puerto?', 'Mi gato se escapó otra vez.', 'La pizza de la esquina es la mejor.', 'Ojo con los pandilleros, vecino.', '¿Me prestás una moneda? Es broma.', 'El tren a la playa es rapidísimo.', '¡Qué facha!', 'Hay un auto rosa en tu garaje, ¿es tuyo?', 'En la fábrica ajusté tantas tuercas que anoche le apreté la nariz al gato.'];
 const speak = (o, t, d = 110) => { say = t; sayT = Math.max(d, t.length * 1.7); sayO = o; talk(t); };
 function world() {
   AN.forEach(o => { o.x += o.v * (o.ani == 'shark' ? .7 : 1); const l = o.ani == 'caiman' ? [45, 53] : [58, 130]; if (o.ani != 'caiman' && o.y > 28 && Math.abs(o.x - 93.5) < 2.4) o.v = Math.sign(o.x - 93.5) * Math.abs(o.v); if (o.x < l[0] || o.x > l[1]) o.v = -o.v; });
