@@ -9,7 +9,7 @@
 <div id="sinGL" hidden>Este navegador no tiene activada la aceleración 3D (WebGL). Probá con Chrome o Safari actualizado.</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-bici" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16l4-7h6l3 7M9.500 9l3 7h-7M12.500 16l3.500-7M14 6h2.500M8 7h3"/></g></symbol>
-<symbol id="i-cel" viewBox="0 0 24 24"><rect x="6" y="1.500" width="12" height="21" rx="3" fill="currentColor"/><rect x="8" y="4" width="8" height="6.500" fill="#9db88a"/><path d="M9 14h.5M11.800 14h.5M14.500 14h.5M9 17h.5M11.800 17h.5M14.500 17h.5M9 20h.5M11.800 20h.5M14.500 20h.5" stroke="#fff3da" stroke-width="1.800"/></symbol>
+<symbol id="i-cel" viewBox="0 0 24 24"><rect x="5" y="1" width="14" height="22" rx="4" fill="currentColor"/><rect x="7.500" y="4" width="9" height="12" rx="1.500" fill="#fff3da"/><path d="M9 6h2.500v2.500H9z" fill="#e11d74"/><path d="M12.500 6H15v2.500h-2.500z" fill="#ffc21a"/><path d="M9 10h6M9 13h4" stroke="currentColor" stroke-width="1.500"/><path d="M12 17.500l2 2-2 2-2-2z" fill="#fff3da"/></symbol>
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/></symbol>
 <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M7 4h3.500v16H7zM13.500 4H17v16h-3.500z" fill="currentColor"/></symbol>
 <symbol id="i-salto" viewBox="0 0 24 24"><path d="M12 3l8 8h-5v7H9v-7H4z" fill="currentColor"/><path d="M6 21h12" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
@@ -41,10 +41,11 @@
 </div>
 <section id="titulo">
   <h1>Ciudad Cubo <span>2003</span></h1>
-  <div class="menu"><p>Creá tu personaje, aprendé un oficio y jugá con amigos.<br>Una ciudad gobernada por sus vecinos con ayuda de las IA.</p><button id="jugar" class="gr">Jugar</button><button id="nueva" hidden>Partida nueva</button>
+  <div class="menu"><p>Creá tu personaje, aprendé un oficio y jugá con amigos.<br>Una ciudad gobernada por sus vecinos con ayuda de las IA.</p><button id="jugar" class="gr">Jugar</button><button id="nueva" hidden>Partida nueva</button><button id="cred">Créditos</button>
   <small id="version"></small><small>Celular: joystick para moverte, deslizá la pantalla para mirar. Compu: WASD, mouse, E acción, espacio salta, V vuela, B vehículos, F celular, C cámara, M mapa, Z poder o láser.</small></div>
 </section>
 <div id="panel" hidden><div id="hoja" role="dialog" aria-modal="true" aria-labelledby="pt"><h2 id="pt"></h2><div id="pc"></div><div id="pb"></div></div></div>
+<!--LICENCIAS-->
 <!--VOCES-->
 <!--HIMNO-->
 <script>addEventListener('error', function (e) { var d = document.getElementById('sinGL'); if (!self.juegoListo && d && e.message) { d.hidden = false; d.textContent = 'El juego no pudo arrancar. Mandá una captura de este mensaje: ' + e.message + ' (' + (e.lineno || 0) + ')'; } });</script>

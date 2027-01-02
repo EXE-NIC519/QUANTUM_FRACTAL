@@ -58,7 +58,7 @@ function dilema(i, fin = cerrar) {
 }
 function misValores() {
   const it = [['Tener un trabajo', trab], ['Sacar el DNI', dni], ['Abrir una cuenta en el banco', bco.cta], ['Aprobar una materia', Object.values(tit).some(v => v > 0)], ['Cocinar una receta', Object.keys(rec).length], ['Ayudar en La Bajada', barr.length]];
-  nokia('Mis valores', `<div class="barras">${Object.entries(VAL).map(([k, n]) => `<span>${n}</span><i><u style="width:${val[k] * 5}%"></u></i>`).join('')}</div><p style="margin:10px 0 0">${medalla ? 'Medalla de Ciudadano Ejemplar: lograda.<br>' : 'Medalla: llegá a 3 puntos en cada valor.<br>'}<b>Vida independiente</b><br>${it.map(([t, b]) => (b ? '[x] ' : '[ ] ') + t).join('<br>')}</p>`, [['Resolver una situación', () => dilema(-1, misValores)], ['Volver', () => celular()]]);
+  pantCel('Mis valores', `<div class="barras">${Object.entries(VAL).map(([k, n]) => `<span>${n}</span><i><u style="width:${val[k] * 5}%"></u></i>`).join('')}</div><p style="margin:10px 0 0">${medalla ? 'Medalla de Ciudadano Ejemplar: lograda.<br>' : 'Medalla: llegá a 3 puntos en cada valor.<br>'}<b>Vida independiente</b><br>${it.map(([t, b]) => (b ? '[x] ' : '[ ] ') + t).join('<br>')}</p>`, [['Resolver una situación', () => dilema(-1, misValores)], ['Volver', () => celular()]]);
 }
 /* Situaciones que aparecen en la calle */
 function pasoSuceso() {

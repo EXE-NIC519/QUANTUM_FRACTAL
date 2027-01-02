@@ -1,7 +1,12 @@
 /* ===== IDIOMA, VOZ Y LETRA =====
    Idiomas: español, inglés, portugués, italiano, francés y alemán. Se traduce lo que está en DIC; lo demás queda en español. En español no cuesta nada.
    Formato de DIC: español|inglés|portugués|italiano|francés|alemán. # es un número y @ un texto cualquiera, que también se traduce si se puede. */
-const DIC = `Desafío del día y nivel|Daily challenge and level|Desafio do dia e nível|Sfida del giorno e livello|Défi du jour et niveau|Tagesaufgabe und Level
+const DIC = `¡Vamos, vamos!|Let's go, let's go!|Vamos, vamos!|Andiamo, andiamo!|Allez, allez !|Los, los!
+Ver las licencias|See the licences|Ver as licenças|Vedi le licenze|Voir les licences|Lizenzen ansehen
+Soltar el cubo|Drop the cube|Soltar o cubo|Lascia il cubo|Lâcher le cube|Würfel loslassen
+Apilar cubos|Cube stacking|Empilhar cubos|Impila cubi|Empiler des cubes|Würfel stapeln
+Créditos|Credits|Créditos|Crediti|Crédits|Mitwirkende
+Desafío del día y nivel|Daily challenge and level|Desafio do dia e nível|Sfida del giorno e livello|Défi du jour et niveau|Tagesaufgabe und Level
 Vitrina de logros|Trophy cabinet|Vitrine de conquistas|Vetrina dei trofei|Vitrine des trophées|Trophäenschrank
 Misiones y estrellas|Missions and stars|Missões e estrelas|Missioni e stelle|Missions et étoiles|Missionen und Sterne
 Mis misiones|My missions|Minhas missões|Le mie missioni|Mes missions|Meine Missionen

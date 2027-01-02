@@ -1,13 +1,14 @@
-/* Cubotris, tiro, arco, Juegos Cubolímpicos y oficios nuevos */
+/* Apilar cubos, tiro, arco, Juegos Cubolímpicos y oficios nuevos */
 const ok = (n, v) => { console.log(v ? 'OK' : 'FALLA', n); if (!v) process.exitCode = 1; };
 require('./lib.cjs')({ width: 390, height: 780 }, 'baja', async p => {
   const E = s => p.evaluate(q => ev(q), s), clk = t => p.click(`#pb >> text=${t}`), T = s => p.textContent(s), W = s => p.waitForFunction(q => ev(q), s);
   await E('cerrar();coins=100;0');
-  ok('línea completa', await E('{const q=triNuevo();q.B.fill(1,190,199);q.k=0;q.c=[[0,0],[0,1],[0,2],[0,3]];q.x=9;q.y=16;const l=triBaja(q);l==1&&q.lin==1&&q.pts==100&&q.B.filter(Boolean).length==3&&q.B[199]>0}'));
-  ok('girar 4 veces vuelve igual', await E('[0,1,2,3,4,5,6].every(k=>{const q=triNuevo();q.k=k;q.c=PZT[k].map(c=>[...c]);q.y=6;const f=()=>q.c.map(c=>c.join()).sort().join("|"),a=f();for(let i=0;i<4;i++)triGira(q);return f()==a})'));
-  ok('no sale del tablero', await E('{const q=triNuevo();for(let i=0;i<20;i++)triMueve(q,-1);const a=q.c.every(c=>c[0]+q.x>=0);for(let i=0;i<20;i++)triMueve(q,1);a&&q.c.every(c=>c[0]+q.x<10)}'));
-  ok('termina al llenarse', await E('{const q=triNuevo();let n=0;while(!q.fin&&n++<5000)triBaja(q);!!q.fin}'));
-  await E('cubotris();0'); await clk('Girar'); await clk('Soltar'); ok('Cubotris en pantalla', await p.isVisible('#arcade')); await E('cerrar();0');
+  ok('torre derecha no se cae', await E("(()=>{const q=apiNueva();for(let i=0;i<60;i++)if(apiPone(q,0)=='caida')return false;return q.L.length==60&&!q.fin&&q.pts>600})()"));
+  ok('siempre para el mismo lado se cae', await E("(()=>{const q=apiNueva();let n=0,r='';while(!q.fin&&n<40)r=apiPone(q,n++*15);return r=='caida'&&n>3&&n<12})()")); ok('compensar salva la torre', await E("(()=>{const q=apiNueva();for(let i=0;i<40;i++)apiPone(q,i%2?15:-15);return q.L.length==40&&!q.fin})()"));
+  ok('tres afuera y termina', await E("(()=>{const q=apiNueva();apiPone(q,0);return apiPone(q,90)=='afuera'&&q.vidas==2&&apiPone(q,-90)=='afuera'&&apiPone(q,90)=='afuera'&&!!q.fin&&q.L.length==1})()"));
+  await E('recG.api=0;apilar();0'); await p.waitForTimeout(300); await clk('Soltar el cubo'); await p.waitForTimeout(1200); ok('Apilar cubos en pantalla', await p.isVisible('#arcade')); let fin = false; for (let k = 0; k < 60 && !fin; k++) { if (k % 2) await E('teclaE&&teclaE();0'); else await p.locator('#arcade').click({ timeout: 1500 }).catch(() => 0); await p.waitForTimeout(500); fin = /Fin de la obra|Récord nuevo/.test(await T('#pt')); } ok('la partida termina y paga', fin && /Torre de \d+/.test(await T('#pc'))); await E('recG.api=7;cerrar();save();0'); ok('guarda el récord', await E('load().recG.api==7'));
+  await E('escritorio();0'); ok('compu con nombre propio', await T('#pt') == 'CuboSistema' && /Apilar cubos/.test(await T('#pb')) && !/tris\b/i.test(await T('#pb'))); await clk('Chat'); ok('CuboChat', await T('#pt') == 'CuboChat'); await E('creditos(pausa);0'); ok('créditos', /Nicolás Franco, con Jorge Franco/.test(await T('#pc')) && /Open Font License/.test(await T('#pc'))); await clk('Ver las licencias'); ok('textos de las licencias', /Juan Montoreano/.test(await T('#pc')) && /three\.js authors/.test(await T('#pc')) && /Nunito Project/.test(await T('#pc'))); await E('cerrar();0');
+  ok('sin marcas ajenas en lo que pidió Nicolás', await E("!/messi|bobo|xp$|messenger|cubotris|nokia/i.test([...MEM.map(o=>o.n+o.d),...Object.values(VOZ)].join(' '))"));
   ok('Villa libre', await E("[[17.5,76.4],[9,66.8],[26.2,66.8],[17,72]].every(q=>!cell(...q)&&!sea(...q))")); await E('teleport(9,66.9,-1.57);0'); ok('acción tiro', await E("accion()[0]=='Tiro al blanco'")); await E('usar();0'); await clk('Blanco de papel');
   ok('primero la seguridad', (await T('#pt')).startsWith('Seguridad')); for (let k = 0; k < 4; k++) await clk('Entendido'); ok('polígono', await p.isVisible('#arcade'));
   ok('puntaje del blanco', await E('puntosT(0)==10&&puntosT(20)==9&&puntosT(151)==0'));

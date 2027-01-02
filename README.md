@@ -70,7 +70,7 @@ Juego 3D de mundo abierto. Creás tu personaje, hacés encargos para Don Muzzare
 - `src/voz.js`: voz propia, hecha con cuentas, para celulares sin voz. Solo español
 - `src/idioma.js`: español, inglés, portugués, italiano, francés y alemán, voz o letras por personaje, lectura de menús y tamaño de letra. Para traducir más, sumá líneas a `DIC`
 - `src/estaciones.js`: estaciones, nieve, Navidad, aves y mascotas adoptadas
-- `src/deportes.js`: Juegos Cubolímpicos, tiro, arco y Cubotris
+- `src/deportes.js`: Juegos Cubolímpicos, tiro, arco y Apilar cubos
 - `src/sociedad.js`: once oficios más
 - `src/red.js`: juego en línea
 - `src/inicio.js`: arranque y bucle principal

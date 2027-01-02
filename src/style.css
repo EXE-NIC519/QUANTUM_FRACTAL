@@ -55,11 +55,14 @@ h1 span{display:block}
 #pb{display:grid;gap:12px;margin-top:14px}#pb.dos{grid-template-columns:1fr 1fr}#pb.dos .todo{grid-column:1/-1}
 #pb button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}#pb button em{font-style:normal;color:#8a1450;white-space:nowrap}
 #pb button.gr{font-size:22px;min-height:56px;justify-content:center}
-#hoja.nokia{background:var(--cel,#5a606c);border-radius:34px;padding:22px 18px}
-#hoja.nokia h2,#hoja.nokia #pc,#hoja.nokia #pb{background:var(--celp,#a9c494);color:var(--celt,#16210f);margin:0;padding:8px 12px}
-#hoja.nokia h2{border-radius:10px 10px 0 0;font:700 17px/1.4 ui-monospace,Menlo,monospace}
-#hoja.nokia #pb{gap:5px;border-radius:0 0 10px 10px;padding-bottom:12px}#hoja.nokia #pc:empty{display:none}
-#hoja.nokia button{background:none;border:0;border-radius:4px;box-shadow:none;min-height:44px;font:700 16px ui-monospace,Menlo,monospace;color:var(--celt,#16210f);padding:6px 8px}#hoja.nokia button:hover,#hoja.nokia button:active{background:var(--celt,#16210f);color:var(--celp,#a9c494)}#hoja.nokia button em{color:inherit}
+/* El celular del juego: carcasa violeta con tres cubos arriba, pantalla crema y opciones con viñeta cuadrada */
+#hoja.celu{background:var(--cel,#3a2a55);border-radius:26px 26px 40px 40px;padding:0 12px 16px;border-width:4px}
+#hoja.celu::before{content:"";display:block;width:66px;height:14px;margin:12px auto;background:linear-gradient(90deg,#e11d74 14px,#0000 0 26px,#ffd23f 0 40px,#0000 0 52px,#39d98a 0)}
+#hoja.celu::after{content:"";display:block;width:34px;height:34px;margin:14px auto 0;border:4px solid var(--celp,#fff3da);border-radius:10px;transform:rotate(45deg) scale(.8)}
+#hoja.celu h2,#hoja.celu #pc,#hoja.celu #pb{background:var(--celp,#fff3da);color:var(--celt,#2b1b3d);margin:0;padding:8px 14px}
+#hoja.celu h2{border-radius:16px 16px 0 0;font:400 22px/1.3 "Lilita One",Impact,sans-serif;border-bottom:3px dashed var(--celt,#2b1b3d);padding-block:12px 10px}
+#hoja.celu #pb{gap:2px;border-radius:0 0 16px 16px;padding:8px 6px 12px}#hoja.celu #pc:empty{display:none}
+#hoja.celu button{background:none;border:0;border-radius:10px;box-shadow:none;min-height:46px;font:700 16px/1.2 Nunito,system-ui,sans-serif;color:var(--celt,#2b1b3d);padding:6px 10px}#hoja.celu button::before{content:"";flex:none;width:11px;height:11px;border-radius:3px;background:#e11d74}#hoja.celu button:nth-child(3n+2)::before{background:#e89a1c}#hoja.celu button:nth-child(3n)::before{background:#2aa678}#hoja.celu button span:first-of-type{margin-right:auto}#hoja.celu button:hover,#hoja.celu button:active{background:var(--celt,#2b1b3d);color:var(--celp,#fff3da)}#hoja.celu button em{color:inherit;font-size:14px;opacity:.85}
 .datos{display:flex;gap:8px;flex-wrap:wrap}.datos span{background:var(--sun);border-radius:10px;padding:5px 11px}
 .aguja{position:relative;height:46px;border:3px solid var(--ink);border-radius:12px;background:#ffb59e;overflow:hidden}.aguja u{position:absolute;top:0;bottom:0;background:#54b56b}.aguja i{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--ink)}
 .tiempo{height:10px;border-radius:5px;background:#e3cfa4;overflow:hidden;margin-top:10px}.tiempo i{display:block;height:100%;background:var(--rosa)}
@@ -91,8 +94,9 @@ input{width:100%;font:700 18px Nunito,system-ui,sans-serif;padding:11px 13px;bor
 .tab{display:grid;gap:6px;padding:8px;border-radius:14px;background:#2f66d0}.tab.c4{grid-template-columns:repeat(7,1fr)}.tab.c3{grid-template-columns:repeat(3,1fr);max-width:300px;margin:auto}
 .tab button{border-radius:50%;background:#173a86}.tab.c3 button{border-radius:14px}.tab button.yo{background:var(--rosa)}.tab button.el{background:#ffd23f}.tab button.ok{box-shadow:0 0 0 4px #fff}
 .arco{width:100%;height:auto;border:3px solid var(--ink);border-radius:12px}#hoja.tres #pb{grid-template-columns:repeat(3,1fr);gap:8px}#hoja.tres #pb button{justify-content:center;padding:8px 4px}
-#hoja.win{background:#ece9d8;border-radius:12px;padding:14px}#hoja.win h2{background:#1f5fd6;color:#fff;margin:-14px -14px 12px;padding:9px 14px;border-radius:7px 7px 0 0;font-size:21px}
-#arcade{width:100%;height:auto;aspect-ratio:1;border:3px solid var(--ink);border-radius:8px;touch-action:none;display:block}.chat{background:#fff;border:2px solid #7f9db9;padding:8px 10px;min-height:120px}.chat p{margin:0 0 4px!important}
+/* CuboSistema: tablero punteado, barra rayada y botones en grilla */
+#hoja.sis{background:#f4ead9 radial-gradient(#d9c7a8 2px,#0000 2.5px) 0 0/18px 18px;border:4px solid var(--ink);border-radius:4px 22px 4px 22px;padding:14px}#hoja.sis h2{background:repeating-linear-gradient(135deg,#ffd23f 0 14px,#ffc21a 14px 28px);color:var(--ink);margin:-14px -14px 14px;padding:12px 16px;border-bottom:4px solid var(--ink);border-radius:0 17px 0 0;font-size:24px;display:flex;align-items:center;gap:10px}#hoja.sis h2::before{content:"";width:18px;height:18px;background:#e11d74;border:3px solid var(--ink);box-shadow:7px -7px 0 -3px #39d98a,7px -7px 0 0 var(--ink);flex:none;margin-right:6px}#hoja.sis #pb button{border-radius:4px 14px 4px 14px}
+#arcade{width:100%;height:auto;aspect-ratio:1;border:3px solid var(--ink);border-radius:8px;touch-action:none;display:block}.chat{background:#fffaf0;border:3px solid var(--ink);border-radius:4px 16px;padding:10px;min-height:120px;display:grid;gap:8px;align-content:start}.chat p{margin:0!important;justify-self:start;max-width:85%;background:#ffe3b0;border:2px solid var(--ink);border-radius:2px 14px 14px 14px;padding:6px 12px}.chat p b{display:block;font-size:13px;color:#8a1450}.chat .mio{justify-self:end;background:#bff0d8;border-radius:14px 2px 14px 14px}
 
 #hoja .color{display:block;width:100%;height:30px;border-radius:9px;border:2px solid var(--ink)}
 #hoja.colores #pb.dos{grid-template-columns:repeat(4,1fr);gap:8px}#hoja.colores #pb button{padding:6px}
@@ -116,3 +120,4 @@ input{width:100%;font:700 18px Nunito,system-ui,sans-serif;padding:11px 13px;bor
 @keyframes cae{to{transform:translateY(340px) rotate(520deg);opacity:0}}@keyframes salta{0%{transform:scale(.3)}60%{transform:scale(1.15)}100%{transform:none}}@media (prefers-reduced-motion:reduce){#fiesta h2{animation:none}}
 .estre{text-align:center;font:400 54px/1 "Lilita One",Impact,sans-serif;margin:0 0 8px}.estre b{color:#d8c9a8;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;margin:0 4px}.estre .si{color:#ffc21a}
 #hoja.vitrina #pb.dos{grid-template-columns:repeat(3,1fr);gap:8px}#hoja.vitrina #pb button{display:grid;grid-template-columns:1fr;justify-items:center;align-content:start;text-align:center;gap:3px;padding:8px 4px;font-size:13px;line-height:1.15}#hoja.vitrina #pb button em{font-size:12px;white-space:normal}#hoja.vitrina #pb .todo{min-height:52px;align-content:center;font-size:17px}#hoja .reto{margin:0 0 10px}
+.cred p{margin:0 0 10px}.cred b{color:#8a1450}.lic{white-space:pre-wrap;font:600 12px/1.4 ui-monospace,Menlo,monospace;max-height:50vh;overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px;overflow-wrap:anywhere}#cred{min-height:44px}
