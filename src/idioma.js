@@ -1,7 +1,24 @@
 /* ===== IDIOMA, VOZ Y LETRA =====
    Idiomas: español, inglés, portugués, italiano, francés y alemán. Se traduce lo que está en DIC; lo demás queda en español. En español no cuesta nada.
    Formato de DIC: español|inglés|portugués|italiano|francés|alemán. # es un número y @ un texto cualquiera, que también se traduce si se puede. */
-const DIC = `Nivel y desafíos|Level and challenges|Nível e desafios|Livello e sfide|Niveau et défis|Level und Aufgaben
+const DIC = `Desafío del día y nivel|Daily challenge and level|Desafio do dia e nível|Sfida del giorno e livello|Défi du jour et niveau|Tagesaufgabe und Level
+Vitrina de logros|Trophy cabinet|Vitrine de conquistas|Vetrina dei trofei|Vitrine des trophées|Trophäenschrank
+Misiones y estrellas|Missions and stars|Missões e estrelas|Missioni e stelle|Missions et étoiles|Missionen und Sterne
+Mis misiones|My missions|Minhas missões|Le mie missioni|Mes missions|Meine Missionen
+Qué se abre en cada nivel|What each level unlocks|O que cada nível libera|Cosa sblocca ogni livello|Ce que débloque chaque niveau|Was jedes Level freischaltet
+¡Nivel #!|Level #!|Nível #!|Livello #!|Niveau # !|Level #!
+# de # XP|# of # XP|# de # XP|# di # XP|# sur # XP|# von # XP
+¡Nuevo! @|New! @|Novo! @|Nuovo! @|Nouveau ! @|Neu! @
+¡Desafío del día!|Daily challenge!|Desafio do dia!|Sfida del giorno!|Défi du jour !|Tagesaufgabe!
+¡Logro!|Achievement!|Conquista!|Obiettivo!|Succès !|Erfolg!
+¡Zona abierta!|Zone unlocked!|Zona liberada!|Zona sbloccata!|Zone débloquée !|Gebiet frei!
+¡Acepto!|I accept!|Aceito!|Accetto!|J'accepte !|Angenommen!
+Desafiar a @|Challenge @|Desafiar @|Sfida @|Défier @|@ herausfordern
+Abandonar|Quit|Abandonar|Abbandona|Abandonner|Aufgeben
+Aerotabla|Hoverboard|Prancha voadora|Hoverboard|Aéroplanche|Schwebebrett
+cerrada|locked|fechada|chiusa|fermée|gesperrt
+Jugarla|Play it|Jogar|Gioca|Jouer|Spielen
+Nivel y desafíos|Level and challenges|Nível e desafios|Livello e sfide|Niveau et défis|Level und Aufgaben
 Ciencia y Tecnología|Science and Technology|Ciência e Tecnologia|Scienza e tecnologia|Sciences et technologie|Wissenschaft und Technik
 Lugares nuevos|New places|Lugares novos|Posti nuovi|Nouveaux lieux|Neue Orte
 Central de fusión|Fusion power plant|Usina de fusão|Centrale a fusione|Centrale à fusion|Fusionskraftwerk

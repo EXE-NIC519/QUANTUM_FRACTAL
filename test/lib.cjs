@@ -7,6 +7,6 @@ module.exports = async (viewport, calidad, f) => {
   await p.evaluate(q => localStorage.setItem('ciudad-cubo-2003-op', JSON.stringify({ snd: false, mus: false, calidad: q })), calidad);
   await p.reload(); await p.waitForFunction(() => self.__cc); await p.click('#jugar'); await p.waitForTimeout(300); await p.click('text=¡Listo!'); await p.waitForTimeout(300);
   // Las pruebas de siempre corren como una partida de antes, con todo abierto. Los cierres se prueban en progreso.cjs
-  await p.evaluate(() => self.ev('pro.libre=1;0'));
+  await p.evaluate(() => self.ev('pro.libre=1;avisoD=1;0'));
   await f(p, n => p.screenshot({ path: n })); await b.close();
 };
