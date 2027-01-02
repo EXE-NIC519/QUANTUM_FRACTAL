@@ -1,7 +1,29 @@
 /* ===== IDIOMA, VOZ Y LETRA =====
    Idiomas: español, inglés, portugués, italiano, francés y alemán. Se traduce lo que está en DIC; lo demás queda en español. En español no cuesta nada.
    Formato de DIC: español|inglés|portugués|italiano|francés|alemán. # es un número y @ un texto cualquiera, que también se traduce si se puede. */
-const DIC = `Hombre|Man|Homem|Uomo|Homme|Mann
+const DIC = `Entrar a la pizzería|Enter the pizzeria|Entrar na pizzaria|Entra in pizzeria|Entrer dans la pizzeria|In die Pizzeria gehen
+Entrar a la heladería|Enter the ice cream shop|Entrar na sorveteria|Entra in gelateria|Entrer chez le glacier|In die Eisdiele gehen
+Entrar al almacén|Enter the corner store|Entrar na mercearia|Entra nella bottega|Entrer dans l'épicerie|In den Laden gehen
+Almacén de Doña Tota|Doña Tota's store|Mercearia da Doña Tota|Bottega di Doña Tota|Épicerie de Doña Tota|Laden von Doña Tota
+Doña Tota atiende en el mostrador. Mirá las estanterías.|Doña Tota is at the counter. Have a look at the shelves.|Doña Tota atende no balcão. Olhe as prateleiras.|Doña Tota serve al bancone. Guarda gli scaffali.|Doña Tota sert au comptoir. Regarde les étagères.|Doña Tota bedient an der Theke. Schau dir die Regale an.
+Atender el mostrador|Serve customers|Atender no balcão|Servi i clienti|Servir les clients|Kunden bedienen
+Seguir mirando|Keep looking|Continuar olhando|Continua a guardare|Continuer à regarder|Weiter umsehen
+Preparar pizzas|Make pizzas|Preparar pizzas|Prepara le pizze|Préparer des pizzas|Pizzas machen
+Preparar helados|Make ice creams|Preparar sorvetes|Prepara i gelati|Préparer des glaces|Eis machen
+Pedido # de #|Order # of #|Pedido # de #|Ordine # di #|Commande # sur #|Bestellung # von #
+Siguiente pedido|Next order|Próximo pedido|Prossimo ordine|Commande suivante|Nächste Bestellung
+Siguiente cliente|Next customer|Próximo cliente|Prossimo cliente|Client suivant|Nächster Kunde
+Seguí el orden del pedido.|Follow the order.|Siga a ordem do pedido.|Segui l'ordine.|Suis l'ordre de la commande.|Halte dich an die Reihenfolge.
+Ese no era|Not that one|Não era esse|Non era quello|Ce n'était pas ça|Das war es nicht
+Seguir: nivel #|Continue: level #|Continuar: nível #|Continua: livello #|Continuer : niveau #|Weiter: Level #
+Ver los mundos|See the worlds|Ver os mundos|Vedi i mondi|Voir les mondes|Welten ansehen
+Elegir nivel|Choose level|Escolher nível|Scegli livello|Choisir un niveau|Level wählen
+Nivel siguiente|Next level|Próximo nível|Livello successivo|Niveau suivant|Nächstes Level
+Ganaste # de # niveles. Estrellas: # de #.|You won # of # levels. Stars: # of #.|Você ganhou # de # níveis. Estrelas: # de #.|Hai vinto # livelli su #. Stelle: # su #.|Tu as gagné # niveaux sur #. Étoiles : # sur #.|Du hast # von # Levels geschafft. Sterne: # von #.
+¡Hola, tesoro! ¿Qué andás necesitando?|Hi, dear! What do you need?|Oi, querido! Do que você precisa?|Ciao, tesoro! Di cosa hai bisogno?|Bonjour, mon trésor ! De quoi as-tu besoin ?|Hallo, Schatz! Was brauchst du?
+El pan salió del horno recién.|The bread is fresh from the oven.|O pão acabou de sair do forno.|Il pane è appena uscito dal forno.|Le pain sort du four.|Das Brot kommt frisch aus dem Ofen.
+Saludos a tu familia, ¿eh?|Say hi to your family!|Lembranças à sua família!|Saluti alla tua famiglia!|Le bonjour à ta famille !|Grüß deine Familie!
+Hombre|Man|Homem|Uomo|Homme|Mann
 Mujer|Woman|Mulher|Donna|Femme|Frau
 cambiar|change|mudar|cambia|changer|ändern
 Corte|Haircut|Corte|Taglio|Coupe|Frisur

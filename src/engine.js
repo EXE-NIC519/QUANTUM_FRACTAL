@@ -181,7 +181,7 @@ function palm(G, x, z) { for (let k = 0; k < 5; k++) G.cbox(x + k * .035, k * .3
 
 /* Paredes de la terminal, mostradores y tribunas con hinchada */
 function solidoZona(G, a, b, r) {
-  const v = g[b][a], S = b >= 158 && a < 54 && sala(a, b);
+  const v = g[b][a], S = (b >= 158 && a < 54 || enR(a, b, 8, 143, 22, 153)) && sala(a, b);
   if (S) { if (v == 47) for (let s = 0; s < 4; s++) { const [da, db] = [[0, 1], [0, -1], [1, 0], [-1, 0]][s]; if (g[b + db][a + da] == 47) continue; const at = [b + 1, b, a + 1, a][s], o = s < 2 ? a : b; G.wall(s, at, o, o + 1, 0, .3, undefined, S.zoc); G.wall(s, at, o, o + 1, .3, S.h, TILE.pared, S.pared); } G.top(a, b, a + 1, b + 1, S.h - .02, undefined, '#f4f1ea', true); G.top(a, b, a + 1, b + 1, S.h, TILE.pared, '#b9b1a5'); if (a % 3 == 1 && b % 3 == 0 && v != 47) G.cbox(a + .5, S.h - .08, b + .5, .9, .04, .16, '#fff', TILE.ventanaLuz); return; }
   if (v == 40) {
     for (let s = 0; s < 4; s++) { const [da, db] = [[0, 1], [0, -1], [1, 0], [-1, 0]][s], nb = g[b + db][a + da]; if (nb == 40) continue; const at = [b + 1, b, a + 1, a][s], o = s < 2 ? a : b, ext = !enR(a + da, b + db, 32, 90, 52, 104) || a == 32 || a == 51 || b == 90 || b == 103; G.wall(s, at, o, o + 1, 0, 1.3, TILE[ext ? 'vidriera' : 'pared'], ext ? '#fff' : '#e9edf2'); G.wall(s, at, o, o + 1, 1.3, 2.5, TILE[ext ? 'oficina' : 'pared'], ext ? '#fff' : '#cfdbe8'); }

@@ -39,9 +39,9 @@ let locC = null;
 function entraC(t, s) { if (cop) return toast('Con la policía atrás no te dejan entrar.', 'mal'); cerrar(); serv = null; resto = t; locC = s || null; entrarA('resto'); if (sala(p.x, p.y)?.k == 'resto') recep(); }
 entraResto = t => entraC(t);
 function recep(m) {
-  const t = resto || 36, R = RESTO[t], r = resDe(t); abrir(R.n, `<p>${m || (r ? `«¡${r.n}, los estábamos esperando! Mesa para ${r.g}.»` : `«${R.hola}»`)}</p><div class="datos"><span>${hhmm()}</span><span>${lleno(t) && !r ? 'Salón lleno' : 'Hay mesas'}</span>${comi.v[t] ? `<span>Tu nota: ${estre(comi.v[t])}</span>` : ''}</div>`, [
+  const t = resto || 36, R = RESTO[t], r = resDe(t); if (ARM[t] && !m) saluda23(t); abrir(R.n, `<p>${m || (r ? `«¡${r.n}, los estábamos esperando! Mesa para ${r.g}.»` : `«${R.hola}»`)}</p><div class="datos"><span>${hhmm()}</span><span>${lleno(t) && !r ? 'Salón lleno' : 'Hay mesas'}</span>${comi.v[t] ? `<span>Tu nota: ${estre(comi.v[t])}</span>` : ''}</div>`, [
     r ? ['Sentarme: tengo reserva', () => { comi.r = comi.r.filter(q => q != r); suma('re'); save(); sienta(r.g, r.c, 1); }, hC(r.h), 'gr'] : ['Una mesa, por favor', () => lleno(t) ? abrir('Salón lleno', `<p>«Es la hora pico y no tengo mesa. Con reserva entrás directo. ¿Esperás? Son unos 30 minutos.»</p>`, [['Esperar', () => { pasaC(.5); cuantos('«Gracias por esperar. ¿Cuántos son?»'); }, 'adelanta el reloj', 'gr'], ['Reservar', () => reserva(t)], ['Volver', () => recep()]]) : cuantos(), '', 'gr'],
-    ['Pedir en el mostrador', () => pedir(), 'rápido'], ['Ver la carta', () => verCarta(t, () => recep())], ['Reservar mesa', () => reserva(t)], ['Mirar el salón', cerrar]]);
+    ['Pedir en el mostrador', () => pedir(), 'rápido'], ...(ARM[t] ? [[ARM[t].b, () => arma23(t), 'ganás $']] : []), ['Ver la carta', () => verCarta(t, () => recep())], ['Reservar mesa', () => reserva(t)], ['Mirar el salón', cerrar]]);
 }
 const libresA = () => AMIGOS.filter(o => o.est != 'junta').slice(0, 2), cuantos = m => abrir('¿Cuántos son?', `<p>${m || '«¿Mesa para cuántos?»'}</p>`, [1, 2, 3].filter(n => n <= libresA().length + 1).map(n => [pers(n), () => sienta(n), n == 1 ? '' : 'con ' + libresA().slice(0, n - 1).map(nom).join(' y '), n == 1 ? 'gr' : '']).concat([['Volver', () => recep()]]));
 function pasaC(h) { tm += h; if (tm >= 24) { tm -= 24; amanece(); } }

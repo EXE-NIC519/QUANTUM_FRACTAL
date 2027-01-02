@@ -81,7 +81,7 @@ const interiorNuevo1 = interiorNuevo; interiorNuevo = function (s) {
   return interiorNuevo1(s);
 };
 const accionNueva12 = accionNueva; accionNueva = function () {
-  const libre = !him && !inv && !cri && !on && !drive && !sail && !viaj8 && !vuelo && !cohete && !bike && alt < .8; if (libre) { const a = (alr || brg || red8.c || fut.on || din) && accionNueva12(); if (a) return a; /* primero, la misión en curso */ const t = TOTS.find(t => Math.hypot(t[0] - p.x, t[1] - p.y) < 1.3); if (t) return ['Pantalla inteligente', () => agente(t[2])]; }
+  const libre = !him && !inv && !cri && !on && !drive && !sail && !viaj8 && !vuelo && !cohete && !bike && alt < .8; if (libre) { const a = (inc || alr || brg || red8.c || fut.on || din) && accionNueva12(); if (a) return a; /* primero, la misión en curso */ const t = TOTS.find(t => Math.hypot(t[0] - p.x, t[1] - p.y) < 1.3); if (t) return ['Pantalla inteligente', () => agente(t[2])]; }
   if (libre && !cop && !lejos(p.x, p.y) && !sala(p.x, p.y)) { const e = edificio(); if (e?.s && e.t == 58 && !accionLaboral(58)) return ['Entrar al vivero', () => entrarA('vivero')]; } return accionNueva12();
 };
 const pasoNuevo11 = pasoNuevo; pasoNuevo = function () {

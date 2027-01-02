@@ -16,7 +16,7 @@ let velo = 0;
 const COM = [['Manzanas', 2, '#d62828'], ['Bananas', 2, '#ffd23f'], ['Pan', 2, '#d9a45b'], ['Facturas', 4, '#c9782a'], ['Alfajores', 3, '#5a3320'], ['Galletitas', 3, '#e8a13a'], ['Yerba', 5, '#3f8f4a'], ['Fideos', 3, '#f2d16b'], ['Torta', 25, '#ff9cc2'], ['Velitas', 3, '#7ad0ff'], ['Leche', 3, '#f4f7fa'], ['Gaseosa', 4, '#5a2418'], ['Queso', 6, '#ffc93c'], ['Helado', 6, '#ffb3cf']].map(([n, $$, c], i) => ({ n, $$, c, i, x: i < 5 ? 9.6 + i * 1.8 : i < 10 ? 9.6 + (i - 5) * 1.8 : 9 + (i - 10) * 2.4, y: i < 5 ? 178.7 : i < 10 ? 182.7 : 176 }));
 const PCS = [9, 11, 13, 15, 17].flatMap((x, i) => [{ x, y: 162.5, u: i == 0 || i == 3 }, { x, y: 166.1, u: i == 1 || i == 4 }]);
 let carro = {}, moch = {}, turbo = 0, volverA = null;
-const ENTRA = { ciber: [12.5, 168.7, 'Sentate en una compu libre: $2.'], super: [19, 184.2, 'Agarrá lo que quieras de las góndolas y pagá en la caja.'], banco: [12.5, 199.2, 'Acercate a una ventanilla.'], resto: [39, 206.4, 'Pedí mesa en la recepción o acercate al mostrador.'], cocina: [48, 191.4, 'Hablá con el chef para empezar la clase.'] };
+const ENTRA = { ciber: [12.5, 168.7, 'Sentate en una compu libre: $2.'], super: [19, 184.2, 'Agarrá lo que quieras de las góndolas y pagá en la caja.'], banco: [12.5, 199.2, 'Acercate a una ventanilla.'], resto: [39, 204, 'Pedí mesa en la recepción o acercate al mostrador.'], cocina: [48, 191.4, 'Hablá con el chef para empezar la clase.'] };
 function entrarA(k) { if (cop) return toast('Con la policía atrás no te dejan entrar.', 'mal'); const q = [p.x, p.y], [x, y, t] = ENTRA[k]; bike = false; teleport(x, y, -1.57); volverA = q; toast(t); beep(300, .2, 'triangle'); }
 const total = () => Object.entries(carro).reduce((s, [i, q]) => s + COM[i].$$ * q, 0);
 const sumar = i => { carro[i] = (carro[i] | 0) + 1; beep(760, .08); toast(`${COM[i].n} al canasto. Van $${total()}.`); };
@@ -36,7 +36,7 @@ function edificio() {
 function accionTienda() {
   const e = edificio(); if (!e || alt > .8) return; const lj = lejos(p.x, p.y);
   if (e.t == 25 || e.r == 'CIBER 2003') return ['Entrar al ciber', () => entrarA('ciber')]; if (e.t == 26) return ['Entrar al banco', () => entrarA('banco')];
-  if (e.r == 'KIOSCO' || e.r == 'ALMACÉN') return [`Entrar al ${e.r.toLowerCase()}`, () => entrarA('super')]; if (VENDE[e.r]) return ['Entrar', () => comercio(e.r)];
+  if (e.r == 'ALMACÉN') return ['Entrar al almacén', () => entraAlm()]; if (e.r == 'KIOSCO') return ['Entrar al kiosco', () => entrarA('super')]; if (VENDE[e.r]) return ['Entrar', () => comercio(e.r)];
   if (e.t == 15 && !(emp && !lj && JOBS[emp].t == 15)) { const j = !lj && accionLaboral(15); return ['Entrar al súper', () => j ? abrir('Súper Cubo', '', [['Hacer compras', () => { cerrar(); entrarA('super'); }, '', 'gr'], ['Trabajar un turno', j[1]], salir]) : entrarA('super')]; }
   if (lj && e.t < 9 && e.s) return cop ? null : ['Entrar', () => local(e.s)];
 }
