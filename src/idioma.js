@@ -1,7 +1,15 @@
 /* ===== IDIOMA, VOZ Y LETRA =====
    Idiomas: español, inglés, portugués, italiano, francés y alemán. Se traduce lo que está en DIC; lo demás queda en español. En español no cuesta nada.
    Formato de DIC: español|inglés|portugués|italiano|francés|alemán. # es un número y @ un texto cualquiera, que también se traduce si se puede. */
-const DIC = `¡Vamos, vamos!|Let's go, let's go!|Vamos, vamos!|Andiamo, andiamo!|Allez, allez !|Los, los!
+const DIC = `Ver cómo se ilumina la ciudad|Watch the city light up|Ver a cidade se iluminar|Guarda la città illuminarsi|Voir la ville s'illuminer|Die Stadt leuchten sehen
+Lanzar|Launch|Lançar|Lancia|Lancer|Starten
+Diseñá tu cohete|Design your rocket|Projete seu foguete|Progetta il tuo razzo|Conçois ta fusée|Entwirf deine Rakete
+Es un perro|It's a dog|É um cachorro|È un cane|C'est un chien|Ein Hund
+Es un gato|It's a cat|É um gato|È un gatto|C'est un chat|Eine Katze
+Enseñale a la IA|Teach the AI|Ensine a IA|Insegna all'IA|Entraîne l'IA|Trainiere die KI
+Aeroespacial|Aerospace|Aeroespacial|Aerospaziale|Aérospatial|Raumfahrt
+Inteligencia artificial|Artificial intelligence|Inteligência artificial|Intelligenza artificiale|Intelligence artificielle|Künstliche Intelligenz
+¡Vamos, vamos!|Let's go, let's go!|Vamos, vamos!|Andiamo, andiamo!|Allez, allez !|Los, los!
 Ver las licencias|See the licences|Ver as licenças|Vedi le licenze|Voir les licences|Lizenzen ansehen
 Soltar el cubo|Drop the cube|Soltar o cubo|Lascia il cubo|Lâcher le cube|Würfel loslassen
 Apilar cubos|Cube stacking|Empilhar cubos|Impila cubi|Empiler des cubes|Würfel stapeln
